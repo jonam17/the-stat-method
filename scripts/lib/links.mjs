@@ -67,6 +67,23 @@ export function outcomeForStatus(status) {
   return 'unchecked';
 }
 
+/**
+ * Sites that answer an automated request with 404 for pages that open normally
+ * in a browser. Their 404 is reported as "couldn't check", with the reason, so
+ * it neither fails the run nor hides a real problem: open one by hand if in doubt.
+ * Add a host only after opening its "broken" links by hand and finding them fine.
+ */
+export const BOT_404_HOSTS = new Map([
+  // FoodData Central food pages are a browser app; since late November 2026 the
+  // server answers scripts with 404. Opened by hand by the maintainer 2026-12-01: fine.
+  ['fdc.nal.usda.gov', 'answers scripts with 404; pages open in a browser'],
+]);
+function bot404(url, status) {
+  if (status !== 404) return null;
+  const reason = BOT_404_HOSTS.get(new URL(url).hostname.toLowerCase());
+  return reason ? { outcome: 'unchecked', status, detail: reason } : null;
+}
+
 const NO_SUCH_HOST = new Set(['ENOTFOUND', 'EAI_NONAME']);
 function errorCode(err) {
   return err?.cause?.code ?? err?.code ?? (err?.name === 'AbortError' || err?.name === 'TimeoutError' ? 'TIMEOUT' : 'ERROR');
@@ -126,7 +143,7 @@ async function checkOnce(url, fetchImpl, timeoutMs) {
   try {
     status = await request(fetchImpl, url, 'HEAD', timeoutMs);
     if (outcomeForStatus(status) === 'ok' || status === 404 || status === 410) {
-      return { outcome: outcomeForStatus(status), status, detail: '' };
+      return bot404(url, status) ?? { outcome: outcomeForStatus(status), status, detail: '' };
     }
   } catch (err) {
     const code = errorCode(err);
@@ -135,7 +152,7 @@ async function checkOnce(url, fetchImpl, timeoutMs) {
   }
   try {
     status = await request(fetchImpl, url, 'GET', timeoutMs);
-    return { outcome: outcomeForStatus(status), status, detail: '' };
+    return bot404(url, status) ?? { outcome: outcomeForStatus(status), status, detail: '' };
   } catch (err) {
     const code = errorCode(err);
     if (NO_SUCH_HOST.has(code)) return { outcome: 'broken', status: null, detail: 'domain does not exist' };

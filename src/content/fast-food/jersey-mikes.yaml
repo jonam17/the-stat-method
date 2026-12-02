@@ -9,7 +9,7 @@ draft: false
 name: "Jersey Mike's"
 source:
   title: "Jersey Mike's Master Menu Label Report"
-  url: https://subs.jerseymikes.com/nutrition
+  url: https://www.jerseymikes.com/menu/nutrition
   checked: 2026-11-21
 sections:
   - { key: cold, label: "Cold subs" }

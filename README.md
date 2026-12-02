@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 25 sourced articles · 1,506 unit tests · no framework JavaScript on content pages**
+**20 calculators · 25 sourced articles · 1,508 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,20 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.58.1 — Link check fixes and dependency updates
+
+- **Link check:** the 1 December run reported 35 broken links. 34 were USDA FoodData Central food pages,
+  which now answer scripts with 404 but open normally in a browser (checked by hand 2026-12-01).
+  `scripts/lib/links.mjs` gains `BOT_404_HOSTS`: a 404 from a listed site is reported as "couldn't
+  check", with the reason, instead of broken. Only `fdc.nal.usda.gov` is listed; a 410 there still counts
+  as broken.
+- **Jersey Mike's source link** moved from `subs.jerseymikes.com/nutrition` (now 404) to
+  `www.jerseymikes.com/menu/nutrition`. The figures are unchanged; they come from the label report.
+- **Dependencies** (Dependabot #10, #11, #12, folded into one release): Astro ^7.4.13 (resolves to 7.4.14),
+  @astrojs/markdown-remark ^7.3.10, @astrojs/mdx ^8.1.6, @astrojs/preact ^6.1.6, @astrojs/sitemap ^3.7.6,
+  Playwright ^1.65.1 (resolves to 1.65.2). Patch updates only; lockfile regenerated.
+- 2 new tests; 1,508 in total.
 
 ### v2.58.0 — Zone 2 article (draft)
 

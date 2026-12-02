@@ -5,7 +5,7 @@
 import { describe, it, expect, afterAll, beforeAll } from 'vitest';
 import { createServer } from 'node:http';
 import {
-  extractLinks, collectLinks, doiOf, outcomeForStatus, checkUrl, checkAll, report, networkReachable,
+  extractLinks, collectLinks, doiOf, outcomeForStatus, checkUrl, checkAll, report, networkReachable, BOT_404_HOSTS,
 } from '../../../scripts/lib/links.mjs';
 
 const res = status => ({ status, body: { cancel: async () => {} } });
@@ -71,6 +71,21 @@ describe('checkUrl', () => {
   it('broken on 404 and 410', async () => {
     expect((await checkUrl(U, { fetch: fakeFetch({ [`HEAD ${U}`]: 404 }) })).outcome).toBe('broken');
     expect((await checkUrl(U, { fetch: fakeFetch({ [`HEAD ${U}`]: 410 }) })).outcome).toBe('broken');
+  });
+
+  it("a 404 from a site that answers scripts with 404 is \"couldn't check\", with the reason; a 410 there is still broken", async () => {
+    const F = 'https://fdc.nal.usda.gov/food-details/173904/nutrients';
+    const r = await checkUrl(F, { fetch: fakeFetch({ [`HEAD ${F}`]: 404 }) });
+    expect(r).toEqual({ outcome: 'unchecked', status: 404, detail: BOT_404_HOSTS.get('fdc.nal.usda.gov') });
+    const viaGet = await checkUrl(F, { fetch: fakeFetch({ [`HEAD ${F}`]: 405, [`GET ${F}`]: 404 }) });
+    expect(viaGet.outcome).toBe('unchecked');
+    expect((await checkUrl(F, { fetch: fakeFetch({ [`HEAD ${F}`]: 410 }) })).outcome).toBe('broken');
+    expect((await checkUrl(F, { fetch: fakeFetch({ [`HEAD ${F}`]: 200 }) })).outcome).toBe('ok');
+  });
+
+  it('the exception covers only the listed hosts, each with a reason', () => {
+    expect([...BOT_404_HOSTS.keys()]).toEqual(['fdc.nal.usda.gov']);
+    for (const reason of BOT_404_HOSTS.values()) expect(reason.length).toBeGreaterThan(10);
   });
 
   it('retries with GET when HEAD is refused, and trusts the GET', async () => {
