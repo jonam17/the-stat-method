@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 25 sourced articles · 1,503 unit tests · no framework JavaScript on content pages**
+**20 calculators · 25 sourced articles · 1,506 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,19 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.58.0 — Zone 2 article (draft)
+
+- **New article, `draft: true`:** *Zone 2 training: what the evidence supports*, dated Sunday 2026-12-06
+  (Exercise, related tool Heart Rate Zones). Seven references, all checked; review record in
+  `docs/citation-reviews/zone-2-training-what-the-evidence-supports.md`. Three sources were readable only
+  as published abstracts, and the record says which sentences rest on them.
+- **New chart, `zone2-heart-rate-by-method`** (paper chart, Meixner et al. 2025, Table 2): the group's
+  average Zone 2 heart rate by seven common methods, with one standard deviation either side.
+- **Interval charts can use one colour for every row** (`rowFill`). Only five row colours exist, so a
+  chart with more rows drew uncoloured bars that disappeared in dark mode. A test now requires
+  `rowFill` on any interval chart with more than five rows.
+- 3 new tests; 1,506 in total.
 
 ### v2.57.1 — Publish oats, rice and Greek yogurt
 

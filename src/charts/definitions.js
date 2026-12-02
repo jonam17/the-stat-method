@@ -270,6 +270,35 @@ export const CHARTS = {
     ],
   }),
 
+  // Meixner et al. (2025), Transl Sports Med 2025:2008291, Table 2: heart rate (mean ± SD, b/min)
+  // at each Zone 2 marker in 50 trained cyclists. HR72% and HR82% are omitted: their heart rate is
+  // fixed by definition (72% and 82% of the measured maximum, 179 ± 10 b/min).
+  'zone2-heart-rate-by-method': () => {
+    const data = [
+      ['Peak fat burning (FatMax)', 130, 12],
+      ['65% of VO2 peak', 140, 15],
+      ['Lactate 1.5 mmol/L', 141, 10],
+      ['First ventilatory threshold', 146, 11],
+      ['Lactate baseline + 0.5', 146, 10],
+      ['Lactate 2.0 mmol/L', 150, 9],
+      ['Lactate 2.5 mmol/L', 154, 9],
+    ];
+    const rows = data.map(([label, m, sd]) => ({ label, low: m - sd, high: m + sd, point: m }));
+    const means = rows.map(r => r.point);
+    const lo = Math.min(...means), hi = Math.max(...means);
+    return {
+      type: 'interval', kind: 'paper', source: 'Meixner et al. (2025)',
+      title: 'One group, seven Zone 2 heart rates',
+      desc: 'Average heart rate, plus and minus one standard deviation, at seven common Zone 2 markers in 50 trained cyclists.',
+      caption: `Fifty experienced cyclists, 30 men and 20 women, tested in a laboratory. Each row is a ` +
+        `different way of setting Zone 2. The group's average heart rate ran from ${lo} to ${hi} beats ` +
+        `a minute, ${hi - lo} apart, depending on the method; bars show one standard deviation either side.`,
+      x: { label: 'Heart rate (beats per minute)', min: 110, max: 170, digits: 0 },
+      rowFill: 3,
+      rows,
+    };
+  },
+
   // Molina-Garcia et al. (2022), Sports Med 52:1577–1597, abstract and §3.2: pooled bias and
   // 95% limits of agreement of wearable VO2 max estimates against laboratory tests, by method.
   'vo2-wearable-agreement': () => {

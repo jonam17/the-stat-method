@@ -27,6 +27,8 @@ function niceTicks(min, max, count = 5) {
  * Interval chart: one row per item, a bar from low to high with the point
  * estimate marked. For claims about a RANGE — a confidence interval, or a
  * measurement with its error margin — where a line would imply a trend.
+ * Rows take colours in turn (five exist); set `rowFill` to one index when the
+ * rows are the same kind of thing and colour would only suggest a difference.
  */
 function renderInterval(id, def) {
   const rows = def.rows;
@@ -47,7 +49,7 @@ function renderInterval(id, def) {
     const cy = T + i * ROW + ROW / 2;
     const isPoint = r.low === r.high;
     const bar = isPoint ? '' :
-      `<rect class="ci-bar ch-f${i}" x="${x(r.low)}" y="${cy - 7}" width="${Math.max(1, x(r.high) - x(r.low))}" height="14"/>` +
+      `<rect class="ci-bar ch-f${def.rowFill ?? i}" x="${x(r.low)}" y="${cy - 7}" width="${Math.max(1, x(r.high) - x(r.low))}" height="14"/>` +
       `<text class="ch-tick" x="${x(r.low) - 5}" y="${cy}" text-anchor="end" dominant-baseline="middle">${f(r.low)}</text>` +
       `<text class="ch-tick" x="${x(r.high) + 5}" y="${cy}" dominant-baseline="middle">${f(r.high)}</text>`;
     const pt = r.point == null ? '' :
