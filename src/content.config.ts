@@ -394,7 +394,7 @@ const foods = defineCollection({
   schema: z.object({
     draft: z.boolean().default(false),
     name: z.string(),
-    group: z.enum(['fruits', 'vegetables', 'grains', 'meat', 'fish', 'eggs-dairy']),   // FOOD_GROUPS (keep in step)
+    group: z.enum(['fruits', 'vegetables', 'grains', 'legumes', 'meat', 'fish', 'eggs-dairy']),   // FOOD_GROUPS (keep in step)
     dek: z.string().min(40).max(200),
     checked: z.coerce.date(),
     forms: z.array(z.object({

@@ -1,0 +1,20 @@
+# Lentils. Every value copied from USDA FoodData Central, SR Legacy (April 2018 release, the
+# final one), per 100 g, exactly as published. Serving weights are USDA's portions for the same entry.
+draft: true
+name: Lentils
+group: legumes
+dek: "Calories, protein, carbs, fat and fiber in lentils, boiled and dry, and the nutrients they give you the most of."
+checked: 2026-12-02
+forms:
+  - name: "Boiled, no salt"
+    usda: "Lentils, mature seeds, cooked, boiled, without salt"
+    fdcId: 172421
+    serving: { label: "1 cup", g: 198 }
+    per100: { kcal: 116, protein: 9.02, carbs: 20.1, fat: 0.38, fiber: 7.9 }
+    micros: { vitamin-a: 0, vitamin-c: 1.5, vitamin-d: 0, vitamin-e: 0.11, vitamin-k: 1.7, thiamin: 0.169, riboflavin: 0.073, niacin: 1.06, vitamin-b6: 0.178, folate: 181, vitamin-b12: 0, pantothenic-acid: 0.638, choline: 32.7, calcium: 19, iron: 3.33, magnesium: 36, phosphorus: 180, potassium: 369, zinc: 1.27, copper: 0.251, manganese: 0.494, selenium: 2.8 }
+  - name: "Raw (dry)"
+    usda: "Lentils, raw"
+    fdcId: 172420
+    serving: { label: "1 cup", g: 192 }
+    per100: { kcal: 352, protein: 24.6, carbs: 63.4, fat: 1.06, fiber: 10.7 }
+    micros: { vitamin-a: 2, vitamin-c: 4.5, vitamin-d: 0, vitamin-e: 0.49, vitamin-k: 5, thiamin: 0.873, riboflavin: 0.211, niacin: 2.6, vitamin-b6: 0.54, folate: 479, vitamin-b12: 0, pantothenic-acid: 2.14, choline: 96.4, calcium: 35, iron: 6.51, magnesium: 47, phosphorus: 281, potassium: 677, zinc: 3.27, copper: 0.754, manganese: 1.39, selenium: 0.1 }

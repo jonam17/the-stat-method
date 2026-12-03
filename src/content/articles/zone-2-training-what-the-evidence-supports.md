@@ -9,7 +9,7 @@ readMinutes: 7
 # fact-checked by a human." Set false ONLY if no AI drafted any of it.
 aiAssisted: true
 citationsVerified: full
-citationsVerifiedDate: 2026-12-01
+citationsVerifiedDate: 2026-12-02
 author: The Stat Method
 relatedTool: heart-rate-zones
 keyTakeaways:
@@ -37,11 +37,11 @@ references:
   - text: "Storoschuk KL, Moran-MacDonald A, Gibala MJ, Gurd BJ. Much ado about zone 2: a narrative review assessing the efficacy of zone 2 training for improving mitochondrial capacity and cardiorespiratory fitness in the general population. Sports Med, 2025;55(7):1611-1624."
     url: "https://doi.org/10.1007/s40279-025-02261-y"
     verified: true
+  - text: "MacInnis MJ, Zacharewicz E, Martin BJ, Haikalis ME, Skelly LE, Tarnopolsky MA, Murphy RM, Gibala MJ. Superior mitochondrial adaptations in human skeletal muscle after interval compared to continuous single-leg cycling matched for total work. J Physiol, 2017;595(9):2955-2968."
+    url: "https://doi.org/10.1113/JP272570"
+    verified: true
   - text: "Bok D, Rakovac M, Foster C. An examination and critique of subjective methods to determine exercise intensity: the talk test, feeling scale, and rating of perceived exertion. Sports Med, 2022;52:2085-2109."
     url: "https://doi.org/10.1007/s40279-022-01690-3"
-    verified: true
-  - text: "Vieira AM, Martins EM, Althoff A, Rech DA, Ribeiro GS, Matte DL, Karsten M. Application and measurement properties of the talk test in cardiopulmonary patients: a systematic review. Rev Cardiovasc Med, 2022;23(7):225."
-    url: "https://doi.org/10.31083/j.rcm2307225"
     verified: true
   - text: "U.S. Department of Health and Human Services. Physical Activity Guidelines for Americans, 2nd edition. Washington, DC: U.S. Department of Health and Human Services, 2018."
     url: "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"
@@ -127,8 +127,16 @@ public endorsement of Zone 2 runs against substantial evidence that harder exerc
 mitochondrial capacity and cardiometabolic health, and that working above Zone 2 is important for
 those benefits, **particularly when the total amount of training is lower**. [4]
 
-One caution about that review: it is a narrative review, so the authors chose which studies to
-discuss rather than pooling every trial by a fixed method.
+Two cautions about that review. It is a narrative review, so the authors chose which studies to
+discuss rather than pooling every trial by a fixed method. And one author, Martin Gibala, declared
+that he advises and holds equity in a company whose services partly relate to exercise. [4]
+
+A small trial from Gibala's lab shows the kind of evidence behind the review's position. Ten young,
+active men trained one leg with intervals and the other leg continuously, six sessions over two
+weeks, with the total work matched. The interval leg gained more mitochondrial enzyme activity and
+respiratory capacity. [5] The continuous sessions were at 50% of single-leg peak power rather than a
+measured Zone 2, and two weeks is short, so it shows that intensity matters, not what Zone 2 does
+over months.
 
 The more surprising agreement comes from the other side. The 2025 expert panel of applied sport
 scientists and professional coaches expected Zone 2 to bring a broad range of adaptations, both
@@ -151,10 +159,10 @@ is covered in our [VO2 max article](/articles/vo2-max-what-it-measures-and-how-t
 Only a lab test with lactate or breathing measurements locates your own first threshold. Without
 one, there are two practical guides.
 
-**The talk test.** The talk test judges intensity by how comfortably you can speak while you
-exercise. [6] A 2022 review of simple ways to judge intensity found it a valid marker of both the first and the second
-breathing threshold, and placed the first ventilatory threshold at the "equivocal" stage, where the
-answer stops being a clear yes. [5] So if you can still talk comfortably, you are roughly below it, which is where the
+**The talk test.** The talk test asks, while you exercise, "can you speak comfortably?" A 2022
+review of simple ways to judge intensity found it a valid marker of both the first and the second
+breathing threshold. It placed the first ventilatory threshold at the "equivocal" stage, where the
+honest answer becomes "yes, but". [6] So if you can still talk comfortably, you are roughly below it, which is where the
 expert panel placed Zone 2. [1]
 
 **Heart rate.** Our [Heart Rate Zones calculator](/tools/heart-rate-zones/) does not show a band

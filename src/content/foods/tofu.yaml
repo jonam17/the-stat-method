@@ -1,0 +1,22 @@
+# Tofu. Every value copied from USDA FoodData Central, SR Legacy (April 2018 release, the
+# final one), per 100 g, exactly as published. Serving weights are USDA's portions for the same entry.
+draft: true
+name: Tofu
+group: legumes
+dek: "Calories, protein, carbs, fat and fiber in firm and regular tofu, and the nutrients it gives you the most of."
+checked: 2026-12-02
+forms:
+  - name: "Firm, made with calcium sulfate"
+    usda: "Tofu, raw, firm, prepared with calcium sulfate"
+    fdcId: 172475
+    # 144 kcal is USDA's, from soy factors (3.47/4.07/8.37, on the entry, give 144.3); 4/4/9 gives 159.
+    atwaterGap: true
+    serving: { label: "½ cup", g: 126 }
+    per100: { kcal: 144, protein: 17.3, carbs: 2.78, fat: 8.72, fiber: 2.3 }
+    micros: { vitamin-c: 0.2, vitamin-d: 0, thiamin: 0.158, riboflavin: 0.102, niacin: 0.381, vitamin-b6: 0.092, folate: 29, vitamin-b12: 0, pantothenic-acid: 0.133, calcium: 683, iron: 2.66, magnesium: 58, phosphorus: 190, potassium: 237, zinc: 1.57, copper: 0.378, manganese: 1.18, selenium: 17.4 }
+  - name: "Regular, made with calcium sulfate"
+    usda: "Tofu, raw, regular, prepared with calcium sulfate"
+    fdcId: 172476
+    serving: { label: "½ cup", g: 124 }
+    per100: { kcal: 76, protein: 8.08, carbs: 1.87, fat: 4.78, fiber: 0.3 }
+    micros: { vitamin-c: 0.1, vitamin-d: 0, vitamin-e: 0.01, vitamin-k: 2.4, thiamin: 0.081, riboflavin: 0.052, niacin: 0.195, vitamin-b6: 0.047, folate: 15, vitamin-b12: 0, pantothenic-acid: 0.068, choline: 28.8, calcium: 350, iron: 5.36, magnesium: 30, phosphorus: 97, potassium: 121, zinc: 0.8, copper: 0.193, manganese: 0.605, selenium: 8.9 }

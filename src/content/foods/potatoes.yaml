@@ -1,0 +1,26 @@
+# Potatoes. Every value copied from USDA FoodData Central, SR Legacy (April 2018 release, the
+# final one), per 100 g, exactly as published. Serving weights are USDA's portions for the same entry.
+draft: true
+name: Potatoes
+group: vegetables
+dek: "Calories, protein, carbs, fat and fiber in potatoes baked, boiled and raw, and the nutrients they give you the most of."
+checked: 2026-12-02
+forms:
+  - name: "Baked, flesh and skin, no salt"
+    usda: "Potatoes, baked, flesh and skin, without salt"
+    fdcId: 170093
+    serving: { label: "1 medium potato", g: 173 }
+    per100: { kcal: 93, protein: 2.5, carbs: 21.2, fat: 0.13, fiber: 2.2 }
+    micros: { vitamin-a: 1, vitamin-c: 9.6, vitamin-d: 0, vitamin-e: 0.04, vitamin-k: 2, thiamin: 0.064, riboflavin: 0.048, niacin: 1.41, vitamin-b6: 0.311, folate: 28, vitamin-b12: 0, pantothenic-acid: 0.376, choline: 14.8, calcium: 15, iron: 1.08, magnesium: 28, phosphorus: 70, potassium: 535, zinc: 0.36, copper: 0.118, manganese: 0.219, selenium: 0.4 }
+  - name: "Boiled without skin, no salt"
+    usda: "Potatoes, boiled, cooked without skin, flesh, without salt"
+    fdcId: 170440
+    serving: { label: "1 medium potato", g: 167 }
+    per100: { kcal: 86, protein: 1.71, carbs: 20, fat: 0.1, fiber: 1.8 }
+    micros: { vitamin-a: 0, vitamin-c: 7.4, vitamin-d: 0, vitamin-e: 0.01, vitamin-k: 2.2, thiamin: 0.098, riboflavin: 0.019, niacin: 1.31, vitamin-b6: 0.269, folate: 9, vitamin-b12: 0, pantothenic-acid: 0.509, choline: 13.2, calcium: 8, iron: 0.31, magnesium: 20, phosphorus: 40, potassium: 328, zinc: 0.27, copper: 0.167, manganese: 0.14, selenium: 0.3 }
+  - name: "Raw, flesh and skin"
+    usda: "Potatoes, flesh and skin, raw"
+    fdcId: 170026
+    serving: { label: "1 medium potato", g: 213 }
+    per100: { kcal: 77, protein: 2.05, carbs: 17.5, fat: 0.09, fiber: 2.1 }
+    micros: { vitamin-a: 0, vitamin-c: 19.7, vitamin-d: 0, vitamin-e: 0.01, vitamin-k: 2, thiamin: 0.081, riboflavin: 0.032, niacin: 1.06, vitamin-b6: 0.298, folate: 15, vitamin-b12: 0, pantothenic-acid: 0.295, choline: 12.1, calcium: 12, iron: 0.81, magnesium: 23, phosphorus: 57, potassium: 425, zinc: 0.3, copper: 0.11, manganese: 0.153, selenium: 0.4 }

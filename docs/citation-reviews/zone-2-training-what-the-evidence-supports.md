@@ -1,7 +1,7 @@
 # Citation review — Zone 2 training: what the evidence supports
 
 Article: `src/content/articles/zone-2-training-what-the-evidence-supports.md`
-Verified by: the AI drafting session, 2026-12-01 · Human review: Jonathan Morales, 2026-12-01
+Verified by: the AI drafting session, 2026-12-01; full texts 2026-12-02 · Human review: Jonathan Morales, 2026-12-01 (re-review the v2.60.0 changes)
 Method: `docs/citation-checklist.md`, six checks per reference, then every cited sentence checked
 against a specific passage. Reviewed by the maintainer 2026-12-01; published (scheduled for 2026-12-06) in v2.59.0.
 
@@ -14,25 +14,25 @@ note it here and send it back to a drafting session; don't un-draft.
 
 | # | Reference | Read | Tier | Result |
 |---|---|---|---|---|
-| 1 | Sitko et al. 2025 (expert panel) | Published abstract (PubMed record) | Full | Pass, abstract only |
+| 1 | Sitko et al. 2025 (expert panel) | Full text (PDF supplied by the maintainer 2026-12-02) | Full | Pass |
 | 2 | Meixner et al. 2025 | Full text, open access (PubMed Central, Europe PMC full-text XML) | Full | Pass |
 | 3 | San-Millán & Brooks 2018 | Full text, published version (UC eScholarship) | Full | Pass |
-| 4 | Storoschuk et al. 2025 | Published abstract (PubMed record, Springer page, Europe PMC record) | Full | Pass, abstract only; declarations not read |
-| 5 | Bok et al. 2022 | Published abstract and back matter (Springer page) | Light | Pass, abstract only |
-| 6 | Vieira et al. 2022 | Full text, open access (IMR Press) | Light | Pass |
+| 4 | Storoschuk et al. 2025 | Full text (PDF supplied by the maintainer 2026-12-02) | Full | Pass |
+| 5 | MacInnis et al. 2017 | Full text (PDF supplied by the maintainer 2026-12-02) | Full | Pass |
+| 6 | Bok et al. 2022 | Full text (PDF supplied by the maintainer 2026-12-02) | Light | Pass |
 | 7 | Physical Activity Guidelines for Americans, 2nd ed. (2018) | Key guidelines and intensity definitions (pages 8 and 20) | Light | Pass |
 
 Full tier for [1], [2], [3] and [4]: they carry the definition, the measurement problem, the origin
 of the claims and the central critique. [5], [6] and [7] each support a few sentences that sit
 within what was read.
 
-**Access.** [1] (Int J Sports Physiol Perform) and [4] and [5] (Sports Medicine) are paywalled; no
-open copy was found (Europe PMC lists [4] as "subscription required"). Every sentence citing them was
-written to the published abstract. [4]'s funding and competing-interest declarations could not be
-read; that is recorded below as missing, not as a pass. MacInnis et al. 2017 (J Physiol, single-leg
-interval vs continuous training) was planned as a primary source for the mitochondria point, but
-PubMed Central and PubMed sat behind a browser check during this session and the Europe PMC full text
-failed to load, so it is not cited and no sentence rests on it.
+**Access (updated 2026-12-02).** The first version (v2.58.0) was written while [1], [4] and the Bok
+review could be read only as abstracts, and MacInnis 2017 could not be loaded at all. On 2026-12-02 the
+maintainer supplied all four PDFs. Each was read in full and every sentence citing them rechecked:
+all held. Changes made then (v2.60.0): [4]'s declarations added to the article (Gibala advises and
+holds equity in Longevity League); MacInnis 2017 added as [5] with one paragraph; the talk-test
+definition now cites Bok [6], whose full text describes the procedure, and Vieira et al. 2022 (talk
+test in cardiopulmonary patients, previously cited only for that definition) was removed.
 
 **Corrections made while verifying:** "adds years to your life" (intro) → the claims [4] says popular
 media made (mitochondrial and fat-burning capacity, cardiometabolic health, chronic disease
@@ -54,8 +54,8 @@ Sitko S, Artetxe X, Bonnevie-Svendsen M, Galán-Rioja MÁ, Gallo G, Grappe F, Le
 Sanders D, Seiler S, Zabala M, Valenzuela PL, Viribay A. Int J Sports Physiol Perform
 2025;20(11):1614–1617 (epub 2025-02-26). doi:10.1123/ijspp.2024-0303. PMID 40010355.
 
-1. **Exists:** yes; citation details from the PubMed record.
-2. **Supports the claims:** yes, from the abstract. Background: no clear consensus among coaches,
+1. **Exists:** yes; PubMed record and the published PDF (invited commentary, IJSPP 20(11):1614–1617).
+2. **Supports the claims:** yes; full text read. The abstract, Results and Conclusions say: Background: no clear consensus among coaches,
    athletes and scientists on the definition of zone 2 training, in the context of interest in
    high-volume low-intensity training for endurance performance. Purpose: 14 applied sport scientists
    and professional coaches gave their views to work towards a definition. Results: zone 2 should
@@ -66,7 +66,12 @@ Sanders D, Seiler S, Zabala M, Valenzuela PL, Viribay A. Int J Sports Physiol Pe
 3. **Population fit:** an opinion piece (expert viewpoint), not a trial. The article presents it as a
    panel's view and says the panel was writing about endurance athletes.
 4. **Provenance of numbers:** "14" from the abstract.
-5. **Funding / competing interests:** not shown in the abstract; full text not read. Missing.
+   The full text adds: panel of 14 male experts from 8 countries, focused on cycling; consensus
+   reached over three rounds; zone 2 "just below LT1/VT1" (about 70–80% HRmax, lactate ~1–2 mmol/L,
+   RPE ~10 on 6–20); preferred method long (>2 h) continuous rides; experts did not expect large
+   differences between the upper end of zone 1, zone 2 and the lower end of zone 3.
+5. **Funding / competing interests:** the commentary prints no funding or competing-interest
+   statement. Recorded as none printed.
 6. **Superseded:** no; 2025.
 
 | Article claim | Passage |
@@ -154,8 +159,8 @@ Read in full from UC eScholarship (item 5cz1v976), which holds the typeset publi
 Storoschuk KL, Moran-MacDonald A, Gibala MJ, Gurd BJ. Sports Med 2025;55(7):1611–1624.
 doi:10.1007/s40279-025-02261-y. PMID 40560504.
 
-1. **Exists:** yes; PubMed, Springer and Europe PMC records agree on authors and citation.
-2. **Supports the claims:** yes, from the abstract. Popular media positioned Zone 2 (low-intensity
+1. **Exists:** yes; PubMed, Springer and Europe PMC records and the published PDF agree.
+2. **Supports the claims:** yes; full text read. Popular media positioned Zone 2 (low-intensity
    exercise below the lactate threshold) as optimal for mitochondrial and fatty acid oxidative
    capacity, thereby supporting cardiometabolic health and chronic disease prevention; these
    recommendations largely stem from observational data of elite endurance athletes who do large
@@ -166,8 +171,15 @@ doi:10.1007/s40279-025-02261-y. PMID 40560504.
    is important to maximise cardiometabolic benefits, particularly with lower training volumes.
 3. **Population fit:** general population, as the title says. The article says so.
 4. **Provenance of numbers:** none used.
-5. **Funding / competing interests:** **not read.** The declarations are in the paywalled full text.
-   Missing. The article says it is a narrative review (authors chose the studies).
+   Full text adds: §2.1 says a systematic search was not used (articles from database searches,
+   reference lists, social media and the authors' knowledge); §6 says prioritising high-intensity
+   exercise appears critical "especially when training time is limited"; §7 notes Zone 2 does appear
+   to improve fat-oxidative capacity in untrained people, though pooled analyses favour higher
+   intensities.
+5. **Funding / competing interests:** Storoschuk held an NSERC doctoral scholarship; no specific
+   funding for the article. Gibala is an advisor to and holds equity in Longevity League, Ltd., a US
+   company whose services in part relate to exercise; the other authors declare none relevant. **The
+   article now states Gibala's interest** next to the review.
 6. **Superseded:** no; 2025.
 
 | Article claim | Passage |
@@ -176,39 +188,55 @@ doi:10.1007/s40279-025-02261-y. PMID 40560504.
 | ★ Recommendations largely stem from observations of elite endurance athletes with large volumes and high capacity | Abstract |
 | ★ Conclusion: evidence does not support Zone 2 as optimal for mitochondrial or fat-burning capacity | Abstract, conclusion |
 | ★ Broad endorsement runs against evidence for harder exercise; above Zone 2 important, particularly at lower training volume | Abstract |
-| Narrative review; general population | Title |
+| Narrative review; general population | Title; §2.1 (no systematic search) |
+| One author advises and holds equity in a company partly related to exercise | Declarations |
 
-## [5] Bok, Rakovac & Foster 2022 — talk test, feeling scale, RPE
+## [5] MacInnis et al. 2017 — single-leg interval vs continuous training
+
+MacInnis MJ, Zacharewicz E, Martin BJ, Haikalis ME, Skelly LE, Tarnopolsky MA, Murphy RM, Gibala MJ.
+J Physiol 2017;595(9):2955–2968. doi:10.1113/JP272570.
+
+1. **Exists:** yes; published PDF.
+2. **Supports the claims:** yes. Ten young active men; each leg randomly assigned to HIIT
+   [4 × (5 min at 65% Wpeak, 2.5 min at 20% Wpeak)] or MICT (30 min at 50% Wpeak); six sessions over
+   two weeks; work per session matched (143 vs 144 kJ). After training, citrate synthase maximal
+   activity and mass-specific oxidative phosphorylation capacity were greater in the HIIT leg;
+   single-leg VO2peak did not change.
+3. **Population fit:** small, short, young active men. The article states the continuous sessions
+   were at 50% of single-leg peak power rather than a measured Zone 2, and that two weeks is short.
+4. **Provenance of numbers:** 10, six sessions, two weeks, 50% — from the abstract and methods.
+5. **Funding / competing interests:** NSERC operating grant to Gibala and NSERC fellowships; "no
+   competing interests". Gibala is senior author here and an author of [4]; the article says the
+   trial is from his lab.
+6. **Superseded:** no; used as one illustration, not as the basis for a general claim.
+
+| Article claim | Passage |
+|---|---|
+| ★ Ten young active men, one leg intervals, one continuous, six sessions over two weeks, work matched | Abstract |
+| ★ Interval leg gained more mitochondrial enzyme activity and respiratory capacity | Abstract, Key points |
+| Continuous sessions at 50% of single-leg peak power | Abstract |
+
+## [6] Bok, Rakovac & Foster 2022 — talk test, feeling scale, RPE
 
 Bok D, Rakovac M, Foster C. Sports Med 2022;52:2085–2109. doi:10.1007/s40279-022-01690-3.
 
-1. **Exists:** yes; Springer page.
-2. **Supports the claims:** yes, from the abstract: the talk test and RPE appear valid measures of both
-   the ventilatory threshold and the respiratory compensation threshold; an "equivocal" talk-test stage
-   corresponds to the ventilatory threshold, a negative stage to the respiratory compensation threshold.
-3. **Population fit:** the abstract does not state populations; the article makes only the general claim.
-4. **Provenance of numbers:** none used (RPE numbers deliberately left out: the abstract does not name the scale).
-5. **Funding / competing interests:** no funding; no conflicts directly relevant (back matter on the page).
+1. **Exists:** yes; Springer page and the published PDF.
+2. **Supports the claims:** yes; full text read. Abstract: the talk test and RPE appear valid measures
+   of both the ventilatory threshold and the respiratory compensation threshold; the equivocal stage
+   reflects the ventilatory threshold. Introduction: the test asks "can you speak comfortably?"; when
+   speech becomes somewhat uncomfortable the answer is typically "yes, but", marked as the equivocal
+   stage.
+3. **Population fit:** studies across healthy, athletic and clinical groups; the article makes only the
+   general claim.
+4. **Provenance of numbers:** none used (RPE numbers left out).
+5. **Funding / competing interests:** no funding; no conflicts directly relevant.
 6. **Superseded:** no.
 
 | Article claim | Passage |
 |---|---|
-| Talk test valid marker of first and second breathing thresholds | Abstract |
-| First ventilatory threshold at the "equivocal" stage | Abstract |
-
-## [6] Vieira et al. 2022 — talk test systematic review
-
-Vieira AM, Martins EM, Althoff A, Rech DA, Ribeiro GS, Matte DL, Karsten M. Rev Cardiovasc Med
-2022;23(7):225. doi:10.31083/j.rcm2307225. CC BY 4.0.
-
-1. **Exists:** yes; publisher page.
-2. **Supports the claim:** abstract: the talk test "evaluates the exercise intensity by measuring speech
-   comfort level during aerobic exercise".
-3. **Population fit:** cardiopulmonary patients; used only for the definition of the test, not for any
-   finding.
-4. **Provenance of numbers:** none used.
-5. **Funding / competing interests:** CAPES and UDESC scholarships; no conflicts declared.
-6. **Superseded:** no.
+| The test asks "can you speak comfortably?" | Introduction |
+| Valid marker of first and second breathing thresholds | Abstract |
+| First ventilatory threshold at the equivocal stage, where the answer becomes "yes, but" | Abstract; Introduction |
 
 ## [7] Physical Activity Guidelines for Americans, 2nd edition (2018)
 

@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 26 sourced articles · 1,508 unit tests · no framework JavaScript on content pages**
+**20 calculators · 26 sourced articles · 1,535 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,22 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.60.0 — Potatoes, lentils and tofu (drafts); Zone 2 sources read in full
+
+- **Three foods, `draft: true`:** potatoes (baked, boiled, raw), lentils (boiled, dry) and tofu (firm and
+  regular, made with calcium sulfate). Every value copied by script from USDA FoodData Central, SR Legacy,
+  and checked against the source (1,148 values across all 16 foods, 0 mismatches). Firm tofu is marked
+  `atwaterGap`: USDA's 144 kcal comes from the soy energy factors on the entry; 4/4/9 gives 159.
+- **New food group, "Beans, lentils and soy"** (`legumes`), for lentils and tofu.
+- **Zone 2 article, sources read in full:** the maintainer supplied the four paywalled or unreachable PDFs.
+  Every sentence citing them still holds. Added: the review's competing-interest declaration (one author
+  advises and holds equity in a company whose services partly relate to exercise) and MacInnis et al.
+  2017 (single-leg interval vs continuous training) as reference [5]. The talk-test definition now cites
+  Bok et al. 2022 directly, and Vieira et al. 2022 is removed. Review record updated.
+- **Dependencies:** sharp 0.35.5 → 0.35.6 (Dependabot #13). The lockfile also drops esbuild, an unused
+  optional peer of Vite.
+- 27 new tests (generated per food); 1,535 in total.
 
 ### v2.59.0 — Publish the Zone 2 article
 
