@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 25 sourced articles · 1,508 unit tests · no framework JavaScript on content pages**
+**20 calculators · 26 sourced articles · 1,508 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,12 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.59.0 — Publish the Zone 2 article
+
+- *Zone 2 training: what the evidence supports* is no longer a draft. Reviewed by the maintainer 2026-12-01;
+  scheduled for Sunday 2026-12-06 (the 10:00 UTC rebuild). Review record signed.
+- The heart rate zones article's Zone 2 paragraph now links to it (plain text until the date).
 
 ### v2.58.1 — Link check fixes and dependency updates
 

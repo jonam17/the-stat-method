@@ -176,6 +176,8 @@ has outrun the evidence in places. The core observation is simply that easy volu
 aerobic capacity with low fatigue cost, which has been understood for decades. Claims about
 precise metabolic thresholds and mandatory durations are considerably shakier than the
 confident presentation often suggests.
+Our [Zone 2 article](/articles/zone-2-training-what-the-evidence-supports/) looks at what the research
+supports.
 
 <aside class="summary">
 <span class="summary-label">Summary</span>

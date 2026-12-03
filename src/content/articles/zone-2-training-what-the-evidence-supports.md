@@ -4,7 +4,6 @@ dek: "What Zone 2 means, why its definitions disagree, where the enthusiasm came
 category: Exercise
 conclusion: "Zone 2 is a useful name for easy, steady training, not a special intensity: do plenty of it if you have the time, and keep some harder work if you don't."
 published: 2026-12-06
-draft: true
 readMinutes: 7
 # aiAssisted: true renders "Drafted with AI assistance, then edited and
 # fact-checked by a human." Set false ONLY if no AI drafted any of it.

@@ -1,9 +1,9 @@
 # Citation review — Zone 2 training: what the evidence supports
 
 Article: `src/content/articles/zone-2-training-what-the-evidence-supports.md`
-Verified by: the AI drafting session, 2026-12-01 · Human review: pending
+Verified by: the AI drafting session, 2026-12-01 · Human review: Jonathan Morales, 2026-12-01
 Method: `docs/citation-checklist.md`, six checks per reference, then every cited sentence checked
-against a specific passage. Draft; not yet reviewed by the maintainer.
+against a specific passage. Reviewed by the maintainer 2026-12-01; published (scheduled for 2026-12-06) in v2.59.0.
 
 **How to review.** Spot-check the ★ claims against the passages named. If anything doesn't match,
 note it here and send it back to a drafting session; don't un-draft.
