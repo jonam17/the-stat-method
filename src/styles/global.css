@@ -12,6 +12,7 @@
   /* --- single utility accent: chrome only (focus, active, primary metric) --- */
   --signal:#E2551B;
   --signal-dim:#8F3410;
+  --signal-text:#B83F0C;   /* small orange text on paper/white: #E2551B is 3.6:1 there, this is 5.3:1 */
 
   /* --- data-only taxonomy triad. NEVER use for chrome. --- */
   --nutrition:#C0524A;   /* protein  */
@@ -1078,14 +1079,14 @@ button,input,select{touch-action:manipulation}
 .tools-start { margin: 28px 0 42px; padding: 24px 0 28px; border-block: 1px solid var(--line, #DAD8D2); }
 .tools-start-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); gap: 32px; align-items: end; margin-bottom: 20px; }
 .tools-start-head h2 { margin: 8px 0 0; max-width: 760px; }
-.tools-start-head p { margin: 0; max-width: 420px; color: var(--muted, #6E6E68); }
+.tools-start-head p { margin: 0; max-width: 420px; color: var(--ink-mute); }
 .tools-start-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); border-top: 1px solid var(--line, #DAD8D2); }
 .start-tool { display: grid; gap: 10px; padding: 18px 16px; min-height: 150px; text-decoration: none; color: inherit; border-right: 1px solid var(--line, #DAD8D2); transition: background-color .12s ease; }
 .start-tool:last-child { border-right: 0; }
 .start-tool:hover { background: #EFEDE8; }
-.start-tool span { font-family: var(--mono, monospace); font-size: .78rem; color: var(--muted, #6E6E68); }
+.start-tool span { font-family: var(--mono, monospace); font-size: .78rem; color: var(--ink-mute); }
 .start-tool strong { font-size: 1.05rem; line-height: 1.2; }
-.start-tool em { margin-top: auto; font-style: normal; font-family: var(--mono, monospace); font-size: .72rem; text-transform: uppercase; color: var(--muted, #6E6E68); }
+.start-tool em { margin-top: auto; font-style: normal; font-family: var(--mono, monospace); font-size: .72rem; text-transform: uppercase; color: var(--ink-mute); }
 @media (max-width: 900px) {
   .tools-start-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .start-tool:nth-child(2n) { border-right: 0; }
@@ -1403,6 +1404,7 @@ footer{border-top:1px solid var(--rule)}
   --rule:#E4E2DD;          /* hard rules invert with the ground */
   --signal:#FF6B33;        /* #E2551B is only 5.1:1 on obsidian; this is 6.8 */
   --signal-dim:#FF9E73;
+  --signal-text:var(--signal);
 }
 
 /* .results is background:var(--ink) — the token that also paints body text.
@@ -1939,3 +1941,25 @@ footer{border-top:1px solid var(--rule)}
 .seg-fill.fill-fat span{color:#141414}
 /* Captions on the dark formula cards (TDEE): #82827C was 4.3:1. */
 .fx-val small,.fx-sub{color:#94948E}
+
+/* Contrast fixes (v2.61.0, site audit 2026-12). axe-core found muted text under WCAG 2.2 AA's 4.5:1
+   on the dark results panels (#141414–#1F1F1F) and in the light input panels. #9A9A94 is the panels'
+   existing secondary grey: 5.8:1 on #1F1F1F, 7.0:1 on #0A0A0A. */
+.subhead span{opacity:1}
+.pctrow .pr,.rpe-c em,.rpe-head span,.mt-head span,.z-bpm small,.fx-range,.fx-val small,.fx-sub{color:#9A9A94}
+/* An unavailable method was dimmed with opacity .45, which took its text to 2.2:1. Dim the bar instead. */
+.fx.off{opacity:1}
+.fx.off .fx-name,.fx.off .fx-val{color:#9A9A94}
+.fx.off .fx-track{opacity:.45}
+/* "+ Add another" sits on the input panel, which is white in light mode (#9A9A94 was 2.8:1 there). */
+.add-drink{color:var(--ink-mute)}
+.add-drink:hover{color:var(--ink)}
+details.method.on-paper summary{color:var(--ink-mute)}
+.z-use,.fx.legacy .fx-sub{color:#9A9A94}
+.fx.legacy{opacity:1}
+.fx.legacy .fx-track{opacity:.78}
+.fx-tag.warn-tag{color:#EE8E83}
+/* Plate weight on the red 25 kg plate: dark brown was 3.7:1; near-black is 4.8:1. */
+.pb-plate em{color:#0A0A0A}
+/* Error hints use the undefined --bad (falls back to #C43B2C): fine on white (5.2:1), 3.5:1 on the dark card; this is 6.4:1. */
+:root[data-theme="dark"] .hint.err{color:#E8776A}

@@ -98,7 +98,7 @@ describe('the article and guide quote the same figures', () => {
   const art = readFileSync('src/content/articles/powerlifting-scoring-explained.md', 'utf8');
   it('both article tables equal the data', () => {
     const order = ['men-classic', 'men-equipped', 'women-classic', 'women-equipped'];
-    expect(art).toContain('|  | Men, classic | Men, equipped | Women, classic | Women, equipped |');
+    expect(art).toContain('| Centile | Men, classic | Men, equipped | Women, classic | Women, equipped |');
     const rows = [...art.matchAll(/^\| (5|25|50|75|95)th \| (.*) \|$/gm)];
     expect(rows).toHaveLength(10);
     rows.forEach((m, i) => {

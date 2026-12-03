@@ -52,7 +52,7 @@ const pillars = [
         </div>
       </div>
 
-      <a class="hero-visual hp-visual" href="/tools/baseline/" aria-label="Open The Stat Method Baseline">
+      <a class="hero-visual hp-visual" href="/tools/baseline/">
         <div class="preview-frame">
           {/* Two captures of the Baseline, one per theme, written by `npm run previews`.
               The swap is done in CSS on [data-theme] so it follows the manual toggle.
@@ -178,7 +178,7 @@ const pillars = [
   .hp-visual:hover .preview-frame{border-color:var(--ink)}
   .hp-caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;font-family:var(--mono);
     font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute)}
-  .hp-caption span:last-child{color:var(--signal)}
+  .hp-caption span:last-child{color:var(--signal-text)}
 
   /* Trust: compact, straight after the hero. */
   .hp-trust{padding-block:22px 8px;border-top:1.5px solid var(--rule)}
@@ -188,7 +188,7 @@ const pillars = [
     text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:3px;white-space:nowrap}
   .hp-trust-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
   .hp-trust-grid > div{border-top:2px solid var(--line-strong);padding-top:11px}
-  .hp-num{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--signal)}
+  .hp-num{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--signal-text)}
   .hp-trust-grid h3{font-family:var(--display);font-weight:600;font-size:15px;margin:6px 0 5px}
   .hp-trust-grid p{font-size:13px;line-height:1.5;color:var(--ink-soft);margin:0}
 
@@ -202,7 +202,7 @@ const pillars = [
   .hp-domain h3{font-family:var(--display);font-size:clamp(26px,3.2vw,36px);letter-spacing:-.04em;line-height:1;margin:2px 0 0}
   .hp-domain p{margin:0;color:var(--ink-soft);font-size:14.5px;max-width:44ch}
   .hp-count{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute)}
-  .hp-go{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--signal);margin-top:6px}
+  .hp-go{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--signal-text);margin-top:6px}
 
   /* Article rows (same pattern as the Articles page). */
   .hp-rows{list-style:none;padding:0;margin:0;display:grid;

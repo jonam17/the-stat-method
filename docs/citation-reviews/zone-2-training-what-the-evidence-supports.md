@@ -1,7 +1,7 @@
 # Citation review — Zone 2 training: what the evidence supports
 
 Article: `src/content/articles/zone-2-training-what-the-evidence-supports.md`
-Verified by: the AI drafting session, 2026-12-01; full texts 2026-12-02 · Human review: Jonathan Morales, 2026-12-01 (re-review the v2.60.0 changes)
+Verified by: the AI drafting session, 2026-12-01; full texts 2026-12-02 · Human review: Jonathan Morales, 2026-12-01; v2.60.0 changes approved 2026-12-02
 Method: `docs/citation-checklist.md`, six checks per reference, then every cited sentence checked
 against a specific passage. Reviewed by the maintainer 2026-12-01; published (scheduled for 2026-12-06) in v2.59.0.
 

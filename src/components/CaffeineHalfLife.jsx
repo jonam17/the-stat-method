@@ -132,7 +132,7 @@ export default function CaffeineHalfLife() {
             </div>
           ))}
 
-          <button type="button" className="reset" onClick={addDrink}>+ Add another</button>
+          <button type="button" className="reset add-drink" onClick={addDrink}>+ Add another</button>
 
           <TimePicker id="bedtime" label="Bedtime" value={bedtime} onChange={setBedtime} />
 
@@ -201,7 +201,7 @@ export default function CaffeineHalfLife() {
         </Panel>
       </div>
 
-      <Method title="How this is calculated">
+      <Method title="How this is calculated" onPaper>
         <p>
           Caffeine clears by first-order elimination, so the amount remaining halves
           every half-life: <code>C(t) = C₀ × ½^(t ÷ t½)</code>. Multiple drinks are

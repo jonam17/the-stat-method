@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 26 sourced articles · 1,535 unit tests · no framework JavaScript on content pages**
+**20 calculators · 26 sourced articles · 1,536 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,23 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.61.0 — Accessibility and polish (site audit, release A)
+
+- **Colour contrast: 0 failures.** axe-core (WCAG 2.2 AA) on all 166 pages in both themes found muted
+  text under 4.5:1 on 24 pages, mostly in calculator results panels. Fixed by colour values in
+  `global.css`: the panels' secondary text now uses `#9A9A94`; unavailable and legacy methods dim their bar
+  instead of the whole card; a new `--signal-text` token (`#B83F0C` light, `--signal` dark) for small orange
+  text on paper; the plate loader's 25 kg label, the caffeine "Add another" button and Method summary, and
+  dark-mode error hints. Three uses of an undefined `--muted` token now use `--ink-mute`.
+- **Browser bar colour** (`theme-color`) follows the page: cream in light mode, near-black in dark. It was
+  always near-black.
+- **Footer Tools column** lists the six tool categories (from the new shared `TOOL_GROUPS`, which also orders
+  the tools hub) instead of a lone "Macro calculator" link.
+- **Smaller fixes:** the powerlifting article's percentile tables have a header ("Centile") for their first column; the
+  home-page preview link's accessible name now matches its visible text.
+- Zone 2 review record: the maintainer's approval of the v2.60.0 changes noted.
+- 1 new test (every live tool's category is in `TOOL_GROUPS`); 1,536 in total.
 
 ### v2.60.0 — Potatoes, lentils and tofu (drafts); Zone 2 sources read in full
 

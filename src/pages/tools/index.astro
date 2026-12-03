@@ -1,13 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIndex from '../../components/PageIndex.astro';
-import { TOOLS } from '../../data/tools.js';
+import { TOOLS, TOOL_GROUPS } from '../../data/tools.js';
 import { SEO_PRIORITY_TOOLS } from '../../data/seo-priority.js';
 import { toolExample } from '../../data/tool-examples.js';
 
 const live = TOOLS.filter(t => t.live && t.slug);
 const planned = TOOLS.filter(t => !t.live);
-const groups = ['Energy', 'Nutrition', 'Body', 'Performance', 'Cardio', 'Recovery'];
+const groups = TOOL_GROUPS;
 const toolListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',

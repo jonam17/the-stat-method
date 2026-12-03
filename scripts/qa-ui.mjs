@@ -29,7 +29,9 @@ check(/<a class="brand" href="\/">/.test(base),'Brand link should exist in globa
 
 const tools = text.get(path.join(src,'pages','tools','index.astro')) || '';
 check(!/<main>/.test(tools),'Tools index must not nest a main landmark inside BaseLayout.');
-check((tools.match(/const groups = \['Energy', 'Nutrition', 'Body', 'Performance', 'Cardio', 'Recovery'\]/)||[]).length===1,'Tools index should declare all six calculator categories.');
+// The six categories live in src/data/tools.js as TOOL_GROUPS (v2.61.0), shared by the hub and the footer.
+const toolsData = fs.readFileSync(path.join(src,'data','tools.js'),'utf8');
+check(/export const TOOL_GROUPS = \['Energy', 'Nutrition', 'Body', 'Performance', 'Cardio', 'Recovery'\]/.test(toolsData) && /const groups = TOOL_GROUPS;/.test(tools),'Tools index should declare all six calculator categories.');
 
 const inputFiles = files.filter(f => /components[\\/]ToolShell\.jsx$/.test(f));
 check(inputFiles.length===1,'Shared calculator primitives should have exactly one ToolShell implementation.');

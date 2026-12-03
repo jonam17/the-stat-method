@@ -72,4 +72,6 @@ export const TOOLS = [
 ];
 
 export const liveTools = () => TOOLS.filter(t => t.live);
+/** Tool categories in display order: the tools hub sections and the footer's Tools column. */
+export const TOOL_GROUPS = ['Energy', 'Nutrition', 'Body', 'Performance', 'Cardio', 'Recovery'];
 export const findTool = slug => TOOLS.find(t => t.slug === slug);

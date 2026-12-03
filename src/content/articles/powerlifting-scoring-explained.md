@@ -199,7 +199,7 @@ below the 50th percentile, 5% below the 5th and 5% above the 95th.
 
 **DOTS**
 
-|  | Men, classic | Men, equipped | Women, classic | Women, equipped |
+| Centile | Men, classic | Men, equipped | Women, classic | Women, equipped |
 |---|---:|---:|---:|---:|
 | 5th | 237.4 | 220.2 | 201.1 | 217.9 |
 | 25th | 314.8 | 285.5 | 268.6 | 295.6 |
@@ -209,7 +209,7 @@ below the 50th percentile, 5% below the 5th and 5% above the 95th.
 
 **IPF GL Points**
 
-|  | Men, classic | Men, equipped | Women, classic | Women, equipped |
+| Centile | Men, classic | Men, equipped | Women, classic | Women, equipped |
 |---|---:|---:|---:|---:|
 | 5th | 47.8 | 37.4 | 41.7 | 37.3 |
 | 25th | 63.9 | 48.6 | 55.3 | 50.2 |

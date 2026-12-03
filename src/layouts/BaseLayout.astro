@@ -1,5 +1,6 @@
 ---
 import { publishedNutrients } from '../data/nutrients.js';
+import { liveTools, TOOL_GROUPS } from '../data/tools.js';
 import { publishedExercises } from '../data/exercises.js';
 import SiteSearch from '../components/SiteSearch.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
@@ -118,6 +119,7 @@ const organization = pageType === 'WebSite' ? {
   ...(sameAs.length && { sameAs }),
 } : null;
 const isOn = (href) => href === '/' ? path === '/' : path.startsWith(href);
+const footerToolGroups = TOOL_GROUPS.filter(g => liveTools().some(t => t.category === g));
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -131,7 +133,7 @@ const isOn = (href) => href === '/' ? path === '/' : path.startsWith(href);
       own real domain later and cleaning up duplicates. Indexing turns itself on
       automatically once PUBLIC_SITE_URL is a real domain. */}
   <meta name="robots" content={(noindex || isPreviewOrigin) ? 'noindex,follow' : 'index,follow'} />
-  <meta name="theme-color" content="#0A0A0A" />
+  <meta name="theme-color" content="#F9F8F6" data-theme-color />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href={canonical} />
 
@@ -181,6 +183,8 @@ const isOn = (href) => href === '/' ? path === '/' : path.startsWith(href);
         }
         document.documentElement.dataset.theme = theme;
         document.documentElement.dataset.themePref = pref;
+        // Browser bar colour follows the page (was always near-black; audit 2026-12).
+        document.querySelector('meta[data-theme-color]')?.setAttribute('content', theme === 'dark' ? '#0E0E0E' : '#F9F8F6');
       } catch { document.documentElement.dataset.theme = 'light'; }
     })();
   </script>
@@ -267,7 +271,8 @@ const isOn = (href) => href === '/' ? path === '/' : path.startsWith(href);
             <a href="/about/">Our mission →</a></p>
         </div>
         <div><h2 class="foot-h">Tools</h2>
-          <a href="/tools/macro-calculator/">Macro calculator</a>
+          {/* One link per tool category (audit 2026-12, release A); was a lone "Macro calculator". */}
+          {footerToolGroups.map(g => <a href={`/tools/#${g.toLowerCase()}`}>{g}</a>)}
           <a href="/tools/">All calculators</a>
         </div>
         <div><h2 class="foot-h">Read</h2>

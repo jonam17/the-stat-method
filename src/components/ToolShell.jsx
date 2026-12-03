@@ -288,8 +288,9 @@ export const StatStrip = ({ items }) => (
   </div>
 );
 
-export const Method = ({ children }) => (
-  <details className="method">
+/** `onPaper`: the block sits on the page rather than inside the dark results panel (caffeine). */
+export const Method = ({ children, onPaper }) => (
+  <details className={onPaper ? 'method on-paper' : 'method'}>
     <summary>Method &amp; sources</summary>
     {children}
   </details>

@@ -39,6 +39,7 @@
       const theme = resolve(pref);
       document.documentElement.dataset.theme = theme;
       document.documentElement.dataset.themePref = pref;
+      document.querySelector('meta[data-theme-color]')?.setAttribute('content', theme === 'dark' ? '#0E0E0E' : '#F9F8F6');
       document.querySelectorAll('[data-theme-ico]').forEach(e => e.textContent = ICO[pref]);
       document.querySelectorAll('[data-theme-label]').forEach(e => e.textContent = LBL[pref]);
       document.querySelectorAll('[data-theme-toggle]').forEach(e =>
