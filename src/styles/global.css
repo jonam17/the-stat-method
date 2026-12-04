@@ -1967,3 +1967,24 @@ details.method.on-paper summary{color:var(--ink-mute)}
 .prose .table-scroll{overflow-x:auto;max-width:100%;margin:12px 0 20px}
 .prose .table-scroll>table{margin:0}
 .prose .table-scroll:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+
+/* Result peek (v2.62.0): phone-only bar that shows the headline result while the form is in view. */
+.result-peek{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:inherit;text-align:left;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.result-peek[hidden]{display:none}
+.result-peek .rp-label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.result-peek .rp-value{font-family:var(--mono);font-size:20px;font-weight:600}
+.result-peek .rp-go{font-size:13px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.result-peek:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+@media(min-width:941px){.result-peek{display:none}}
+@media print{.result-peek{display:none}}
+
+/* Food "Compare the forms" (v2.62.0): below 480px each form becomes a card of five label/value
+   pairs instead of a table that scrolls sideways. Roles keep it a table for screen readers. */
+@media(max-width:480px){
+  .fd-table,.fd-table tbody,.fd-table tr,.fd-table th,.fd-table td{display:block}
+  .fd-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .fd-table tr{border:1px solid var(--line);padding:10px 12px;margin:0 0 10px}
+  .fd-table tbody th{font-weight:600;padding:0 0 6px;border:0;text-align:left}
+  .fd-table td{display:flex;justify-content:space-between;padding:4px 0;border:0;border-top:1px dotted var(--line)}
+  .fd-table td::before{content:attr(data-l);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-mute)}
+}

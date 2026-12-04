@@ -116,6 +116,11 @@ const toolSchema = tool?.live ? {
       </div>
       <slot />
     </section>
+    <button type="button" class="result-peek" data-result-peek hidden>
+      <span class="rp-label" data-rp-label>Result</span>
+      <span class="rp-value" data-rp-value></span>
+      <span class="rp-go">See result <span aria-hidden="true">↓</span></span>
+    </button>
 
     {guide?.interpreting?.length > 0 && (
       <section class="tool-interpret">
@@ -195,6 +200,7 @@ const toolSchema = tool?.live ? {
   </div>
 </BaseLayout>
 <script>
+  import { peekValue } from '../data/result-peek.js';
   // Embed dialog: close on its button; Esc and a click outside are the browser's (closedby="any").
   // Safari has no closedby yet: there, a click counts as outside only if it lands beyond the dialog's box,
   // so clicks on the dialog's own padding no longer close it (v2.54.1).
@@ -217,4 +223,40 @@ const toolSchema = tool?.live ? {
     try { await navigator.clipboard.writeText(code.value); status.textContent = 'Copied.'; }
     catch { code.focus(); code.select(); status.textContent = 'Selected: press Ctrl+C or ⌘C to copy.'; }
   });
+  // Result peek (v2.62.0): on phones the result panel sits below the form, out of sight while
+  // you type. A bar at the bottom shows the headline number and scrolls to the full result.
+  // It only shows while the form is on screen and the result is below it.
+  const peek = document.querySelector<HTMLButtonElement>('[data-result-peek]');
+  const inst = document.querySelector('.tool-instrument');
+  const mq = window.matchMedia('(max-width: 940px)');
+  if (peek && inst) {
+    const res = () => inst.querySelector<HTMLElement>('.panel.results');
+    const form = () => inst.querySelector<HTMLElement>('.panel:not(.results)');
+    const label = peek.querySelector('[data-rp-label]')!, value = peek.querySelector('[data-rp-value]')!;
+    const fill = () => {
+      const r = res(); if (!r) return false;
+      const num = r.querySelector('.cal .num')?.textContent?.trim();
+      const unit = r.querySelector('.cal .u')?.textContent ?? '';
+      label.textContent = r.querySelector('.panel-label')?.textContent?.trim() || 'Result';
+      value.textContent = peekValue(num ?? '', unit);
+      return true;
+    };
+    const update = () => {
+      const r = res(), f = form();
+      if (!mq.matches || !r || !f || !fill()) { peek.hidden = true; return; }
+      const rTop = r.getBoundingClientRect().top, fb = f.getBoundingClientRect();
+      peek.hidden = !(rTop > window.innerHeight - 40 && fb.top < window.innerHeight * 0.6 && fb.bottom > 0);
+    };
+    peek.addEventListener('click', () => {
+      const r = res(); if (!r) return;
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      r.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+      r.setAttribute('tabindex', '-1'); r.focus({ preventScroll: true });
+    });
+    new MutationObserver(update).observe(inst, { subtree: true, childList: true, characterData: true });
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    mq.addEventListener('change', update);
+    update();
+  }
 </script>

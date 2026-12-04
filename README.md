@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 26 sourced articles · 1,539 unit tests · no framework JavaScript on content pages**
+**20 calculators · 26 sourced articles · 1,545 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,22 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.62.0 — Look lock: phone result bar, food cards, Changelog page
+
+- **Phone result bar on every tool** (`ToolLayout.astro`, `src/data/result-peek.js`): below 940px the
+  headline result is pinned to the bottom of the screen while the form is in view, and tapping it scrolls to
+  the full result. It hides once the result is on screen, on desktop and in print.
+- **Food "Compare the forms" as cards below 480px**: each form becomes a block of five labelled values, so
+  Carbs, Fat and Fiber no longer sit off-screen. ARIA table roles keep it a table for screen readers.
+- **New Changelog page** (`/changelog/`, `src/data/changelog.js`): every new article and every revision,
+  newest first, built from the articles' own `changelog` front matter. Linked from the footer and the
+  editorial policy.
+- **Fixes:** the Body Fat Estimator intro showed `&quot;true&quot;` on the page and in its meta description;
+  the editorial policy said to report errors by opening a GitHub issue instead of the Report a problem page.
+- Font preload (audit proposal 6) dropped: layout shift measured 0.001–0.007 on articles and the home page
+  at 360px and 1440px with a throttled connection, well under 0.1.
+- 6 new tests; 1,545 in total.
 
 ### v2.61.1 — Wide tables no longer widen the page
 

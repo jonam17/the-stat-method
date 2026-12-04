@@ -1,0 +1,54 @@
+---
+// Changelog (v2.62.0): every article's revision notes on one dated page, newest first,
+// so readers can see corrections without opening each article. Built from the same `changelog`
+// front matter the articles show, so the two can never disagree.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { publishedArticles } from '../data/articles.js';
+import { buildChangelog } from '../data/changelog.js';
+
+const articles = await publishedArticles();
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+const entries = buildChangelog(articles);
+
+const revised = entries.filter(e => e.kind === 'Revised').length;
+---
+<BaseLayout title="Changelog — The Stat Method"
+  description="Every new article and every revision or correction on The Stat Method, newest first, with what changed and why.">
+  <div class="wrap section">
+    <div class="article-grid">
+      <article class="article">
+        <span class="eyebrow">Site updates</span>
+        <h1>Changelog.</h1>
+        <p class="dek">
+          Every new article and every revision, newest first. {revised} revisions so far,
+          each also shown on its own article. Found something wrong? <a href="/report/">Report it</a>.
+        </p>
+        <ol class="changes">
+          {entries.map(e => (
+            <li>
+              <time datetime={e.date.toISOString().slice(0, 10)}>{fmt(e.date)}</time>
+              <span class={`chg-tag chg-${e.kind.toLowerCase()}`}>{e.kind}</span>
+              <div class="chg-body">
+                <a href={e.href}>{e.title}</a>
+                {e.note && <p>{e.note}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </article>
+    </div>
+  </div>
+</BaseLayout>
+<style>
+  .changes{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--rule)}
+  .changes li{display:grid;grid-template-columns:110px 80px minmax(0,1fr);gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .changes time{font-family:var(--mono);font-size:12px;color:var(--ink-mute);padding-top:3px}
+  .chg-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;align-self:start;padding:3px 6px;border:1px solid var(--line-strong);text-align:center;justify-self:start}
+  .chg-revised{border-color:var(--signal-text);color:var(--signal-text)}
+  .chg-body a{font-weight:600}
+  .chg-body p{margin:6px 0 0;color:var(--ink-soft);font-size:15px;line-height:1.55}
+  @media(max-width:600px){
+    .changes li{grid-template-columns:auto 1fr}
+    .chg-body{grid-column:1/-1}
+  }
+</style>
