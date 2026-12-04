@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 26 sourced articles · 1,545 unit tests · no framework JavaScript on content pages**
+**20 calculators · 26 sourced articles · 1,566 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,28 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.63.0 — HSTS, RSS feed, secret scan (site audit, release B)
+
+- **HSTS on** (`public/_headers`): `Strict-Transport-Security: max-age=31536000; includeSubDomains` on every
+  page, embeds included. No `preload`: joining the browsers' preload list is hard to undo, so that stays a
+  separate decision. Every subdomain must serve HTTPS from now on. Launch QA now requires the header.
+- **RSS feed** (`/rss.xml`, `src/data/rss.js`, `src/pages/rss.xml.js`): published articles, newest first,
+  with title, link, date, category and the article's summary (not the full text). It uses the same rule as
+  /articles/, so drafts and future-dated articles stay out and the daily build adds each one on its day.
+  Built without a new dependency. Every page links it in the head, and the footer's Read column has an
+  "RSS feed" link.
+- **Secret scan in CI** (`.github/workflows/ci.yml`, job `secrets`): gitleaks 8.30.1 scans the whole git
+  history on every push and pull request and fails on a key, token or private key. The binary is checked
+  against the SHA-256 gitleaks publishes. If it flags something harmless, add its fingerprint to
+  `.gitleaksignore`.
+- **Fix: `npm run citations -- mark`** added a second `verified: true` to a reference that already had one,
+  which broke the front matter. The logic moved to `scripts/lib/citation-mark.mjs`: it leaves a marked
+  reference alone, sets `verified: false` to true in place, and exits with an error for a number that
+  does not exist.
+- `CLAUDE.local.md` added to `.gitignore`. Sitemap `lastmod`, planned for this release, was already added in
+  v2.54.2.
+- 21 new tests; 1,566 in total.
 
 ### v2.62.0 — Look lock: phone result bar, food cards, Changelog page
 
@@ -2123,7 +2145,7 @@ Phase 8 adds:
 - `npm run qa:launch` — builds and checks required static launch artifacts, rendered placeholder leakage, robots/sitemap/manifest presence, and Cloudflare security headers.
 - `npm run qa:growth` — builds and checks the five priority acquisition calculators, route canonicals, metadata, WebApplication schema, and sitemap/robots structure.
 - `.env.example` — documents `PUBLIC_SITE_URL`, the production origin used for canonical URLs, sitemap generation, and Open Graph URLs.
-- `public/_headers` — baseline Cloudflare security/privacy headers. HSTS is intentionally documented but not enabled until the custom domain is HTTPS-only.
+- `public/_headers` — baseline Cloudflare security/privacy headers. HSTS is on (one year, subdomains, no preload) since v2.63.0.
 
 ## Production / launch commands
 

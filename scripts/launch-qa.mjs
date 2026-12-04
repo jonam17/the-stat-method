@@ -64,7 +64,7 @@ const manifest = JSON.parse(readFileSync(join(dist, 'manifest.webmanifest'), 'ut
 
 const headersSource = join(root, 'public/_headers');
 const headers = existsSync(headersSource) ? readFileSync(headersSource, 'utf8') : '';
-for (const header of ['X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy', 'Content-Security-Policy']) {
+for (const header of ['X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy', 'Content-Security-Policy', 'Strict-Transport-Security']) {
   (headers.includes(header) ? pass : fail)(`${header} present in Cloudflare headers`);
 }
 

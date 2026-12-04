@@ -56,7 +56,8 @@ Connect the Pages project to the GitHub repository rather than manually uploadin
 
 ## 4. Domain
 
-Attach the real custom domain and verify HTTPS before enabling HSTS.
+Attach the real custom domain and verify HTTPS. HSTS is on (since v2.63.0, `public/_headers`), so every
+hostname under the domain must serve HTTPS.
 
 Confirm:
 
@@ -77,7 +78,9 @@ Do not send calculator inputs, health measurements, or other entered values to a
 
 ## 7. Security headers
 
-`public/_headers` is already included. Verify the deployed response contains the baseline headers. Enable HSTS only after the custom domain is stable and HTTPS-only.
+`public/_headers` is already included. Verify the deployed response contains the baseline headers, including
+`Strict-Transport-Security: max-age=31536000; includeSubDomains` (no `preload`). Set HSTS in `_headers`
+only; leave Cloudflare's own HSTS setting off so the header is not sent twice.
 
 ## 8. Final smoke test
 

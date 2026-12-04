@@ -4,3 +4,5 @@ dist/
 .env
 .DS_Store
 .wrangler/
+# Personal Claude Code notes for this machine; never committed.
+CLAUDE.local.md

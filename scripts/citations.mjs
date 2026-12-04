@@ -13,6 +13,7 @@
  */
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { markReference } from './lib/citation-mark.mjs';
 
 const DIR = 'src/content/articles';
 const files = readdirSync(DIR).filter(f => /\.mdx?$/.test(f));
@@ -206,12 +207,13 @@ if (cmd === 'lint') {
 
 if (cmd === 'mark') {
   const f = process.argv[3], n = Number(process.argv[4]);
-  let s = read(f), seen = 0;
-  s = s.replace(/(-\s*text:\s*.*\n(?:    (?!verified)\S.*\n)*)/g, (m) => {
-    seen++;
-    return seen === n && !/verified:/.test(m) ? `${m}    verified: true\n` : m;
-  });
-  writeFileSync(join(DIR, f), s);
+  const { text, status } = markReference(read(f), n);
+  if (status === 'not-found') {
+    console.error(`no reference [${n}] in ${f}`);
+    process.exit(1);
+  }
+  if (status === 'unchanged') console.log(`[${n}] in ${f} was already marked; nothing changed`);
+  else writeFileSync(join(DIR, f), text);
   const problems = lint(f);
   if (problems.length) {
     console.error(`frontmatter problem in ${f} — fix before building:`);

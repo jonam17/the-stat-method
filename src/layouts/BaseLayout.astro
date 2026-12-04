@@ -163,6 +163,7 @@ const footerToolGroups = TOOL_GROUPS.filter(g => liveTools().some(t => t.categor
   {extraJsonLd.map(item => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
 
   <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="alternate" type="application/rss+xml" title="The Stat Method — Articles" href="/rss.xml" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -279,6 +280,7 @@ const footerToolGroups = TOOL_GROUPS.filter(g => liveTools().some(t => t.categor
           <a href="/articles/">Articles</a>
           {libraryLive && <a href="/library/">Library</a>}
           <a href="/resources/">Resources</a>
+          <a href="/rss.xml">RSS feed</a>
         </div>
         <div><h2 class="foot-h">Site</h2>
           <a href="/about/">About</a>

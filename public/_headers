@@ -4,17 +4,20 @@
 # The policy intentionally permits inline style/script because Astro/React emit small
 # inline payloads for the static site and structured data.
 #
-# NOTE: HSTS should only be enabled once the production hostname is HTTPS-only.
+# HSTS (site audit 2026-12, release B): on since v2.63.0. thestatmethod.com has been HTTPS-only
+# since launch (http -> https and www -> apex redirect at Cloudflare). No `preload`: getting onto
+# the browsers' preload list is hard to undo, so it is a separate decision. includeSubDomains
+# covers www and any future subdomain (e.g. a training app): each must serve HTTPS.
+# Set HSTS here only — leave Cloudflare's own HSTS setting (SSL/TLS > Edge Certificates) off,
+# or the header is sent twice.
 
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Content-Security-Policy: default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
 
-# Enable after the custom domain is live on HTTPS and you are comfortable with
-# browser-enforced HSTS for the site and subdomains.
-# Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 # The site-search data file (built by src/pages/search-index.json.js) is not a page; keep it out of
 # search results (Search Console listed it as "Crawled – currently not indexed", 2026-11).
 /search-index.json
