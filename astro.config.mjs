@@ -1,6 +1,7 @@
 import { rehypeCitations } from './src/plugins/rehype-citations.mjs';
 import { rehypeCharts } from './src/plugins/rehype-charts.mjs';
 import { rehypeScheduledLinks } from './src/plugins/rehype-scheduled-links.mjs';
+import { rehypeTableScroll } from './src/plugins/rehype-table-scroll.mjs';
 import { unified } from '@astrojs/markdown-remark';
 import { SITE } from './src/site.config.js';
 import { defineConfig } from 'astro/config';
@@ -27,7 +28,7 @@ export default defineConfig({
   // so links to them stay live there. Every build turns them into plain text until
   // their date (src/plugins/rehype-scheduled-links.mjs).
   markdown: { processor: unified({ rehypePlugins: [rehypeCharts, rehypeCitations,
-    [rehypeScheduledLinks, { preview: process.argv.includes('dev') }]] }) },
+    [rehypeScheduledLinks, { preview: process.argv.includes('dev') }], rehypeTableScroll] }) },
   integrations: [preact({ compat: true }), mdx(), sitemap({
     // The library index is left out of the sitemap until at least one nutrient
     // or exercise is published — read from the files themselves, so publishing one is all

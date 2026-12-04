@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 26 sourced articles · 1,536 unit tests · no framework JavaScript on content pages**
+**20 calculators · 26 sourced articles · 1,539 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,18 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.61.1 — Wide tables no longer widen the page
+
+- **CI fix.** v2.61.0 failed the release audit in GitHub Actions: the powerlifting article scrolled sideways
+  by 8px at 360px. Its percentile tables gained a "Centile" header for accessibility, and with the fonts on
+  GitHub's Linux runners the table came out wider than the phone. It passed locally because fonts differ.
+- **Root cause, fixed:** below 940px the article grid used a `1fr` column, which grows to fit its widest
+  content. It is now `minmax(0, 1fr)`, so the page stays 360px whatever a table does.
+- **Article tables scroll in their own box** (`src/plugins/rehype-table-scroll.mjs`): each Markdown table is
+  wrapped in a focusable, numbered region, so a wide table scrolls by itself, by touch or keyboard. Charts'
+  hidden data tables are left alone. Checked at 360px with table text forced larger: page width stays 360.
+- 3 new tests; 1,539 in total.
 
 ### v2.61.0 — Accessibility and polish (site audit, release A)
 
