@@ -357,6 +357,21 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 
 Every release is tagged. Newest first.
 
+### v2.64.4 — Less clutter on Home and Tools
+
+From a second outside review (12/6), the points that held up against the code:
+- **Tools:** the five-tool "Start here" block, which repeated tools listed in their categories just below, is
+  replaced by one Baseline starting point. The hero strip reads "20 calculators · Free, no signup · Inputs stay in
+  your browser" instead of "20 LIVE TOOLS · NO SIGNUP · DATA LOCAL", and the hero eyebrow loses "01 /" (it clashed
+  with the numbered category sections).
+- **Home:** section eyebrows lose their numbers ("01 / THE STARTING POINT" → "THE STARTING POINT", and so on),
+  matching Library and Articles since v2.42.0. The tool pages' "01 / Run the instrument, 02 / Reading the result"
+  stays: it is a real sequence.
+- Checked and left alone: the Articles page has no duplicate visible controls (the second heading is for screen
+  readers, the second link list shows only without JavaScript, Clear is hidden until a filter is on).
+- `src/data/seo-priority.js` is no longer imported anywhere; kept for reference.
+- 1,610 tests.
+
 ### v2.64.3 — First-visit fixes
 
 From an outside review of the site (12/6), the three findings that held up against the code:

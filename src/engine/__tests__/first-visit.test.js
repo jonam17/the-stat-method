@@ -13,7 +13,10 @@ describe('first visit', () => {
     expect(s).not.toContain('How much of each nutrient you need, and exercises for each muscle group');
   });
   it('the Tools page points first-time visitors to the Baseline', () => {
-    expect(read('src/pages/tools/index.astro')).toMatch(/Not sure where to start\? <a href="\/tools\/baseline\/">/);
+    const s = read('src/pages/tools/index.astro');
+    expect(s).toContain('Not sure where to start? Start with the Baseline.');
+    expect(s).toContain('<a class="start-tool" href="/tools/baseline/">');
+    expect(s).not.toContain('SEO_PRIORITY_TOOLS');   // the five-tool block, which repeated the category list, is gone (v2.64.4)
   });
   it('every tool page says its fields start with example values, until one is changed', () => {
     const s = read('src/layouts/ToolLayout.astro');

@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIndex from '../../components/PageIndex.astro';
 import { TOOLS, TOOL_GROUPS } from '../../data/tools.js';
-import { SEO_PRIORITY_TOOLS } from '../../data/seo-priority.js';
 import { toolExample } from '../../data/tool-examples.js';
 
 const live = TOOLS.filter(t => t.live && t.slug);
@@ -34,12 +33,12 @@ const categoryIntro = {
   <div class="wrap tools-hub">
     <header class="tools-hero">
       <div>
-        <div class="eyebrow">01 / THE TOOLKIT</div>
+        <div class="eyebrow">THE TOOLKIT</div>
         <h1>Calculators built<br />to show their work.</h1>
       </div>
       <div class="tools-hero-copy">
         <p>Small, focused instruments for health, fitness, exercise and nutrition. Run a calculation, then inspect the method, assumptions and sources behind it.</p>
-        <div class="tools-proof"><span>{live.length} LIVE TOOLS</span><span>NO SIGNUP</span><span>DATA LOCAL</span></div>
+        <div class="tools-proof"><span>{live.length} calculators</span><span>Free, no signup</span><span>Inputs stay in your browser</span></div>
       </div>
     </header>
 
@@ -50,20 +49,15 @@ const categoryIntro = {
       <div class="tools-start-head">
         <div>
           <span class="eyebrow">START HERE</span>
-          <h2 id="start-here">The five tools we built to answer the common questions first.</h2>
+          <h2 id="start-here">Not sure where to start? Start with the Baseline.</h2>
         </div>
-        <p>High-intent calculations with the deepest supporting methodology and guides.</p>
+        <p>One page that runs the main calculations together: daily calories, body composition and nutrition targets. Every calculator is also listed by category below.</p>
       </div>
-      <p class="tools-start-baseline">Not sure where to start? <a href="/tools/baseline/">The Stat Method Baseline</a> runs the main calculations together: daily calories, body composition and nutrition targets in one place.</p>
-      <div class="tools-start-grid">
-        {SEO_PRIORITY_TOOLS.map((slug, i) => {
-          const t = live.find(item => item.slug === slug);
-          return t ? <a class="start-tool" href={`/tools/${t.slug}/`}>
-            <span>{String(i + 1).padStart(2, '0')}</span>
-            <strong>{t.name}</strong>
-            <em>{t.category} ↗</em>
-          </a> : null;
-        })}
+      <div class="tools-start-grid tools-start-grid--one">
+        <a class="start-tool" href="/tools/baseline/">
+          <strong>The Stat Method Baseline</strong>
+          <em>Calories · body composition · daily targets ↗</em>
+        </a>
       </div>
     </section>
 

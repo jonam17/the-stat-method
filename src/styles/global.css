@@ -910,7 +910,7 @@ body{background:var(--paper)}
 .tools-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,72px);align-items:end;padding-bottom:40px;border-bottom:1.5px solid var(--ink)}
 .tools-hero h1{font-family:var(--display);font-size:clamp(46px,7vw,84px);line-height:.92;letter-spacing:-.055em;margin:12px 0 0;font-weight:600}
 .tools-hero-copy p{max-width:50ch;color:var(--ink-soft);font-size:16px;margin:0 0 18px}
-.tools-proof{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--ink-mute)}
+.tools-proof{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
 /* "On this page" list (PageIndex.astro). Not sticky on purpose: see the component's header. */
 .page-index{margin:32px 0 0;padding:18px 22px 8px;border:1px solid var(--line-strong);background:var(--card);scroll-margin-top:calc(var(--nav-h) + 8px)}
 .page-index h2{font-family:var(--display);font-size:18px;letter-spacing:-.02em;margin:0 0 10px;font-weight:600}
@@ -1082,9 +1082,9 @@ button,input,select{touch-action:manipulation}
 .tools-start-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); gap: 32px; align-items: end; margin-bottom: 20px; }
 .tools-start-head h2 { margin: 8px 0 0; max-width: 760px; }
 .tools-start-head p { margin: 0; max-width: 420px; color: var(--ink-mute); }
-.tools-start-baseline { margin: 0 0 20px; max-width: 760px; color: var(--ink-soft); }
-.tools-start-baseline a { color: var(--ink); font-weight: 600; }
 .tools-start-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); border-top: 1px solid var(--line, #DAD8D2); }
+.tools-start-grid--one { grid-template-columns: 1fr !important; }
+.tools-start-grid--one .start-tool { min-height: 0; border-right: 0; }
 .start-tool { display: grid; gap: 10px; padding: 18px 16px; min-height: 150px; text-decoration: none; color: inherit; border-right: 1px solid var(--line, #DAD8D2); transition: background-color .12s ease; }
 .start-tool:last-child { border-right: 0; }
 .start-tool:hover { background: #EFEDE8; }
