@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 26 sourced articles · 1,588 unit tests · no framework JavaScript on content pages**
+**20 calculators · 26 sourced articles · 1,607 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,17 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.64.2 — Food page titles that match searches
+
+- Food pages were reaching page one of Google for searches such as "banana nutrition facts" (position 9.8,
+  143 impressions), "apple calories" and "salmon calories" with no clicks, and the title ("Bananas — Foods —
+  Library — The Stat Method") contained none of those words. Titles now read "Banana Nutrition Facts:
+  Calories, Protein, Carbs, Fat" (`foodPageTitle()` in `src/data/foods-meta.js`). The brand is left out so
+  the longest stays within the 65-character limit; Google shows the site name separately.
+- New optional `searchName` in the foods schema for the singular people type: Banana, Apple, Egg, Orange,
+  Potato. Descriptions and page content unchanged.
+- 19 new tests (`food-titles.test.js`): format, length and uniqueness for every food; 1,607 in total.
 
 ### v2.64.1 — Publish potatoes, lentils and tofu
 

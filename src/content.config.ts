@@ -394,6 +394,9 @@ const foods = defineCollection({
   schema: z.object({
     draft: z.boolean().default(false),
     name: z.string(),
+    // The name as people search for it, in title case, used in the page title ("Banana", not "Bananas").
+    // Optional: without it the title uses `name` in title case. See foodPageTitle() in src/data/foods-meta.js.
+    searchName: z.string().max(20).optional(),
     group: z.enum(['fruits', 'vegetables', 'grains', 'legumes', 'meat', 'fish', 'eggs-dairy']),   // FOOD_GROUPS (keep in step)
     dek: z.string().min(40).max(200),
     checked: z.coerce.date(),

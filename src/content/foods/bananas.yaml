@@ -2,6 +2,7 @@
 # final one), per 100 g, exactly as published. Serving weights are USDA's portions for the same entry.
 draft: false
 name: Bananas
+searchName: Banana
 group: fruits
 dek: "Calories, protein, carbs, fat and fiber in a raw banana, and the nutrients it gives you the most of."
 checked: 2026-11-21

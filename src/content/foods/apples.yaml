@@ -2,6 +2,7 @@
 # final one), per 100 g, exactly as published. Serving weights are USDA's portions for the same entry.
 draft: false
 name: Apples
+searchName: Apple
 group: fruits
 dek: "Calories, protein, carbs, fat and fiber in apples with and without the skin, and the nutrients they give you the most of."
 checked: 2026-11-21
