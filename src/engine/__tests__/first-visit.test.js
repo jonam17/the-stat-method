@@ -1,0 +1,25 @@
+/** First-visit fixes (v2.64.3), from the 12/6 outside review. */
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+const read = p => readFileSync(p, 'utf8');
+
+describe('first visit', () => {
+  it('the home page Library section shows foods and fast food, counted from the data', () => {
+    const s = read('src/pages/index.astro');
+    expect(s).toContain('href="/library/foods/"');
+    expect(s).toContain('href="/library/fast-food/"');
+    expect(s).toContain('{foods.length} foods · {foodForms} forms');
+    expect(s).toContain('{chains.length} chains · {chainItems} items');
+    expect(s).not.toContain('How much of each nutrient you need, and exercises for each muscle group');
+  });
+  it('the Tools page points first-time visitors to the Baseline', () => {
+    expect(read('src/pages/tools/index.astro')).toMatch(/Not sure where to start\? <a href="\/tools\/baseline\/">/);
+  });
+  it('every tool page says its fields start with example values, until one is changed', () => {
+    const s = read('src/layouts/ToolLayout.astro');
+    expect(s).toContain('data-example-note');
+    expect(s).toContain('The fields start with example values');
+    expect(s).toMatch(/addEventListener\('input', done\)/);
+    expect(read('src/styles/global.css')).toContain('.instrument-note[hidden]{display:none}');
+  });
+});

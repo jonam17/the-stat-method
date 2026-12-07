@@ -991,6 +991,8 @@ body{background:var(--paper)}
 .tb-steps li span{font-family:var(--mono);font-size:9px;color:var(--ink-mute)}
 .tb-terms{border-left:1px solid var(--line);padding-left:18px;min-width:220px}
 .tool-instrument{padding:clamp(24px,4vw,44px) 0 0}
+.instrument-note{margin:0 0 14px;font-size:13px;line-height:1.45;color:var(--ink-soft)}
+.instrument-note[hidden]{display:none}
 .instrument-label{display:flex;justify-content:space-between;gap:12px;margin-bottom:14px;font-family:var(--mono);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-mute)}
 .instrument-label span:first-child{color:var(--ink)}
 .tool-instrument .calc{margin:0}
@@ -1080,6 +1082,8 @@ button,input,select{touch-action:manipulation}
 .tools-start-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); gap: 32px; align-items: end; margin-bottom: 20px; }
 .tools-start-head h2 { margin: 8px 0 0; max-width: 760px; }
 .tools-start-head p { margin: 0; max-width: 420px; color: var(--ink-mute); }
+.tools-start-baseline { margin: 0 0 20px; max-width: 760px; color: var(--ink-soft); }
+.tools-start-baseline a { color: var(--ink); font-weight: 600; }
 .tools-start-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); border-top: 1px solid var(--line, #DAD8D2); }
 .start-tool { display: grid; gap: 10px; padding: 18px 16px; min-height: 150px; text-decoration: none; color: inherit; border-right: 1px solid var(--line, #DAD8D2); transition: background-color .12s ease; }
 .start-tool:last-child { border-right: 0; }
@@ -1254,6 +1258,10 @@ button,input,select{touch-action:manipulation}
     display:grid;grid-template-columns:var(--rail) 1fr;
     gap:var(--gutter);align-items:start;
   }
+  /* v2.64.3: the example-values note and the calculator share the wide column; the label rail spans both rows. */
+  .tool-instrument > .instrument-label{grid-row:1 / span 2}
+  .tool-instrument > :not(.instrument-label){grid-column:2}
+  .tool-instrument > .instrument-note{margin-bottom:calc(14px - var(--gutter))}
   .instrument-label{
     flex-direction:column;align-items:flex-start;gap:9px;
     position:sticky;top:var(--stick);

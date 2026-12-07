@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 26 sourced articles · 1,607 unit tests · no framework JavaScript on content pages**
+**20 calculators · 26 sourced articles · 1,610 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,18 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.64.3 — First-visit fixes
+
+From an outside review of the site (12/6), the three findings that held up against the code:
+- **Home page Library section** now shows Foods and Fast food beside Nutrients and Exercises (both had shipped
+  since the section was written), with counts from the data, and its intro names all four.
+- **Tools page "Start here"** now opens with a line pointing to the Baseline, which the home page calls the starting
+  point but the five-tool list left out.
+- **Example values are labelled:** every tool page says under "Run the instrument" that the fields start with
+  example values and the result is for them; the line hides once the visitor changes a field. Fields stay filled, so
+  the server-rendered result, the Tools page examples and the embeds are unchanged.
+- 3 new tests; 1,610 in total.
 
 ### v2.64.2 — Food page titles that match searches
 

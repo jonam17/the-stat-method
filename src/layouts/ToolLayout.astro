@@ -114,8 +114,21 @@ const toolSchema = tool?.live ? {
         <span>01 / RUN THE INSTRUMENT</span>
         <span>MEASURE · UNDERSTAND · IMPROVE</span>
       </div>
+      {/* The fields start with example values so the result is never empty (and search engines and
+          the Tools page examples have something to show). Say so, until the visitor changes one. */}
+      <p class="instrument-note" data-example-note>The fields start with example values, and the result is for them. Change any field to see your own.</p>
       <slot />
     </section>
+    <script is:inline>
+      (() => {
+        const note = document.querySelector('[data-example-note]');
+        const box = note && note.closest('.tool-instrument');
+        if (!box) return;
+        const done = () => { note.hidden = true; box.removeEventListener('input', done); box.removeEventListener('change', done); };
+        box.addEventListener('input', done);
+        box.addEventListener('change', done);
+      })();
+    </script>
     <button type="button" class="result-peek" data-result-peek hidden>
       <span class="rp-label" data-rp-label>Result</span>
       <span class="rp-value" data-rp-value></span>

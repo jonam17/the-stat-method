@@ -5,6 +5,8 @@ import AdSlot from '../components/AdSlot.astro';
 import { liveTools, TOOLS } from '../data/tools.js';
 import { publishedNutrients, kindsWithEntries } from '../data/nutrients.js';
 import { publishedExercises, GROUPS } from '../data/exercises.js';
+import { rowsOf, publishedChains } from '../data/fast-food.js';
+import { publishedFoods } from '../data/foods.js';
 
 const articles = await publishedArticles();
 const latest = articles.slice(0, 3);
@@ -12,6 +14,11 @@ const nutrients = await publishedNutrients();
 const exercises = await publishedExercises();
 const kinds = await kindsWithEntries();
 const exGroups = GROUPS.filter(g => exercises.some(e => e.data.group === g.key));
+// Foods and fast food (v2.64.3): on the home page too, counted from the data like the Library's own cards.
+const foods = await publishedFoods();
+const foodForms = foods.reduce((n, f) => n + f.data.forms.length, 0);
+const chains = await publishedChains();
+const chainItems = chains.reduce((n, c) => n + rowsOf(c.data).length, 0);
 const fmt = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const toolName = slug => TOOLS.find(t => t.slug === slug)?.name;
 
@@ -118,7 +125,7 @@ const pillars = [
         <span class="eyebrow">03 / THE LIBRARY</span>
         <h2>Reference you can check.</h2>
       </div>
-      <p>How much of each nutrient you need, and exercises for each muscle group. Every value names its source.</p>
+      <p>Nutrients, everyday foods, fast-food menus and exercises: what each provides or does, compared side by side. Every value names its source.</p>
     </div>
     <div class="hp-domains">
       <a class="hp-domain" href="/library/#nutrients">
@@ -135,6 +142,24 @@ const pillars = [
         <span class="hp-count">{exercises.length} exercises · {exGroups.length} muscle groups</span>
         <span class="hp-go">Browse exercises →</span>
       </a>
+      {foods.length > 0 && (
+        <a class="hp-domain" href="/library/foods/">
+          <span class="eyebrow">Everyday foods</span>
+          <h3>Foods</h3>
+          <p>Calories, protein, carbs, fat and fiber in common foods and their forms, with an amount calculator and the nutrients each gives you the most of.</p>
+          <span class="hp-count">{foods.length} foods · {foodForms} forms</span>
+          <span class="hp-go">Browse foods →</span>
+        </a>
+      )}
+      {chains.length > 0 && (
+        <a class="hp-domain" href="/library/fast-food/">
+          <span class="eyebrow">Eating out</span>
+          <h3>Fast food</h3>
+          <p>The biggest US chains' menus ranked by protein per calorie, from each chain's own published figures.</p>
+          <span class="hp-count">{chains.length} chains · {chainItems} items</span>
+          <span class="hp-go">See the chains →</span>
+        </a>
+      )}
     </div>
   </section>
 
