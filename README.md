@@ -357,6 +357,11 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 
 Every release is tagged. Newest first.
 
+### v2.64.1 — Publish potatoes, lentils and tofu
+
+- `src/content/foods/{potatoes,lentils,tofu}.yaml`: `draft: false` after the maintainer checked them (12/6). The
+  Library now has 16 foods; Legumes ("Beans, lentils and soy") is a new group.
+
 ### v2.64.0 — Visit statistics with Umami Cloud
 
 - **Anonymous visit counts** (Umami Cloud, free Hobby plan): page views, referrer or campaign tag, browser,
