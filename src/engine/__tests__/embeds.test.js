@@ -40,8 +40,9 @@ describe('embeddable calculators (item 60)', () => {
     expect(block).toMatch(/^\s+! Content-Security-Policy$/m);
     expect(policy('/embed/*')).toContain('frame-ancestors *');
   });
-  it('changes nothing else in the embed policy', () => {
-    expect(policy('/embed/*').replace('frame-ancestors *', "frame-ancestors 'none'")).toBe(policy('/*'));
+  it('changes nothing else in the embed policy, except that it leaves out Umami (embeds do not load it)', () => {
+    const withoutUmami = policy('/*').replace(' https://cloud.umami.is', '').replace(' https://gateway.umami.is', '');
+    expect(policy('/embed/*').replace('frame-ancestors *', "frame-ancestors 'none'")).toBe(withoutUmami);
   });
   it('keeps embed pages out of the sitemap', () => {
     expect(readFileSync('astro.config.mjs', 'utf8')).toMatch(/!page\.includes\('\/embed\/'\)/);

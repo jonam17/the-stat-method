@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 26 sourced articles · 1,566 unit tests · no framework JavaScript on content pages**
+**20 calculators · 26 sourced articles · 1,588 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,31 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.64.0 — Visit statistics with Umami Cloud
+
+- **Anonymous visit counts** (Umami Cloud, free Hobby plan): page views, referrer or campaign tag, browser,
+  operating system, device type and approximate location, plus clicks on five things — Copy results, Save as PDF,
+  the embed-code button, article-to-calculator links and opening the search box. Each click records its name and
+  the tool page, never a value a visitor typed or a result computed from it. No cookies; the script writes
+  nothing to the device. The tag (`BaseLayout.astro`, `ANALYTICS` in `site.config.js`) honours Do Not Track,
+  ignores every host but thestatmethod.com (local runs, CI and audits send nothing) and is not on `/embed/` pages.
+- **CSP:** `cloud.umami.is` in `script-src` and `gateway.umami.is` in `connect-src`, site-wide only; the embed
+  policy is unchanged and the embed test now says so. The two hosts are the only third-party origins.
+- **Privacy page rewritten** (dated December 2026, with a Changes entry): it no longer says "no analytics"; a new
+  "Visit statistics" section states what is recorded, what never is, Umami's own statement on IP addresses
+  (attributed to Umami), its role as a processor under its data processing agreement, Do Not Track, and the
+  retention (six months on this plan). The California and UK/EEA sections, "Your rights", "Children", "Third
+  parties", "Our host", the email section, the report page and the ad disclosure were adjusted to match.
+- **Tests** (`analytics.test.js`, 20): event calls use fixed names and no data, `data-umami-event` attributes are
+  limited to a name, the tool slug and a fixed spot, the tag's options, embeds carry no Umami, the CSP lists exactly
+  the two hosts, and the Privacy page's claims. Checked in a browser under the production CSP with a stub of the
+  Umami script: events fire, the gateway is reachable, another host's script is blocked, and with the tracker
+  blocked the page behaves the same.
+- **QA scripts** (`audit`, `smoke-qa`, `refusal-qa`, `capture-previews`) answer requests to Umami's two hosts with an empty
+  file (`scripts/lib/stub-third-party.mjs`), so a release never depends on a third party or sends visits to it; a test
+  requires every browser-launching script to do this.
+- 1,588 tests in total.
 
 ### v2.63.0 — HSTS, RSS feed, secret scan (site audit, release B)
 

@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import process from 'node:process';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
+import { stubThirdParties } from './lib/stub-third-party.mjs';
 
 const root = process.cwd();
 const { TOOLS } = await import(pathToFileURL(join(root, 'src/data/tools.js')));
@@ -84,6 +85,7 @@ let browser;
 try {
   const exePath = process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined;   // same override as audit.mjs
   browser = await chromium.launch(exePath ? { headless: true, executablePath: exePath } : { headless: true });
+  stubThirdParties(browser);   // Umami (v2.64.0): audits never touch a third party
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const consoleErrors = [];
   const pageErrors = [];

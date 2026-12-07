@@ -16,6 +16,7 @@ import { readFile, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stubThirdParties } from './lib/stub-third-party.mjs';
 
 /**
  * sharp ships with Astro's image pipeline, so WebP conversion needs no extra
@@ -106,6 +107,7 @@ async function main() {
   let browser;
   try {
     browser = await chromium.launch(executablePath ? { executablePath } : {});
+    stubThirdParties(browser);   // Umami (v2.64.0): audits never touch a third party
   } catch (err) {
     server.close();
     console.error('\nCould not launch Chromium.\n');

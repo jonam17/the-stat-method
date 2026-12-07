@@ -137,6 +137,7 @@
     async function open() {
       if (typeof dlg.showModal !== 'function') return; // no <dialog>: trigger stays a no-op
       dlg.showModal();
+      try { window.umami?.track('search-open'); } catch {}   // the event only, never what is typed
       input.value = '';
       render('');
       input.focus();

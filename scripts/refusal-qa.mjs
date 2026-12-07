@@ -16,6 +16,7 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { join, extname } from 'node:path';
+import { stubThirdParties } from './lib/stub-third-party.mjs';
 
 const DIST = 'dist', PORT = 4401;
 const HELPLINE = '1-866-662-1235';
@@ -57,6 +58,7 @@ const { chromium } = await import('playwright');
 const server = await serve(DIST, PORT);
 const exePath = process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined;
 const browser = await chromium.launch(exePath ? { executablePath: exePath } : {});
+stubThirdParties(browser);   // Umami (v2.64.0): audits never touch a third party
 const page = await browser.newPage();
 const fld = l => page.locator(`xpath=(//label[normalize-space()="${l}"])[1]/following::input[1]`);
 const btn = n => page.getByRole('button', { name: n, exact: true }).first();

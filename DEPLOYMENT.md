@@ -72,8 +72,14 @@ Use a Google Search Console **Domain property** for the root domain. Domain-prop
 
 ## 6. Analytics
 
-Use Cloudflare Web Analytics for the first release unless there is a deliberate reason to choose another provider. On Cloudflare Pages it can be enabled from the project dashboard. If enabled, update `/privacy/` and confirm the CSP remains appropriate for the selected analytics mode.
+Visit statistics use **Umami Cloud** (free Hobby plan: 100K events a month, 1 website, 6 months of data, no API), since v2.64.0.
+The tag is in `BaseLayout.astro`, configured by `ANALYTICS` in `src/site.config.js` (website ID, script URL, `domains`).
+It honours Do Not Track, does nothing on any host but thestatmethod.com (so local runs, CI and audits send nothing),
+and is not loaded on `/embed/` pages. The CSP allows `cloud.umami.is` (script) and `gateway.umami.is` (data) site-wide.
+Events go through `src/data/track.js` or `data-umami-event` attributes: a fixed name and the tool page, never a typed value.
+Any new event, field or host means updating `/privacy/` in the same release (`analytics.test.js` pins the current list).
 
+Read the numbers in the Umami dashboard; the monthly routine exports a CSV into the tracker Sheet (Hobby has no API).
 Do not send calculator inputs, health measurements, or other entered values to analytics.
 
 ## 7. Security headers

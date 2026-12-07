@@ -6,8 +6,8 @@ import SiteSearch from '../components/SiteSearch.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 // F-026: fonts self-hosted rather than fetched from fonts.googleapis.com.
 // Removes a render-blocking third-party round trip AND the only request that
-// exposed visitor IPs to a third party — which is what lets the privacy page
-// state, truthfully, that no third-party request is made.
+// exposed visitor IPs to a third party. (Since v2.64.0 the one third party is Umami, for visit
+// statistics, and the privacy page says so; keep the two in step.)
 import '@fontsource/space-grotesk/400.css';
 import '@fontsource/space-grotesk/500.css';
 import '@fontsource/space-grotesk/600.css';
@@ -19,7 +19,7 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 import '../styles/global.css';
-import { SITE, AUTHOR, SOCIAL, authorLine, abs, supportUrl, repoUrl } from '../site.config.js';
+import { SITE, AUTHOR, SOCIAL, ANALYTICS, authorLine, abs, supportUrl, repoUrl } from '../site.config.js';
 
 const {
   title, description,
@@ -163,6 +163,9 @@ const footerToolGroups = TOOL_GROUPS.filter(g => liveTools().some(t => t.categor
   {extraJsonLd.map(item => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
 
   <link rel="sitemap" href="/sitemap-index.xml" />
+  <!-- Visit statistics (Umami Cloud). Honors Do Not Track; ignores any host but the real site. -->
+  <script defer src={ANALYTICS.scriptSrc} data-website-id={ANALYTICS.websiteId}
+    data-domains={ANALYTICS.domains} data-do-not-track="true" data-exclude-hash="true"></script>
   <link rel="alternate" type="application/rss+xml" title="The Stat Method — Articles" href="/rss.xml" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />

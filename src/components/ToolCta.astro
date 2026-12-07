@@ -17,7 +17,7 @@ const { slug, variant = 'full' } = Astro.props;
 const tool = findTool(slug);
 ---
 {tool && variant === 'compact' && (
-  <a class="cta-bar" href={`/tools/${tool.slug}/`}>
+  <a class="cta-bar" href={`/tools/${tool.slug}/`} data-umami-event="article-to-calculator" data-umami-event-tool={tool.slug} data-umami-event-spot="top">
     <span class="cb-label">Calculator</span>
     <span class="cb-name">{tool.name}</span>
     <span class="cb-go">Open →</span>
@@ -31,6 +31,6 @@ const tool = findTool(slug);
       <h3>{tool.name}</h3>
       <p>{tool.desc}</p>
     </div>
-    <a class="cc-btn" href={`/tools/${tool.slug}/`}>Open the calculator →</a>
+    <a class="cc-btn" href={`/tools/${tool.slug}/`} data-umami-event="article-to-calculator" data-umami-event-tool={tool.slug} data-umami-event-spot="end">Open the calculator →</a>
   </aside>
 )}

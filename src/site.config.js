@@ -32,6 +32,20 @@ export const SITE = {
   locale: 'en_US',
 };
 
+/**
+ * Visit statistics (release v2.64.0): Umami Cloud, free Hobby plan. No cookies, nothing written to
+ * the device. The website ID is public by design (it is in every page's source), so it lives here
+ * rather than in an environment variable that could be forgotten at release time.
+ * `domains` limits the tracker to the real site: local previews, CI and the Playwright audits run
+ * on localhost, which the script ignores, so they never add to the counts.
+ * Not loaded on /embed/ pages (they have their own <head>).
+ */
+export const ANALYTICS = {
+  scriptSrc: 'https://cloud.umami.is/script.js',
+  websiteId: '43534e0c-50f9-4b53-968d-72348a75d154',
+  domains: 'thestatmethod.com',
+};
+
 export const AUTHOR = {
   /**
    * Attribution type. 'organization' credits the site itself; 'person' credits a

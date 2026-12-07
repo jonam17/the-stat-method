@@ -11,6 +11,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, extname, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stubThirdParties } from './lib/stub-third-party.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -63,6 +64,7 @@ async function main() {
   const server = await serve(DIST, PORT);
   const exePath = process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined;
   const browser = await chromium.launch(exePath ? { executablePath: exePath } : {});
+  stubThirdParties(browser);   // Umami (v2.64.0): audits never touch a third party
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 
   const internalLinks = new Map();   // href -> [source pages]

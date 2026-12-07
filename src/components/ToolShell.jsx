@@ -1,4 +1,5 @@
 import { useState, useId, useEffect } from 'react';
+import { track } from '../data/track.js';
 
 /** Shared primitives so every calculator looks and behaves the same. */
 
@@ -214,6 +215,7 @@ export function ResultActions({ extra = [] }) {
   };
 
   const copy = async (e) => {
+    track('copy-results');
     const t = build(e.currentTarget);
     try { await navigator.clipboard.writeText(t); }
     catch {                                  // older browsers / non-secure contexts
@@ -231,12 +233,12 @@ export function ResultActions({ extra = [] }) {
       <button type="button" className="ra-copy" onClick={copy}>
         {copied ? 'Copied' : 'Copy results'}
       </button>
-      <button type="button" className="ra-pdf" onClick={() => window.print()}>
+      <button type="button" className="ra-pdf" onClick={() => { track('save-pdf'); window.print(); }}>
         Save as PDF
       </button>
       {embed && (
         <button type="button" className="ra-embed" aria-haspopup="dialog"
-          onClick={() => document.getElementById('embed-dialog')?.showModal()}>
+          onClick={() => { track('embed-open'); document.getElementById('embed-dialog')?.showModal(); }}>
           Want this calculator on your website?
         </button>
       )}

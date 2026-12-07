@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, LEGAL } from '../site.config.js';
-const updated = 'November 2026';
+const updated = 'December 2026';
 ---
-<BaseLayout title="Privacy" description="What this site collects (nothing about you), why the numbers you type never leave your browser, what our host Cloudflare can see, and your rights.">
+<BaseLayout title="Privacy" description="Anonymous visit counts, why the numbers you type never leave your browser, what Umami and Cloudflare can see, and your rights.">
   <div class="wrap section">
     <article class="article prose">
     <h1>Privacy</h1>
@@ -15,13 +15,14 @@ const updated = 'November 2026';
       behaviour, that is a bug — please tell us.
     </p>
 
-    <h2>What the site collects about you: nothing</h2>
+    <h2>What the site collects about you: anonymous visit counts</h2>
     <p>
-      There are no accounts, no logins, no analytics, no advertising pixels, and
-      no tracking of any kind. We do not know who you are, we do not know you
-      visited, and we could not tell you how many people used a calculator today.
-      The only way information about you reaches us is if you choose to email us,
-      which is covered below.
+      There are no accounts, no logins, no advertising pixels, and no tracking of
+      individuals. We do not know who you are. We do count visits in aggregate —
+      how many people viewed a page or used a button, and roughly where from —
+      using the anonymous visit statistics described below. The only way
+      information that could identify you reaches us is if you choose to email us,
+      which is covered further down.
     </p>
 
     <h2>What happens to the numbers you type in</h2>
@@ -43,6 +44,41 @@ const updated = 'November 2026';
       the most reliable way to protect sensitive data is not to receive it.
     </p>
 
+    <h2 id="visit-statistics">Visit statistics</h2>
+    <p>
+      We count visits with <a href="https://umami.is/" rel="noopener">Umami Cloud</a>, a
+      privacy-focused analytics service, so we can see which pages and tools people use and
+      where they come from. A small script from <code>cloud.umami.is</code> runs on our pages
+      and sends each page view to Umami's server at <code>gateway.umami.is</code>. It does not
+      run on calculators embedded on other websites.
+    </p>
+    <p><strong>What the statistics record:</strong> the page visited, the site or campaign tag
+      a visit came from (for example the address of the page that linked to us, or a <code>utm_source</code> tag
+      in a link we shared), your browser, operating system and
+      device type, and your approximate location. We also count clicks on a few buttons:
+      Copy results, Save as PDF, the embed-code button, the links from an article to its
+      calculator, and opening the site search. For a click we record the button's name and
+      which calculator page it was on — nothing else.</p>
+    <p><strong>What they never include:</strong> anything you type into a calculator or a
+      result worked out from it (see above: those never leave your browser), anything you
+      type into the search box, your name or email address, or a cookie or other
+      identifier stored on your device. The script writes nothing to your device.</p>
+    <p>
+      <strong>Your IP address.</strong> Umami states that its analytics records do not store
+      visitor IP addresses. It uses the address briefly to deliver the request, to tell one
+      visitor from another and to estimate where in the world the visit came from, and its
+      servers and infrastructure providers may keep ordinary operational and security logs
+      that include IP addresses. Umami processes the data on our behalf under its
+      data processing agreement. Their <a href="https://umami.is/privacy" rel="noopener">privacy
+      notice</a> describes this.
+    </p>
+    <p>
+      <strong>Your choice.</strong> If your browser sends a Do Not Track signal, the script
+      sends nothing. Ad and tracker blockers that block <code>cloud.umami.is</code> work too,
+      and the site behaves the same either way. We keep the statistics for as long as our
+      Umami plan does (currently six months), and we use them only to improve the site, never
+      to identify or follow individual visitors.
+    </p>
     <h2>Our host, and what it can see</h2>
     <p>
       This site is served by {LEGAL.host}. Like any web host, Cloudflare processes
@@ -61,14 +97,13 @@ const updated = 'November 2026';
       a <code>cf_clearance</code> cookie may also be set to remember that you passed it.
     </p>
     <p>
-      <strong>We set no cookies of our own</strong>, and there is nothing on this
-      site that requires your consent to store or read information for our
-      purposes.
+      <strong>We set no cookies of our own</strong>, and the visit statistics store
+      nothing on your device either.
     </p>
 
     <h2>If you email us</h2>
     <p>
-      The site collects nothing on its own, but writing to us is the one way information
+      Apart from the anonymous visit statistics above, the site collects nothing on its own, but writing to us is the one way information
       reaches us. If you email {LEGAL.contactEmail} or {LEGAL.supportEmail}, your message
       is forwarded through our host, Cloudflare, to an ordinary email inbox. We receive your
       email address and whatever you choose to write.
@@ -83,8 +118,10 @@ const updated = 'November 2026';
     <h2>Third parties</h2>
     <p>
       Fonts are served from this site's own domain rather than a third-party font
-      service, so loading a page does not announce your visit to anyone else. No
-      analytics provider, tag manager, or advertising network is loaded.
+      service, so loading a page does not announce your visit to anyone else.
+      The one outside company that loads on our pages is Umami, for the visit
+      statistics described above, and nothing else: no tag manager and no
+      advertising network. Calculators embedded on other websites do not load Umami.
     </p>
     <p>
       Some pages link out to other websites — research papers, retailers,
@@ -104,8 +141,8 @@ const updated = 'November 2026';
     <h2>Children</h2>
     <p>
       These calculators are built for adults aged 18 and over, and the site is not
-      directed at children. We do not knowingly collect information from anyone —
-      of any age — because we do not collect information at all.
+      directed at children. We do not knowingly collect information about anyone —
+      of any age — beyond the anonymous visit statistics above and email people choose to send.
     </p>
   <h2>If you are in California</h2>
   <p>
@@ -114,19 +151,19 @@ const updated = 'November 2026';
     to correct it, and to opt out of its sale or sharing.
   </p>
   <p>
-    Our answer to all of these is unusually short. The site collects no personal
-    information, so for most visitors there is none to disclose, delete, or correct. The
-    one exception is email you choose to send us, described above: we hold your address and
+    Our answer to all of these is short. We keep no profile of any visitor. The visit
+    statistics (below) contain no name, email address or IP address and no identifier stored
+    on your device; the one thing we can look up is email you choose to send us, described
+    above: we hold your address and
     message, and will tell you what we have or delete it on request. We have never sold or
-    shared personal information, and we have no mechanism capable of doing so — there is no
-    database, no analytics provider, and no advertising network on this site.
+    shared personal information, and we run no advertising network on this site.
     That includes the specific meaning "sharing" carries under California law, which covers
     passing information to advertisers for cross-context behavioural advertising.
   </p>
   <p>
-    Because we collect nothing, a Global Privacy Control or Do Not Track signal from your
-    browser has nothing to act on here. There is no opt-out to exercise, and no preference
-    for us to record.
+    We honour a Do Not Track signal: if your browser sends one, the visit statistics script
+    sends nothing. A Global Privacy Control signal asks a business not to sell or share your
+    personal information; we never do either, so there is nothing for it to switch off.
   </p>
   <p>
     To have any of the above confirmed in writing,
@@ -144,10 +181,13 @@ const updated = 'November 2026';
     about them.
   </p>
   <p>
-    We hold no personal data, so those rights have nothing to attach to. The only personal
-    data processed in connection with your visit is what our host handles to deliver the
-    page — your IP address and request metadata, described above — and that is processed by
-    Cloudflare under its own policies, not ours.
+    We hold no personal data beyond email you choose to send us, so those rights have little
+    to attach to. Two services handle technical details of your visit: our host Cloudflare
+    (your IP address and request metadata, described above) and Umami (described under <a href="#visit-statistics">Visit
+    statistics</a>, which handles your IP address only
+    briefly and keeps it out of the records we see). Umami acts on our behalf under its data
+    processing agreement; Cloudflare processes data under its own policies. You can stop
+    Umami counting your visits by turning on Do Not Track in your browser.
   </p>
   <p>
     Requests may be sent
@@ -158,18 +198,26 @@ const updated = 'November 2026';
     <h2>Your rights</h2>
     <p>
       Privacy laws in {LEGAL.country} and elsewhere give people rights to access,
-      correct, or delete personal information held about them. We hold none, so
-      there is nothing to access, correct, or delete. If you would like that
+      correct, or delete personal information held about them. Our visit statistics
+      contain no name, email address or IP address and no identifier stored on your
+      device, so we cannot pick out your visits to show or delete them. The one record
+      we can look up is email you sent us: ask, and we will tell you what we hold or
+      delete it. If you would like that
       confirmed in writing,
       email <a href={`mailto:${LEGAL.contactEmail}`}>{LEGAL.contactEmail}</a> and we will confirm it.
     </p>
 
     <h2>Changes</h2>
     <p>
-      If this site ever adds analytics, advertising, or any feature that stores
-      your information, this page will be updated before that feature ships and
-      the change noted here rather than made quietly.
+      If this site adds advertising, or any feature that stores your information
+      or shares it with another company, this page will be updated before that
+      feature ships and the change noted here rather than made quietly.
     </p>
+    <ul>
+      <li><strong>December 2026:</strong> added anonymous visit statistics using
+        Umami Cloud (see <a href="#visit-statistics">Visit statistics</a>). Before this, the
+        site counted nothing.</li>
+    </ul>
     </article>
   </div>
 </BaseLayout>
