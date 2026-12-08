@@ -18,11 +18,13 @@ describe('first visit', () => {
     expect(s).toContain('<a class="start-tool" href="/tools/baseline/">');
     expect(s).not.toContain('SEO_PRIORITY_TOOLS');   // the five-tool block, which repeated the category list, is gone (v2.64.4)
   });
-  it('every tool page says its fields start with example values, until one is changed', () => {
+  it('every tool page says its fields start with example values, and never hides that', () => {
     const s = read('src/layouts/ToolLayout.astro');
     expect(s).toContain('data-example-note');
     expect(s).toContain('The fields start with example values');
-    expect(s).toMatch(/addEventListener\('input', done\)/);
-    expect(read('src/styles/global.css')).toContain('.instrument-note[hidden]{display:none}');
+    // v2.65.2: after the first change the note changes its words and stays. Hiding it after one
+    // edit let a half-example result pass as the visitor's own.
+    expect(s).toContain("still holds an example value");
+    expect(s).not.toMatch(/note\.hidden\s*=\s*true/);
   });
 });

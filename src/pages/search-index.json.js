@@ -2,12 +2,16 @@ import { publishedArticles } from '../data/articles.js';
 import { liveTools } from '../data/tools.js';
 import { publishedNutrients, KINDS } from '../data/nutrients.js';
 import { publishedExercises } from '../data/exercises.js';
+import { publishedFoods } from '../data/foods.js';
+import { publishedChains } from '../data/fast-food.js';
 
 /**
  * Prebuilt search index, emitted as a static file at build time.
  *
- * The whole corpus is 18 tools + 19 articles + a handful of reference pages —
- * roughly 8KB gzipped — so it ships as one JSON file and is searched entirely
+ * The corpus is every live tool, article, nutrient, exercise, food and fast-food
+ * chain, plus a handful of reference pages (counts come from the data, so this
+ * comment does not track them). Individual menu items are left out: they would
+ * swamp the results. It ships as one small JSON file and is searched entirely
  * in the browser. No search service, no runtime, nothing to keep online. It is
  * fetched lazily on first interaction with the search box rather than on page
  * load, so it costs nothing to anyone who never searches.
@@ -20,6 +24,8 @@ const PAGES = [
   { url: '/tools/', title: 'All calculators', desc: 'Every instrument on the site, by category.', kind: 'Page' },
   { url: '/articles/', title: 'All articles', desc: 'Long-form explainers with cited sources.', kind: 'Page' },
   { url: '/methodology/', title: 'Methodology', desc: 'Every equation used, and the paper it came from.', kind: 'Page' },
+  { url: '/library/foods/', title: 'Foods', desc: 'Everyday foods: calories, protein, carbs, fat and fiber.', kind: 'Page' },
+  { url: '/library/fast-food/', title: 'Fast food', desc: 'The biggest US chains, menus ranked by protein per 100 calories.', kind: 'Page' },
   { url: '/resources/', title: 'Resources', desc: 'Reference material and further reading.', kind: 'Page' },
   { url: '/editorial-policy/', title: 'Editorial policy', desc: 'How articles are sourced, reviewed and corrected.', kind: 'Page' },
   { url: '/about/', title: 'About', desc: 'What this site is and who makes it.', kind: 'Page' },
@@ -31,6 +37,8 @@ export async function GET() {
   const articles = await publishedArticles();
   const nutrients = await publishedNutrients();
   const exercises = await publishedExercises();
+  const foods = await publishedFoods();
+  const chains = await publishedChains();
 
   const entries = [
     ...liveTools()
@@ -65,6 +73,22 @@ export async function GET() {
       desc: e.data.dek,
       cat: 'Library',
       kind: 'Library',
+    })),
+
+    ...foods.map(f => ({
+      url: `/library/foods/${f.id}/`,
+      title: f.data.name,
+      desc: f.data.dek,
+      cat: 'Food',
+      kind: 'Food',
+    })),
+
+    ...chains.map(c => ({
+      url: `/library/fast-food/${c.id}/`,
+      title: c.data.name,
+      desc: `${c.data.name} menu ranked by protein per 100 calories, from the chain's own nutrition figures.`,
+      cat: 'Fast food',
+      kind: 'Fast food',
     })),
 
     ...PAGES,

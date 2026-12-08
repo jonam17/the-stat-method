@@ -1,4 +1,7 @@
 ---
+// Structured data goes inside <script> as raw text, so a '<' in any content string ("</script>")
+// could end the element early. Escaping it keeps the JSON identical once parsed (v2.65.2).
+const ldJson = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 import { publishedNutrients } from '../data/nutrients.js';
 import { liveTools, TOOL_GROUPS } from '../data/tools.js';
 import { publishedExercises } from '../data/exercises.js';
@@ -157,10 +160,10 @@ const footerToolGroups = TOOL_GROUPS.filter(g => liveTools().some(t => t.categor
   {SOCIAL.x && <meta name="twitter:creator" content={`@${SOCIAL.x}`} />}
 
   <!-- F-025: structured data -->
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
-  {organization && <script type="application/ld+json" set:html={JSON.stringify(organization)} />}
-  {extraJsonLd.map(item => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+  <script type="application/ld+json" set:html={ldJson(jsonLd)} />
+  <script type="application/ld+json" set:html={ldJson(breadcrumb)} />
+  {organization && <script type="application/ld+json" set:html={ldJson(organization)} />}
+  {extraJsonLd.map(item => <script type="application/ld+json" set:html={ldJson(item)} />)}
 
   <link rel="sitemap" href="/sitemap-index.xml" />
   <!-- Visit statistics (Umami Cloud). Honors Do Not Track; ignores any host but the real site. -->

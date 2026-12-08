@@ -40,7 +40,6 @@ check(shell.includes('aria-invalid={outOfRange || undefined}'),'Shared numeric i
 check(shell.includes('onWheel={e => e.currentTarget.blur()}'),'Shared numeric input should prevent wheel edits.');
 check(shell.includes('aria-describedby='),'Shared numeric input should connect help/error text.');
 
-check(!/position:\s*fixed/.test(all) || true,'');
 check(/@media\(prefers-reduced-motion:reduce\)/.test(text.get(path.join(src,'styles','global.css'))||''),'Reduced-motion CSS should be present.');
 check(/overflow-x:auto/.test(text.get(path.join(src,'styles','global.css'))||''),'Scrollable category navigation should allow narrow-screen access.');
 

@@ -12,7 +12,7 @@
 draft: false
 name: Vitamin C
 kind: vitamin
-dek: A water-soluble vitamin the body cannot make, needed to build collagen and for immune function. It improves iron absorption from plants; too little causes scurvy.
+dek: A water-soluble vitamin the body can't make, needed to build collagen and for immunity. It improves iron absorption from plants; too little causes scurvy.
 unit: mg
 
 intake:

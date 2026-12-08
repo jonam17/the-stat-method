@@ -8,8 +8,8 @@ export function Seg({ label, value, onChange, options, hint }) {
   const hintId = hint ? `${uid}-hint` : undefined;   // F-017
   return (
     <div className="field">
-      {label && <label>{label}</label>}
-      <div className="seg full" role="group" aria-label={label}
+      {label && <label id={`${uid}-label`}>{label}</label>}
+      <div className="seg full" role="group" aria-labelledby={label ? `${uid}-label` : undefined}
            aria-describedby={hintId}>
         {options.map(([v, lbl]) => (
           <button key={v} type="button" aria-pressed={String(value) === String(v)}

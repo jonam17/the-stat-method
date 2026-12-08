@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.23.4"
   },
   "scripts": {
     "dev": "astro dev",
@@ -24,7 +24,7 @@
     "qa:launch": "npm run build && node scripts/launch-qa.mjs",
     "qa:growth": "npm run build && node scripts/growth-qa.mjs",
     "qa:production": "node scripts/validate-production-config.mjs",
-    "qa:predeploy": "npm run qa:production && npm run qa:calculators && npm run qa:ui && npm run qa:articles && npm run qa:readme && npm test && npm run build && npm run check:placeholders && npm run citations -- lint && npm run audit && npm run qa:refusals",
+    "qa:predeploy": "npm run qa:production && npm run qa:calculators && npm run qa:ui && npm run qa:articles && npm run qa:readme && npm test && npm run build && npm run check:placeholders && npm run citations -- lint && npm run audit && npm run qa:refusals && npm run qa:search",
     "qa:smoke": "node scripts/smoke-qa.mjs",
     "qa:release": "npm run qa:predeploy && npm run qa:smoke",
     "qa:articles": "node scripts/article-structure-qa.mjs",
@@ -32,6 +32,7 @@
     "new:article": "node scripts/new-article.mjs",
     "topics": "node scripts/topics.mjs",
     "qa:refusals": "node scripts/refusal-qa.mjs",
+    "qa:search": "node scripts/search-qa.mjs",
     "links": "node scripts/link-check.mjs"
   },
   "dependencies": {

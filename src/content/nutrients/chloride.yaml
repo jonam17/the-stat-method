@@ -26,7 +26,7 @@
 draft: false
 name: Chloride
 kind: mineral
-dek: The partner of sodium in salt, needed for fluid balance and stomach acid. Its official values date from 2005 and were set to match sodium's, molecule for molecule.
+dek: Sodium's partner in salt, needed for fluid balance and stomach acid. Its official values date from 2005 and were set to match sodium's, molecule for molecule.
 unit: g
 
 intake:

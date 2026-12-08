@@ -992,7 +992,7 @@ body{background:var(--paper)}
 .tb-terms{border-left:1px solid var(--line);padding-left:18px;min-width:220px}
 .tool-instrument{padding:clamp(24px,4vw,44px) 0 0}
 .instrument-note{margin:0 0 14px;font-size:13px;line-height:1.45;color:var(--ink-soft)}
-.instrument-note[hidden]{display:none}
+.instrument-note--edited{color:var(--ink)}
 .instrument-label{display:flex;justify-content:space-between;gap:12px;margin-bottom:14px;font-family:var(--mono);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-mute)}
 .instrument-label span:first-child{color:var(--ink)}
 .tool-instrument .calc{margin:0}

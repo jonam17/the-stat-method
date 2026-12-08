@@ -1,0 +1,58 @@
+// v2.65.2: fixes from the December outside audits (ChatGPT codebase audit, Gemini site audit).
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { TOOLS } from '../../data/tools.js';
+
+const read = (p) => readFileSync(new URL(`../../../${p}`, import.meta.url), 'utf8');
+
+describe('outside-audit fixes (v2.65.2)', () => {
+  it('site search is a combobox that tells screen readers which result is active', () => {
+    const s = read('src/components/SiteSearch.astro');
+    expect(s).toContain('role="combobox"');
+    expect(s).toContain('aria-controls="search-results"');
+    expect(s).toContain("setAttribute('aria-activedescendant'");
+    expect(s).toContain('data-search-status');
+  });
+
+  it('site search covers foods and fast-food chains', () => {
+    const s = read('src/pages/search-index.json.js');
+    expect(s).toContain('publishedFoods()');
+    expect(s).toContain('publishedChains()');
+    expect(s).not.toContain('18 tools + 19 articles');
+  });
+
+  it('package.json asks for the Node version the locked Astro needs', () => {
+    const pkg = JSON.parse(read('package.json'));
+    const lock = JSON.parse(read('package-lock.json'));
+    const floor = (r) => (r.match(/(\d+)\.(\d+)\.(\d+)/) || []).slice(1).map(Number);
+    const ours = floor(pkg.engines.node);
+    const astro = floor(lock.packages['node_modules/astro'].engines.node);
+    const cmp = ours[0] - astro[0] || ours[1] - astro[1] || ours[2] - astro[2];
+    expect(cmp).toBeGreaterThanOrEqual(0);
+  });
+
+  it('UI QA has no check that always passes', () => {
+    expect(read('scripts/qa-ui.mjs')).not.toMatch(/\|\|\s*true\s*,/);
+  });
+
+  it('segmented controls are named by their visible label', () => {
+    const s = read('src/components/ToolShell.jsx');
+    expect(s).toContain('aria-labelledby={label ? `${uid}-label` : undefined}');
+  });
+
+  it('structured data escapes "<" so content cannot close the script element', () => {
+    const s = read('src/layouts/BaseLayout.astro');
+    expect(s).toContain(".replace(/</g, '\\\\u003c')");
+    expect(s).not.toMatch(/set:html=\{JSON\.stringify\(/);
+  });
+
+  it('jargon-heavy tool cards say what the tool is for', () => {
+    const desc = (slug) => TOOLS.find(t => t.slug === slug).desc;
+    expect(desc('powerlifting-score')).toMatch(/different body weights/);
+    expect(desc('calories-burned')).not.toMatch(/^MET/);
+    expect(desc('rpe-converter')).toMatch(/how hard it should feel/);
+    const dri = TOOLS.find(t => t.name === 'Micronutrient & DRI Reference');
+    expect(dri.desc).toMatch(/already on its Library page/);
+    expect(dri.more.href).toBe('/library/');
+  });
+});

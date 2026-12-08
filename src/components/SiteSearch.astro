@@ -21,17 +21,22 @@
     <input
       type="search"
       class="search-input"
-      placeholder="Search calculators, articles, pages…"
-      aria-label="Search calculators, articles and pages"
+      placeholder="Search calculators, articles, foods…"
+      aria-label="Search calculators, articles, the library and pages"
       autocomplete="off"
       spellcheck="false"
+      role="combobox"
+      aria-autocomplete="list"
+      aria-controls="search-results"
+      aria-expanded="false"
       data-search-input
     />
     <button type="button" class="search-close" data-search-close aria-label="Close search">ESC</button>
   </div>
   <div class="search-body">
     <p class="search-hint" data-search-hint>Type to search. <kbd>↑</kbd><kbd>↓</kbd> to move, <kbd>↵</kbd> to open.</p>
-    <ul class="search-results" data-search-results role="listbox" aria-label="Search results"></ul>
+    <ul class="search-results" id="search-results" data-search-results role="listbox" aria-label="Search results"></ul>
+    <p class="sr-only" aria-live="polite" data-search-status></p>
   </div>
 </dialog>
 
@@ -41,7 +46,25 @@
     const input = document.querySelector('[data-search-input]');
     const list = document.querySelector('[data-search-results]');
     const hint = document.querySelector('[data-search-hint]');
+    const status = document.querySelector('[data-search-status]');
     if (!dlg || !input || !list) return;
+
+    // Screen readers follow the highlighted result through aria-activedescendant on the input
+    // (v2.65.2): focus stays in the box so typing keeps working, and the reader announces the
+    // option the arrow keys move to. Before, only aria-selected changed and nothing was read.
+    function setActive() {
+      const opts = list.querySelectorAll('[role="option"]');
+      opts.forEach((a, i) => {
+        a.classList.toggle('on', i === active);
+        a.setAttribute('aria-selected', String(i === active));
+      });
+      if (opts[active]) {
+        input.setAttribute('aria-activedescendant', opts[active].id);
+        opts[active].scrollIntoView({ block: 'nearest' });
+      } else {
+        input.removeAttribute('aria-activedescendant');
+      }
+    }
 
     let index = null;
     let items = [];
@@ -62,7 +85,7 @@
     const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
     // Deliberately simple: substring matching over title, description and
-    // category, ranked by where the match lands. With ~40 entries this is
+    // category, ranked by where the match lands. With a couple of hundred entries this is
     // instant and predictable — fuzzy matching would add a dependency and
     // surface odd results on a corpus this small.
     function score(entry, q) {
@@ -84,6 +107,9 @@
         items = [];
         list.innerHTML = '';
         hint.hidden = false;
+        input.setAttribute('aria-expanded', 'false');
+        input.removeAttribute('aria-activedescendant');
+        if (status) status.textContent = '';
         return;
       }
       hint.hidden = true;
@@ -97,7 +123,10 @@
       active = items.length ? 0 : -1;
 
       if (!items.length) {
-        list.innerHTML = '<li class="search-empty">No matches. Try a shorter word.</li>';
+        list.innerHTML = '<li class="search-empty" role="presentation">No matches. Try a shorter word.</li>';
+        input.setAttribute('aria-expanded', 'false');
+        input.removeAttribute('aria-activedescendant');
+        if (status) status.textContent = 'No matches.';
         return;
       }
       // Built with DOM methods, not an HTML template string (v2.34.1). Crawlers read
@@ -113,25 +142,25 @@
       list.replaceChildren(...items.map((e, i) => {
         const a = document.createElement('a');
         a.href = e.url;
+        a.id = `search-opt-${i}`;
+        a.tabIndex = -1;
         a.setAttribute('role', 'option');
-        a.setAttribute('aria-selected', String(i === 0));
-        if (i === 0) a.className = 'on';
         a.append(span('search-kind', e.kind), span('search-title', e.title), span('search-desc', e.desc || ''));
         const li = document.createElement('li');
+        li.setAttribute('role', 'presentation');
         li.append(a);
         return li;
       }));
+      input.setAttribute('aria-expanded', 'true');
+      if (status) status.textContent = `${items.length} result${items.length === 1 ? '' : 's'}.`;
+      setActive();
     }
 
     function move(step) {
-      const links = list.querySelectorAll('a');
+      const links = list.querySelectorAll('[role="option"]');
       if (!links.length) return;
       active = (active + step + links.length) % links.length;
-      links.forEach((a, i) => {
-        a.classList.toggle('on', i === active);
-        a.setAttribute('aria-selected', i === active);
-      });
-      links[active].scrollIntoView({ block: 'nearest' });
+      setActive();
     }
 
     async function open() {

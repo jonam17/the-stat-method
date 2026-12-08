@@ -7,7 +7,7 @@
 draft: false
 name: Vitamin B12
 kind: vitamin
-dek: A vitamin found naturally only in animal foods, needed for nerves, red blood cells and DNA. Absorbing it depends on stomach acid and a protein the stomach makes.
+dek: A vitamin found naturally only in animal foods, needed for nerves, red blood cells and DNA. Absorbing it needs stomach acid and a protein the stomach makes.
 unit: mcg
 
 intake:

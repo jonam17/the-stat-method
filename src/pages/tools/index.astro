@@ -109,7 +109,7 @@ const categoryIntro = {
       <div class="planned-list">
         {planned.map(t => (
           <div class="planned-row">
-            <strong>{t.name}</strong><span>{t.desc}</span><em>Planned</em>
+            <strong>{t.name}</strong><span>{t.desc}{t.more && <> <a href={t.more.href}>{t.more.label} <span aria-hidden="true">→</span></a></>}</span><em>Planned</em>
           </div>
         ))}
       </div>

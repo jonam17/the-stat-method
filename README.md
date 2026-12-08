@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 27 sourced articles · 1,610 unit tests · no framework JavaScript on content pages**
+**20 calculators · 27 sourced articles · 1,617 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -232,7 +232,7 @@ the framework and the engine ports unchanged.
 | Tests | **Vitest** | Engine, components, data and content |
 | Hosting | **Cloudflare Workers** | Static assets, custom domain |
 
-Requires **Node 22+** (Astro 7 dropped 18.x and 20.x).
+Requires **Node 22.23.4 or later** (the floor set by the Astro version in `package-lock.json`; CI tests the latest 22 and 24).
 
 Content pages load **no framework JavaScript** — only a few small inline scripts for the theme,
 search and contents list (about 8 KB uncompressed; the Library and Articles filters add about 3 KB each on their pages). Only pages containing a calculator load
@@ -356,6 +356,32 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.65.2 — Fixes from the December outside audits
+
+From a ChatGPT codebase audit and a Gemini site audit (2026-12-07), checked against the code; only the
+findings that held up are here.
+- **The example-values note no longer disappears.** It used to hide after the first change, so a result
+  built from one of the visitor's figures and four examples looked like theirs. After the first change it
+  now says that any field not yet changed still holds an example value (and is announced politely).
+- **Site search tells screen readers which result is highlighted.** The box is a combobox; the arrow
+  keys move `aria-activedescendant`, a live region reads the number of results, and focus stays in the
+  box. A new browser check, `npm run qa:search` (part of `qa:release`), presses the keys and reads the
+  attributes, and also checks the example note.
+- **Site search covers foods and fast-food chains** (each food page, each chain page and both listing
+  pages; not single menu items, which would swamp the results).
+- **Node floor is now 22.23.4** in `package.json` and the README, the version the locked Astro needs.
+  A test compares the two.
+- **Segmented controls** (Units, Sex, Goal…) are named by their visible label (`aria-labelledby`).
+- **Structured data escapes `<`**, so no content string can close its `<script>` element early.
+- **Removed a UI QA check that could never fail** (`… || true`).
+- **Plainer tool cards:** DOTS/IPF GL/Wilks, Calories Burned and the RPE converter now say what they are
+  for. The planned Micronutrient & DRI Reference says each nutrient's targets are already on its Library
+  page, with a link.
+- **Search descriptions trimmed to 160 characters** on the 11 pages that ran over (8 nutrients; Baseline,
+  FFMI and Strength Standards get their own search description, the on-page intro is unchanged).
+- **README calculator screenshots regenerated** (the TDEE one still showed the old "Moderate × 1.55").
+- 7 new tests; 1,617 in total.
 
 ### v2.65.1 — Publish the NEAT article
 

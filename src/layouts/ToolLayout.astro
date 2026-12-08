@@ -47,6 +47,10 @@ const seoDescriptions = {
   'calories-burned': 'Estimate calories burned for 28 activities, from walking to running, using MET values from the 2024 Adult Compendium of Physical Activities.',
   'one-rep-max': 'Estimate your one-rep max with five formulas, then get a full percentage table and an RPE converter for setting working weights. Free, no sign-up.',
   'caffeine-half-life': 'See how much caffeine from coffee, tea or energy drinks is left at bedtime, shown as a range because its half-life varies widely between people.',
+  // v2.65.2: these three intros ran past 160 characters, so search results cut them off.
+  'baseline': 'Your energy needs, body composition and daily targets from one short form, each worked out by the same engine as its own calculator, so the numbers match.',
+  'ffmi': 'Calculate your fat-free mass index (BMI with the fat removed) for men and women, with a height-adjusted figure and where you sit among adults like you.',
+  'strength-standards': 'Where your squat, bench press or deadlift sits among four strength levels from a published training-status model, by bodyweight multiple, men and women.',
   'deficit-planner': 'Plan a calorie deficit and a goal date with a model that accounts for metabolic slowing, so the projection flattens the way real weight loss does.',
 };
 const metaDescription = seoDescriptions[slug] || intro;
@@ -115,8 +119,10 @@ const toolSchema = tool?.live ? {
         <span>MEASURE · UNDERSTAND · IMPROVE</span>
       </div>
       {/* The fields start with example values so the result is never empty (and search engines and
-          the Tools page examples have something to show). Say so, until the visitor changes one. */}
-      <p class="instrument-note" data-example-note>The fields start with example values, and the result is for them. Change any field to see your own.</p>
+          the Tools page examples have something to show). The note stays for good (v2.65.2): it used to
+          hide after the first change, so a result that was half the visitor's figures and half the
+          examples looked like theirs. After the first change it says unchanged fields are still examples. */}
+      <p class="instrument-note" data-example-note aria-live="polite">The fields start with example values, and the result is for them. Change them to see your own.</p>
       <slot />
     </section>
     <script is:inline>
@@ -124,9 +130,13 @@ const toolSchema = tool?.live ? {
         const note = document.querySelector('[data-example-note]');
         const box = note && note.closest('.tool-instrument');
         if (!box) return;
-        const done = () => { note.hidden = true; box.removeEventListener('input', done); box.removeEventListener('change', done); };
-        box.addEventListener('input', done);
-        box.addEventListener('change', done);
+        const edited = () => {
+          note.textContent = 'Any field you haven\'t changed still holds an example value, and the result uses it.';
+          note.classList.add('instrument-note--edited');
+          box.removeEventListener('input', edited); box.removeEventListener('change', edited);
+        };
+        box.addEventListener('input', edited);
+        box.addEventListener('change', edited);
       })();
     </script>
     <button type="button" class="result-peek" data-result-peek hidden>

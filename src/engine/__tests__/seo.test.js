@@ -29,7 +29,7 @@ describe('meta descriptions', () => {
     const src = readFileSync('src/layouts/ToolLayout.astro', 'utf8');
     const block = src.slice(src.indexOf('const seoDescriptions = {'), src.indexOf('};', src.indexOf('const seoDescriptions = {')));
     const values = [...block.matchAll(/: '((?:[^'\\]|\\.)*)',/g)].map(m => m[1]);
-    expect(values.length).toBe(6);
+    expect(values.length).toBe(9);
     for (const v of values) expect(inRange(v), `${v.length}: ${v}`).toBe(true);
   });
   it('thin sections carry a written introduction with their calculators', () => {
