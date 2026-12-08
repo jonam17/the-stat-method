@@ -357,6 +357,16 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 
 Every release is tagged. Newest first.
 
+### v2.65.0 — NEAT article (draft)
+
+- **New article, `draft: true`:** *NEAT: the calories you burn without exercising*, dated Sunday 2026-12-13
+  (Nutrition, related tool TDEE). Seven references, all read in full (five from PDFs the maintainer
+  supplied, two open access) and checked; review record in
+  `docs/citation-reviews/neat-the-calories-you-burn-without-exercising.md`. Walking as deliberate
+  exercise is left to its own backlog article, as agreed.
+- **Removed `src/data/seo-priority.js`**, unused since v2.64.4 (still in git history at v2.64.3).
+- 1,610 tests.
+
 ### v2.64.4 — Less clutter on Home and Tools
 
 From a second outside review (12/6), the points that held up against the code:
@@ -369,7 +379,7 @@ From a second outside review (12/6), the points that held up against the code:
   stays: it is a real sequence.
 - Checked and left alone: the Articles page has no duplicate visible controls (the second heading is for screen
   readers, the second link list shows only without JavaScript, Clear is hidden until a filter is on).
-- `src/data/seo-priority.js` is no longer imported anywhere; kept for reference.
+- `src/data/seo-priority.js` was left unused by this release; v2.65.0 deletes it.
 - 1,610 tests.
 
 ### v2.64.3 — First-visit fixes
