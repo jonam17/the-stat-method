@@ -4,7 +4,6 @@ dek: "What non-exercise activity is, how much it differs between people, and how
 category: Nutrition
 conclusion: "NEAT is the part of your energy budget you rarely notice. It is large and it varies between people, and it can drift with your diet. So treat any activity multiplier as a first guess and let your weight trend have the final say."
 published: 2026-12-13
-draft: true
 readMinutes: 7
 # aiAssisted: true renders "Drafted with AI assistance, then edited and
 # fact-checked by a human." Set false ONLY if no AI drafted any of it.

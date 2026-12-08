@@ -1,9 +1,9 @@
 # Citation review: NEAT, the calories you burn without exercising
 
 Article: `src/content/articles/neat-the-calories-you-burn-without-exercising.md`
-Verified by: the AI drafting session, 2026-12-07 · Human review: pending (Jonathan Morales)
+Verified by: the AI drafting session, 2026-12-07 · Human review: Jonathan Morales, approved 2026-12-07
 Method: `docs/citation-checklist.md`, six checks per reference, then every cited sentence checked
-against a specific passage. Draft (`draft: true`), dated Sunday 2026-12-13.
+against a specific passage. Approved by the maintainer 2026-12-07; published (scheduled for 2026-12-13) in v2.65.1.
 
 **How to review.** Spot-check the ★ claims against the passages named. If anything doesn't match,
 note it here and send it back to a drafting session; don't un-draft.

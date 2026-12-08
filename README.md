@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 26 sourced articles · 1,610 unit tests · no framework JavaScript on content pages**
+**20 calculators · 27 sourced articles · 1,610 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,12 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.65.1 — Publish the NEAT article
+
+- *NEAT: the calories you burn without exercising* loses `draft: true` after the maintainer's review
+  (2026-12-07). It is dated Sunday 2026-12-13, so it appears with that day's 10:00 UTC rebuild.
+- README headline: 27 articles. 1,610 tests.
 
 ### v2.65.0 — NEAT article (draft)
 
