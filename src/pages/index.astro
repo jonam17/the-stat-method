@@ -89,7 +89,6 @@ const pillars = [
     <div class="hp-trust-grid">
       {pillars.map((p, i) => (
         <div>
-          <span class="hp-num">{String(i + 1).padStart(2, '0')}</span>
           <h3>{p.t}</h3>
           <p>{p.d}</p>
         </div>
@@ -100,7 +99,7 @@ const pillars = [
   <section class="wrap section instruments-section">
     <div class="section-head section-head-wide">
       <div>
-        <span class="eyebrow">THE INSTRUMENTS</span>
+        <span class="eyebrow">Calculators</span>
         <h2>Tools built like tools.</h2>
       </div>
       <p>Small, focused calculators. Each one exposes the model behind the result and links you to the source material.</p>
@@ -109,7 +108,6 @@ const pillars = [
       {/* liveTools(), not TOOLS: the raw list includes unreleased entries. */}
       {liveTools().slice(0, 10).map((t, i) => (
         <a class="instrument-row" href={`/tools/${t.slug}/`}>
-          <span class="instrument-num">{String(i + 1).padStart(2, '0')}</span>
           <span class="instrument-name">{t.name}</span>
           <span class="instrument-desc">{t.desc}</span>
           <span class="instrument-arrow" aria-hidden="true">↗</span>
@@ -122,7 +120,7 @@ const pillars = [
   <section class="wrap section hp-sec">
     <div class="section-head section-head-wide">
       <div>
-        <span class="eyebrow">THE LIBRARY</span>
+        <span class="eyebrow">Reference library</span>
         <h2>Reference you can check.</h2>
       </div>
       <p>Nutrients, everyday foods, fast-food menus and exercises: what each provides or does, compared side by side. Every value names its source.</p>
@@ -166,7 +164,7 @@ const pillars = [
   <section class="wrap section hp-sec">
     <div class="section-head section-head-wide">
       <div>
-        <span class="eyebrow">FIELD NOTES</span>
+        <span class="eyebrow">Latest articles</span>
         <h2>The research, explained.</h2>
       </div>
       <p>The latest of {articles.length} articles. Every claim is cited, and each one ends with the calculator that puts it to use.</p>
@@ -213,7 +211,6 @@ const pillars = [
     text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:3px;white-space:nowrap}
   .hp-trust-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
   .hp-trust-grid > div{border-top:2px solid var(--line-strong);padding-top:11px}
-  .hp-num{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--signal-text)}
   .hp-trust-grid h3{font-family:var(--display);font-weight:600;font-size:15px;margin:6px 0 5px}
   .hp-trust-grid p{font-size:13px;line-height:1.5;color:var(--ink-soft);margin:0}
 

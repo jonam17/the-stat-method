@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 27 sourced articles · 1,617 unit tests · no framework JavaScript on content pages**
+**20 calculators · 27 sourced articles · 1,621 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,21 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.65.3 — Fewer labels
+
+From the same ChatGPT audit, approved 2026-12-07; colours, type and layout are unchanged.
+- **Tools:** no "LIVE" pill on the 20 calculators (every one had it, so it said nothing), no row numbers,
+  no "01 / ENERGY" numbers over the category headings; "07 / IN DEVELOPMENT" is now "In development".
+  The "On this page" jump list keeps its numbers.
+- **Every calculator:** "01 / RUN THE INSTRUMENT · MEASURE · UNDERSTAND · IMPROVE" is now one plain
+  "Calculator" label. The tagline stays on the home page. "All field notes" under Read next is "All articles".
+- **Home:** section labels "Calculators", "Reference library" and "Latest articles" (were "The instruments",
+  "The library" and "Field notes"); no numbers on the four trust points or the calculator rows.
+- **Resources:** entries and groups are no longer numbered; group labels keep the resource count.
+- Unused `.pill-live` and numbering styles removed. Checked at 360px and 1440px, light and dark: no
+  sideways scrolling, axe 0 problems.
+- 4 new tests; 1,621 in total.
 
 ### v2.65.2 — Fixes from the December outside audits
 

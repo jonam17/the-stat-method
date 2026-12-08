@@ -56,3 +56,29 @@ describe('outside-audit fixes (v2.65.2)', () => {
     expect(dri.more.href).toBe('/library/');
   });
 });
+
+describe('less labelling (v2.65.3)', () => {
+  it('Tools rows carry no numbers and no LIVE pill', () => {
+    const s = read('src/pages/tools/index.astro');
+    expect(s).not.toContain('pill-live');
+    expect(s).not.toContain('tp-num');
+    expect(s).not.toMatch(/padStart\(2, '0'\)\} \/ \{group\}/);
+    expect(s).not.toContain('07 / IN DEVELOPMENT');
+  });
+  it('calculators show a plain label, not a number and the tagline', () => {
+    const s = read('src/layouts/ToolLayout.astro');
+    expect(s).not.toContain('01 / RUN THE INSTRUMENT');
+    expect(s).not.toContain('MEASURE · UNDERSTAND · IMPROVE');
+  });
+  it('Home uses plain section names and keeps its tagline once', () => {
+    const s = read('src/pages/index.astro');
+    for (const old of ['THE INSTRUMENTS', 'THE LIBRARY', 'FIELD NOTES', 'hp-num', 'instrument-num']) expect(s).not.toContain(old);
+    for (const now of ['>Calculators<', '>Reference library<', '>Latest articles<']) expect(s).toContain(now);
+    expect(s).toContain('MEASURE · UNDERSTAND · IMPROVE');
+  });
+  it('Resources rows are not numbered', () => {
+    const s = read('src/pages/resources.astro');
+    expect(s).not.toContain('rs-num');
+    expect(s).not.toMatch(/num\(gi \+ 1\)/);
+  });
+});

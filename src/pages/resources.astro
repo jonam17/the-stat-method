@@ -1,7 +1,7 @@
 ---
 /**
  * The Resources page (roadmap item 58, v2.42.0), in the style of the Tools page:
- * hero, the three inclusion rules, a sticky jump bar, then one numbered section
+ * hero, the three inclusion rules, a sticky jump bar, then one section
  * per group with compact rows. Content comes from src/data/resources.js.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -11,7 +11,6 @@ import { RESOURCES } from '../data/resources.js';
 const slug = s => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const total = RESOURCES.reduce((n, g) => n + g.items.length, 0);
 const withCaveats = RESOURCES.reduce((n, g) => n + g.items.filter(i => i.caveat).length, 0);
-const num = n => String(n).padStart(2, '0');
 ---
 <BaseLayout title="Resources — The Stat Method"
   description="Trackers, primary sources, and people worth following — with honest notes on where each is strong and where to read critically.">
@@ -47,7 +46,7 @@ const num = n => String(n).padStart(2, '0');
         <section class="tool-group rs-group" id={slug(g.group)} aria-labelledby={`${slug(g.group)}-h`}>
           <div class="tool-group-head">
             <div>
-              <span class="eyebrow">{num(gi + 1)} / {g.items.length} {g.items.length === 1 ? 'resource' : 'resources'}</span>
+              <span class="eyebrow">{g.items.length} {g.items.length === 1 ? 'resource' : 'resources'}</span>
               <h2 id={`${slug(g.group)}-h`}>{g.group}</h2>
             </div>
             <p>{g.blurb}{g.affiliate && <> <span class="res-aff">Contains affiliate links</span></>}</p>
@@ -55,7 +54,6 @@ const num = n => String(n).padStart(2, '0');
           <ul class="rs-list">
             {g.items.map((i, ii) => (
               <li class="rs-row">
-                <span class="rs-num">{num(ii + 1)}</span>
                 <div class="rs-main">
                   <h3>
                     {i.url
@@ -99,10 +97,9 @@ const num = n => String(n).padStart(2, '0');
   .rs-group .tool-group-head p{max-width:54ch}
   .rs-group .res-aff{margin-left:6px;vertical-align:middle}
   .rs-list{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
-  .rs-row{display:grid;grid-template-columns:54px minmax(170px,.9fr) minmax(0,2fr) 92px;
-    grid-template-areas:"num main body cost";gap:8px 22px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+  .rs-row{display:grid;grid-template-columns:minmax(170px,.9fr) minmax(0,2fr) 92px;
+    grid-template-areas:"main body cost";gap:8px 22px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
   .rs-row:hover{background:#EFEDE8}
-  .rs-num{grid-area:num;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--ink-mute);padding-top:4px}
   .rs-main{grid-area:main;display:grid;gap:4px;align-content:start;min-width:0}
   .rs-main h3{font-family:var(--display);font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.25;margin:0;overflow-wrap:anywhere}
   .rs-main h3 a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line-strong)}
@@ -122,8 +119,8 @@ const num = n => String(n).padStart(2, '0');
     .rs-suggest{grid-template-columns:1fr;gap:12px}
   }
   @media (max-width:760px){
-    .rs-row{grid-template-columns:32px minmax(0,1fr);
-      grid-template-areas:"num main" "num cost" "num body";gap:8px 12px}
+    .rs-row{grid-template-columns:minmax(0,1fr);
+      grid-template-areas:"main" "cost" "body";gap:8px 12px}
     .rs-cost{justify-self:start;padding-top:0}
   }
   :global(:root[data-theme="dark"]) .rs-row:hover{background:#171717}

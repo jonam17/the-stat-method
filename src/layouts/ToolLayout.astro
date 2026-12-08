@@ -115,8 +115,7 @@ const toolSchema = tool?.live ? {
 
     <section class="tool-instrument" aria-label={instrumentLabel}>
       <div class="instrument-label">
-        <span>01 / RUN THE INSTRUMENT</span>
-        <span>MEASURE · UNDERSTAND · IMPROVE</span>
+        <span>Calculator</span>
       </div>
       {/* The fields start with example values so the result is never empty (and search engines and
           the Tools page examples have something to show). The note stays for good (v2.65.2): it used to
@@ -174,7 +173,7 @@ const toolSchema = tool?.live ? {
 
     {articles.length > 0 && (
       <section class="related-tools">
-        <div class="section-head"><h2>Read next</h2><a href="/articles/">ALL FIELD NOTES ↗</a></div>
+        <div class="section-head"><h2>Read next</h2><a href="/articles/">ALL ARTICLES ↗</a></div>
         <div class="cards">
           {articles.map(a => (
             <a class="card" href={`/articles/${a.id}/`}>

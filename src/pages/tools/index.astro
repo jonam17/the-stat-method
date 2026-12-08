@@ -70,7 +70,6 @@ const categoryIntro = {
           <section class="tool-group" id={group.toLowerCase()}>
             <div class="tool-group-head">
               <div>
-                <span class="eyebrow">{String(i + 1).padStart(2, '0')} / {group}</span>
                 <h2>{group}</h2>
               </div>
               <p>{categoryIntro[group]}</p>
@@ -80,9 +79,8 @@ const categoryIntro = {
                 const e = toolExample(t.slug);
                 return (
                   <a class="tp-row" href={`/tools/${t.slug}/`}>
-                    <span class="tp-num">{String(index + 1).padStart(2, '0')}</span>
                     <span class="tp-main">
-                      <span class="tp-name"><strong>{t.name}</strong><span class="pill-live">LIVE</span></span>
+                      <span class="tp-name"><strong>{t.name}</strong></span>
                       <span class="tp-desc">{t.desc}</span>
                       <span class="tp-io"><b>You enter</b><span>{e.enter}</span><b>You get</b><span>{e.get}</span></span>
                     </span>
@@ -103,7 +101,7 @@ const categoryIntro = {
 
     <section class="tools-development">
       <div>
-        <span class="eyebrow">07 / IN DEVELOPMENT</span>
+        <span class="eyebrow">In development</span>
         <h2>What's next.</h2>
       </div>
       <div class="planned-list">
@@ -120,10 +118,9 @@ const categoryIntro = {
 <style>
   /* Calculator rows with "You enter / You get" and a worked example (roadmap item 11, v2.45.0).
      Examples come from src/data/tool-examples.js, computed at build time. */
-  .tp-row{display:grid;grid-template-columns:54px minmax(0,1.35fr) minmax(220px,1fr);gap:22px;padding:18px 0;
+  .tp-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,1fr);gap:22px;padding:18px 0;
     border-bottom:1px solid var(--line);text-decoration:none;color:inherit;align-items:start;transition:background .15s}
   .tp-row:hover{background:#EFEDE8}
-  .tp-num{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--ink-mute);padding-top:4px}
   .tp-main{display:grid;gap:5px;min-width:0}
   .tp-name{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
   .tp-main strong{font-family:var(--display);font-size:16px;letter-spacing:-.01em}
@@ -135,8 +132,7 @@ const categoryIntro = {
   .tp-in{font-size:12px;color:var(--ink-soft);line-height:1.45}
   .tp-out{font-family:var(--display);font-size:14px;font-weight:600;line-height:1.35;color:var(--ink);font-variant-numeric:tabular-nums}
   @media (max-width:860px){
-    .tp-row{grid-template-columns:32px minmax(0,1fr);gap:10px 12px}
-    .tp-ex{grid-column:2}
+    .tp-row{grid-template-columns:minmax(0,1fr);gap:10px 12px}
   }
   :global(:root[data-theme="dark"]) .tp-row:hover{background:#171717}
 </style>
