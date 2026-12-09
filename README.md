@@ -357,6 +357,16 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 
 Every release is tagged. Newest first.
 
+### v2.67.0 — Alcohol and training article (draft)
+
+- **New article, `draft: true`:** *Alcohol and training: muscle, recovery and calories*, dated Sunday
+  2026-12-27 (Nutrition, related tool Macro Calculator). Six references, all open access or a government
+  page and all read: Parr 2014, Lakićević 2019, Pietilä 2018 (two authors work for the company that
+  made the recorder, stated in the article), Kwok 2019, the NIAAA standard-drink page, and the
+  2025–2030 Dietary Guidelines (one neutral sentence: "consume less alcohol", no daily number). The
+  paper's "12 standard drinks" is converted to US drinks in the text and labelled as our arithmetic.
+  Review record in `docs/citation-reviews/alcohol-and-training-muscle-recovery-and-calories.md`.
+
 ### v2.66.1 — New logo: the three-bar S
 
 From brand guide v4 and its logo kit (2026-12-08), before the 12/13 design freeze.
