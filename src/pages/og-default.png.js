@@ -1,15 +1,17 @@
 /**
- * The site-wide share card, for pages without their own. Built into dist/ like the
- * per-page cards, so a build no longer rewrites a committed public/og-default.png.
+ * The site-wide share card, for pages without their own.
+ *
+ * Since v2.66.1 this is the designed card from the brand kit (The-Stat-Method-Logo-Kit,
+ * web/og-image.png: the three-bar S, the wordmark, the tagline and the descriptor inside
+ * Datum corners), served as-is. Per-page cards are still generated (src/og/pages.js) and
+ * carry the same mark. The old generated default needed the instrument count; the kit
+ * card names no count, so nothing on it can go stale.
  */
-import { defaultCardSvg, toPng } from '../og/card.js';
-import { SITE } from '../site.config.js';
-import { liveTools } from '../data/tools.js';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 
 export async function GET() {
-  const svg = defaultCardSvg({
-    name: SITE.name, tagline: SITE.tagline,
-    instruments: liveTools().filter(t => t.slug).length,   // derived, so it cannot go stale
-  });
-  return new Response(await toPng(svg), { headers: { 'Content-Type': 'image/png' } });
+  // The build runs from the repo root.
+  const png = await readFile(join(process.cwd(), 'src/og/site-card.png'));
+  return new Response(png, { headers: { 'Content-Type': 'image/png' } });
 }

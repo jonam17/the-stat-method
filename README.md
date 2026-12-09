@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 27 sourced articles · 1,621 unit tests · no framework JavaScript on content pages**
+**20 calculators · 27 sourced articles · 1,626 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,24 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.66.1 — New logo: the three-bar S
+
+From brand guide v4 and its logo kit (2026-12-08), before the 12/13 design freeze.
+- **Header and footer:** the old three-colour bar glyph in a box is replaced by the three-bar S, inline
+  SVG at 24px (the mark's own grid, so every bar is a whole pixel). The S follows the theme
+  (`currentColor`); the middle bar is `--signal`, so in dark mode it is the brighter `#FF6B33`.
+- **Icons:** `favicon.svg` (was an orange "E"), `favicon.ico`, `apple-touch-icon.png`, plus
+  `icon-192.png`, `icon-512.png` and `icon-maskable-512.png` from the kit. The kit's 16px favicon put
+  the hooks on half pixels (3.5 units); here they are 4, so the smallest size stays sharp.
+- **Web manifest:** the name is "The Stat Method" (was "STATMETHOD"), short name "Stat Method", the
+  kit's PNG icons, graphite background.
+- **Share cards:** every per-page card draws the S in place of the old bars; the site-wide card is now
+  the kit's designed `og-image.png` (kept at `src/og/site-card.png`).
+- **Home title:** "The Stat Method — Health, Fitness & Nutrition Tools", matching the descriptor.
+- `scripts/make-favicons.mjs` and `npm run favicons` are removed: the icons now come from the brand kit,
+  and the script would have overwritten the kit's touch icon.
+- 5 new tests; 1,626 in total.
 
 ### v2.66.0 — HIIT versus steady cardio article (draft)
 

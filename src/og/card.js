@@ -77,12 +77,11 @@ export function wrap(font, text, size, maxWidth) {
 const MARGIN = 90, TEXT_W = W - 2 * MARGIN;
 const RULE_Y = 486, FOOT_Y = 542;
 
-/** The brand glyph: the taxonomy triad as a bar readout. */
+/** The brand mark: the three-bar S (brand guide v4), 56px tall at s = 1, ink with a signal bar. */
 const glyph = (x, y, s = 1) =>
-  `<g transform="translate(${x},${y}) scale(${s})">` +
-  `<rect x="0" y="26" width="16" height="30" fill="${PALETTE.nutrition}"/>` +
-  `<rect x="24" y="0" width="16" height="56" fill="${PALETTE.training}"/>` +
-  `<rect x="48" y="14" width="16" height="42" fill="${PALETTE.recovery}"/></g>`;
+  `<g transform="translate(${x},${y}) scale(${(56 / 24) * s})">` +
+  `<path d="M0 0h24v4h-24zM20 0h4v7h-4zM0 0h4v14h-4zM20 10h4v14h-4zM0 20h24v4h-24zM0 17h4v7h-4z" fill="${PALETTE.ink}"/>` +
+  `<rect x="4" y="10" width="16" height="4" fill="${PALETTE.signal}"/></g>`;
 
 /**
  * A page's card. Every string is drawn whole or not at all: the title shrinks to fit

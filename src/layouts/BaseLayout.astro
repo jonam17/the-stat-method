@@ -202,7 +202,9 @@ const footerToolGroups = TOOL_GROUPS.filter(g => liveTools().some(t => t.categor
   <nav class="nav">
     <div class="nav-in">
       <a class="brand" href="/">
-        <span class="glyph"><span><i></i><i></i><i></i></span></span>
+        {/* The three-bar S (brand guide v4, 2026-12-08). currentColor follows the theme; the
+            middle bar is --signal, a brighter orange in dark mode for contrast. */}
+        <svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h24v4h-24zM20 0h4v7h-4zM0 0h4v14h-4zM20 10h4v14h-4zM0 20h24v4h-24zM0 17h4v7h-4z"/><rect x="4" y="10" width="16" height="4" fill="var(--signal)"/></svg>
         <span class="brandname">The Stat Method<small>Evidence-based health · fitness · nutrition</small></span>
       </a>
       <div class="navlinks desktop-navlinks">
@@ -267,7 +269,7 @@ const footerToolGroups = TOOL_GROUPS.filter(g => liveTools().some(t => t.categor
       <div class="foot">
         <div>
           <a class="brand foot-brand" href="/">
-            <span class="glyph"><span><i></i><i></i><i></i></span></span>
+            <svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h24v4h-24zM20 0h4v7h-4zM0 0h4v14h-4zM20 10h4v14h-4zM0 20h24v4h-24zM0 17h4v7h-4z"/><rect x="4" y="10" width="16" height="4" fill="var(--signal)"/></svg>
             <span class="brandname">The Stat Method</span>
           </a>
           {/* The mission, compact. Was a description of what the site is; this says

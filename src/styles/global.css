@@ -63,13 +63,9 @@ button{font-family:inherit}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;
   height:64px;max-width:var(--wrap);margin:0 auto;padding:0 clamp(16px,4vw,32px)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
-.glyph{width:32px;height:32px;border:1.5px solid var(--ink);border-radius:0;
-  display:grid;place-items:center}
-.glyph span{display:flex;gap:2.5px;align-items:flex-end}
-.glyph i{width:3.5px;border-radius:0;display:block}
-.glyph i:nth-child(1){height:9px;background:var(--nutrition)}
-.glyph i:nth-child(2){height:15px;background:var(--training)}
-.glyph i:nth-child(3){height:11px;background:var(--recovery)}
+/* The mark sits on a 24-unit grid, so it is drawn at 24px (whole-pixel bars) and never
+   at in-between sizes, where the 4-unit bars would land on fractions of a pixel. */
+.glyph{display:block;width:24px;height:24px;flex:0 0 auto;color:var(--ink)}
 .brandname{font-family:var(--display);font-weight:700;font-size:16.5px;letter-spacing:-.01em}
 .brandname small{display:block;font-family:var(--mono);font-size:8.5px;font-weight:400;
   letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);margin-top:1px}
@@ -836,10 +832,6 @@ dialog::backdrop{overflow:hidden;overscroll-behavior:contain}
 body{background:var(--paper)}
 .nav{background:var(--paper);border-bottom-color:#DAD8D2}
 .navlinks a:hover,.navlinks a.on{background:#EDEBE6}
-.glyph{border-color:var(--ink);border-radius:0}
-.glyph i:nth-child(1){background:var(--signal-warm)}
-.glyph i:nth-child(2){background:var(--signal)}
-.glyph i:nth-child(3){background:var(--signal-blue)}
 .brandname{letter-spacing:.02em}
 .brandname small{color:var(--ink-mute)}
 
@@ -1067,7 +1059,6 @@ button,input,select{touch-action:manipulation}
      exactly as before. */
   .nav-in{padding-left:14px;padding-right:14px;gap:8px}
   .brand{gap:8px}
-  .glyph{width:29px;height:29px}
 }
 
 /* Phase 9 — focused acquisition entry points */
