@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 29 sourced articles · 1,656 unit tests · no framework JavaScript on content pages**
+**20 calculators · 29 sourced articles · 1,658 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,16 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.72.0 — Homepage: five tools, orange hover, "References you can check."
+
+- The homepage tools list shows a chosen five instead of the first ten in data order: Baseline, Macro,
+  TDEE, One-Rep Max, Heart Rate Zones (one per main use; revisit after the 12/17 Search Console read).
+  "View all 20 tools" still links to the full list.
+- Tool rows now take the same orange hover cue as the homepage article rows: name underlined in
+  `--signal`, arrow turns orange (the grey tint and nudge stay).
+- Library section heading: "Reference you can check." → "References you can check."
+- No orange words added to section headings: `--signal` stays on the hero's "measuring." only.
 
 ### v2.71.0 — Resources: Nourish; new "On this page" index
 

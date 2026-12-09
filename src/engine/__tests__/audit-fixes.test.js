@@ -106,3 +106,21 @@ describe('page index descriptions and Nourish (v2.71.0)', () => {
     expect(readFileSync('src/pages/tools/index.astro', 'utf8')).toMatch(/desc: categoryIntro\[g\]/);
   });
 });
+
+// v2.72.0: homepage tools list is a chosen five, Baseline first; orange hover; heading wording.
+describe('homepage tools list (v2.72.0)', () => {
+  it('lists five live tools, Baseline first', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { liveTools } = await import('../../data/tools.js');
+    const src = readFileSync('src/pages/index.astro', 'utf8');
+    const list = JSON.parse(src.match(/const HOME_TOOLS = (\[[^\]]*\])/)[1].replace(/'/g, '"'));
+    expect(list).toHaveLength(5);
+    expect(list[0]).toBe('baseline');
+    for (const s of list) expect(liveTools().some(t => t.slug === s), s).toBe(true);
+    expect(src).toMatch(/References you can check\./);
+  });
+  it('tool rows use the orange hover cue', async () => {
+    const { readFileSync } = await import('node:fs');
+    expect(readFileSync('src/styles/global.css', 'utf8')).toMatch(/\.instrument-row:hover \.instrument-name\{[^}]*var\(--signal\)/);
+  });
+});

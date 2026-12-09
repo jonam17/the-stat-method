@@ -9,6 +9,7 @@ import { rowsOf, publishedChains } from '../data/fast-food.js';
 import { publishedFoods } from '../data/foods.js';
 
 const articles = await publishedArticles();
+const HOME_TOOLS = ['baseline', 'macro-calculator', 'tdee-calculator', 'one-rep-max', 'heart-rate-zones'];
 const latest = articles.slice(0, 3);
 const nutrients = await publishedNutrients();
 const exercises = await publishedExercises();
@@ -105,8 +106,9 @@ const pillars = [
       <p>Small, focused calculators. Each one exposes the model behind the result and links you to the source material.</p>
     </div>
     <div class="instrument-list">
-      {/* liveTools(), not TOOLS: the raw list includes unreleased entries. */}
-      {liveTools().slice(0, 10).map((t, i) => (
+      {/* A chosen five (v2.72.0), Baseline first: one per main reason people come. Revisit after the
+          12/17 Search Console read. Looked up in liveTools() so an unreleased slug can never show. */}
+      {HOME_TOOLS.map(slug => liveTools().find(t => t.slug === slug)).filter(Boolean).map((t, i) => (
         <a class="instrument-row" href={`/tools/${t.slug}/`}>
           <span class="instrument-name">{t.name}</span>
           <span class="instrument-desc">{t.desc}</span>
@@ -121,7 +123,7 @@ const pillars = [
     <div class="section-head section-head-wide">
       <div>
         <span class="eyebrow">Reference library</span>
-        <h2>Reference you can check.</h2>
+        <h2>References you can check.</h2>
       </div>
       <p>Nutrients, everyday foods, fast-food menus and exercises: what each provides or does, compared side by side. Every value names its source.</p>
     </div>
