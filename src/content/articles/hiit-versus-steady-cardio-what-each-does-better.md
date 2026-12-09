@@ -4,7 +4,6 @@ dek: "Intervals raise fitness a little more in less time. For fat loss the two c
 category: Exercise
 conclusion: "HIIT edges steady cardio for fitness and saves time, but not for fat loss, where the two are about even. Outside the lab, HIIT is the one people tend to stop doing, so pick the one you will keep doing, or mix them."
 published: 2026-12-20
-draft: true
 readMinutes: 6
 # aiAssisted: true renders "Drafted with AI assistance, then edited and
 # fact-checked by a human." Set false ONLY if no AI drafted any of it.

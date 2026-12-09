@@ -1,9 +1,9 @@
 # Citation review: HIIT versus steady cardio, what each does better
 
 Article: `src/content/articles/hiit-versus-steady-cardio-what-each-does-better.md`
-Verified by: the AI drafting session, 2026-12-08 · Human review: pending (Jonathan Morales)
+Verified by: the AI drafting session, 2026-12-08 · Human review: Jonathan Morales, 2026-12-09
 Method: `docs/citation-checklist.md`, six checks per reference, then every cited sentence checked
-against a specific passage. Draft (`draft: true`), dated Sunday 2026-12-20.
+against a specific passage. Published Sunday 2026-12-20 (draft flag removed after human review, v2.69.0).
 
 **How to review.** Spot-check the ★ claims against the passages named. If anything doesn't match,
 note it here and send it back to a drafting session; don't un-draft.

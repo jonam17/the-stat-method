@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 28 sourced articles · 1,626 unit tests · no framework JavaScript on content pages**
+**20 calculators · 29 sourced articles · 1,626 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,12 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.69.0 — Publish: HIIT versus steady cardio
+
+- *HIIT versus steady cardio: what each does better* reviewed and approved by the maintainer
+  (2026-12-09). `draft: true` removed; it goes live with the Sunday 2026-12-20 10:00 UTC rebuild.
+  Review record signed. README headline: 29 articles.
 
 ### v2.68.1 — HIIT draft: Milanović comparison corrected
 
