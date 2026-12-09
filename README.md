@@ -357,6 +357,15 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 
 Every release is tagged. Newest first.
 
+### v2.66.0 — HIIT versus steady cardio article (draft)
+
+- **New article, `draft: true`:** *HIIT versus steady cardio: what each does better*, dated Sunday
+  2026-12-20 (Exercise, related tool Heart Rate Zones). Seven references: six read in full (three
+  from PDFs the maintainer supplied, two open access, Milanović 2015 as already checked for the VO2 max
+  article), Rognmo 2012 from its abstract only. The retracted 2019 BJSM review is named as retracted,
+  not used. Review record in `docs/citation-reviews/hiit-versus-steady-cardio-what-each-does-better.md`.
+- 1,621 tests.
+
 ### v2.65.3 — Fewer labels
 
 From the same ChatGPT audit, approved 2026-12-07; colours, type and layout are unchanged.
