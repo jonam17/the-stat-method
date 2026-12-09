@@ -43,7 +43,8 @@ const categoryIntro = {
     </header>
 
     <PageIndex heading="On this page" unit="tools"
-      items={groups.filter(g => live.some(t => t.category === g)).map(g => ({ href: `#${g.toLowerCase()}`, name: g, count: live.filter(t => t.category === g).length }))} />
+      items={groups.filter(g => live.some(t => t.category === g)).map(g => ({ href: `#${g.toLowerCase()}`, name: g, count: live.filter(t => t.category === g).length, desc: categoryIntro[g] }))}
+      more={{ href: '/resources/', label: 'Go to resources' }} />
 
     <section class="tools-start" aria-labelledby="start-here">
       <div class="tools-start-head">

@@ -26,7 +26,8 @@ const withCaveats = RESOURCES.reduce((n, g) => n + g.items.filter(i => i.caveat)
       </div>
     </header>
 
-    <PageIndex heading="On this page" unit="resources" items={RESOURCES.map(g => ({ href: `#${slug(g.group)}`, name: g.group, count: g.items.length }))} />
+    <PageIndex heading="On this page" unit="resources" items={RESOURCES.map(g => ({ href: `#${slug(g.group)}`, name: g.group, count: g.items.length, desc: g.summary }))}
+      more={{ href: '/tools/', label: 'Go to the calculators' }} />
 
     <section class="rs-rules" aria-labelledby="rs-rules-h">
       <h2 id="rs-rules-h" class="eyebrow">Three rules govern what appears on this page</h2>

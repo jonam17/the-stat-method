@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 29 sourced articles · 1,653 unit tests · no framework JavaScript on content pages**
+**20 calculators · 29 sourced articles · 1,656 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,18 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.71.0 — Resources: Nourish; new "On this page" index
+
+- **Nourish** added under Testing & clinical services: registered dietitians by video, billed to
+  insurance. Caveat states that its outcome figures are its own with no method, that it now also offers
+  labs and GLP-1 prescriptions, and that "$0" depends on your plan. Group blurb now reads "a measurement
+  or a professional".
+- **"On this page" index** (Resources and Tools) redesigned as a two-column grid: number, section name,
+  count, a one-line description and an arrow, with a link to the other hub page underneath. Keeps the
+  "On this page" heading and sentence-case names; no decorative labels (in line with v2.65.3). One column
+  on phones, where the count shows as a number only. New `summary` field on each Resources group.
+  Article sidebar contents unchanged. axe: 0 violations on both pages, light and dark, 360 and 1440 px.
 
 ### v2.70.0 — Three foods as drafts: tuna, peanut butter, avocado
 

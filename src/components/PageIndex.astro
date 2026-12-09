@@ -1,28 +1,41 @@
 ---
 /**
- * "On this page" list for long hub pages (Resources, Tools). Roadmap item 64, v2.47.0.
+ * "On this page" list for long hub pages (Resources, Tools). Roadmap item 64, v2.47.0;
+ * redesigned v2.71.0 as a two-column grid with a one-line description per section.
  *
- * Replaces the sticky horizontal jump bar. Follows Nielsen Norman Group's table-of-contents guidance
- * and the Canada.ca in-page table of contents pattern: a visible "On this page" heading so the links
- * read as in-page, placed near the top below the intro, not sticky (a sticky bar under the site
- * header reads as global navigation), every heading shown, in columns when there are many. Each
- * section ends with a "back to the list" link (see .to-index) in place of a sticky bar.
+ * Follows Nielsen Norman Group's table-of-contents guidance and the Canada.ca in-page table of
+ * contents pattern: a visible "On this page" heading so the links read as in-page, placed near the
+ * top below the intro, not sticky (a sticky bar under the site header reads as global navigation),
+ * every heading shown. Each section ends with a "back to the list" link (see .to-index).
+ * v2.71.0 keeps that heading and sentence-case names (all-caps monospace names read slower) and adds
+ * no decorative labels (codes, revision numbers), in line with the v2.65.3 label cut.
  */
-const { items, unit = 'items', heading = 'On this page', label = heading } = Astro.props;
-// items: [{ href: '#id', name: 'Group name', count: 6 }]
+const { items, unit = 'items', heading = 'On this page', label = heading, more } = Astro.props;
+// items: [{ href: '#id', name: 'Group name', count: 6, desc: 'One line, about 60 characters.' }]
+// more (optional): { href: '/tools/', label: 'Go to the calculators' } — shown under the grid.
 const num = n => String(n).padStart(2, '0');
+const total = items.reduce((n, it) => n + it.count, 0);
+const one = n => (n === 1 ? unit.replace(/s$/, '') : unit);
 ---
 <nav class="page-index" id="on-this-page" aria-labelledby="on-this-page-h">
-  <h2 id="on-this-page-h">{heading}</h2>
+  <div class="pi-head">
+    <h2 id="on-this-page-h">{heading}</h2>
+    <span class="pi-total">{items.length} sections · {total} {one(total)}</span>
+  </div>
   <ol>
     {items.map((it, i) => (
       <li>
         <a href={it.href}>
-          <b>{num(i + 1)}</b>
-          <span>{it.name}</span>
-          <i>{it.count}<span class="sr-only"> {it.count === 1 ? unit.replace(/s$/, '') : unit}</span></i>
+          <span class="pi-top">
+            <b>{num(i + 1)}</b>
+            <span class="pi-name">{it.name}</span>
+            <i>{it.count}<span class="pi-unit"> {one(it.count)}</span></i>
+          </span>
+          {it.desc && <span class="pi-desc">{it.desc}</span>}
+          <span class="pi-arrow" aria-hidden="true">↓</span>
         </a>
       </li>
     ))}
   </ol>
+  {more && <a class="pi-more" href={more.href}>{more.label} <span aria-hidden="true">→</span></a>}
 </nav>

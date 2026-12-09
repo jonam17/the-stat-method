@@ -11,6 +11,7 @@
 export const RESOURCES = [
   {
     group: 'Tracking & data',
+    summary: 'Apps for logging food, training and runs.',   // one line for the "On this page" index (v2.71.0)
     blurb: 'Software worth the time it takes to set up. Most have usable free tiers; the paid ones are labelled.',
     items: [
       { name: 'Cronometer', url: 'https://cronometer.com',
@@ -44,6 +45,7 @@ export const RESOURCES = [
   },
   {
     group: 'Primary sources & databases',
+    summary: 'PubMed, USDA, Cochrane: where the claims come from.',   // one line for the "On this page" index (v2.71.0)
     blurb: 'Where the claims actually come from. Go here before trusting a summary — including ours.',
     items: [
       { name: 'PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov',
@@ -93,6 +95,7 @@ export const RESOURCES = [
   },
   {
     group: 'People worth following',
+    summary: 'Popular voices, with notes where they draw criticism.',   // one line for the "On this page" index (v2.71.0)
     blurb: 'Signal-to-noise is the only criterion. Where someone is popular but has drawn credible criticism, that is noted — an evidence-based site should not launder reputations.',
     items: [
       { name: 'Dr. Rhonda Patrick — FoundMyFitness', url: 'https://www.foundmyfitness.com',
@@ -125,6 +128,7 @@ export const RESOURCES = [
   },
   {
     group: 'Researchers worth reading',
+    summary: 'Scientists whose studies articles like ours build on.',   // one line for the "On this page" index (v2.71.0)
     blurb: 'Academics doing the primary research that articles like ours are built from. Following them means reading their papers rather than a feed. Several co-authored studies this site cites, which is why they are here.',
     items: [
       { name: 'Stuart Phillips', url: 'https://experts.mcmaster.ca/people/phillis',
@@ -158,7 +162,8 @@ export const RESOURCES = [
   },
   {
     group: 'Testing & clinical services',
-    blurb: 'When an estimate is not enough and you want a measurement. Paid services — read what else each one sells before acting on its interpretation of your results.',
+    summary: 'Blood panels, DEXA scans and dietitian care.',   // one line for the "On this page" index (v2.71.0)
+    blurb: 'When an estimate is not enough and you want a measurement or a professional. Paid services — read what else each one sells before acting on its interpretation of your results.',
     items: [
       { name: 'Marek Health', url: 'https://marekhealth.com',
         role: 'Lab testing & telehealth',
@@ -187,10 +192,18 @@ export const RESOURCES = [
         why: 'DEXA scans plus measured VO2 max and resting metabolic rate — measurements that replace the estimates in our heart-rate-zone and TDEE calculators. Locations in more than 40 states.',
         note: 'Paid',
         caveat: 'Locations are independently owned, so services and prices vary by site. It also sells biomarker blood panels alongside its results. The DEXA caveat above applies here too.' },
+      // Nourish checked 2026-12-09 against nourish.com and funding coverage (Fierce Healthcare, Axios,
+      // May 2026). Coverage claims and services change; re-check before relying on them.
+      { name: 'Nourish', url: 'https://www.nourish.com',
+        role: 'Registered dietitians by video',
+        why: 'One-to-one video visits with registered dietitians, a legally protected credential, billed to insurance in all 50 states. For when a calculator gives you a number and you want a professional to fit it to your health, conditions and food.',
+        note: 'Paid',
+        caveat: 'The weight, A1C, cholesterol and blood-pressure results on its site are its own figures, with no method given. It has grown into a metabolic clinic that also offers lab tests and GLP-1 prescriptions, so the business advising you also sells treatment. "Most patients pay $0" depends on your plan: check your own coverage first.' },
     ],
   },
   {
     group: 'Choosing what you buy',
+    summary: 'Independent scorecards for food and products.',   // one line for the "On this page" index (v2.71.0)
     blurb: 'Independent ratings of the food and products you buy. Each grades something specific — check what before letting a score decide for you.',
     items: [
       { name: 'Cornucopia Institute scorecards', url: 'https://www.cornucopia.org/scorecards/',
@@ -202,6 +215,7 @@ export const RESOURCES = [
   },
   {
     group: 'Equipment',
+    summary: 'Scales, tape measures and kitchen kit for consistency.',   // one line for the "On this page" index (v2.71.0)
     blurb: 'Only things that make measurement or consistency easier. Nothing here is required to use any calculator on this site, and no brand is recommended.',
     // No affiliate relationship exists, so nothing here is labelled one (until v2.21.0 the group
     // said "Contains affiliate links" with no links at all). When affiliate links arrive, they go

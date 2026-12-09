@@ -82,3 +82,27 @@ describe('less labelling (v2.65.3)', () => {
     expect(s).not.toMatch(/num\(gi \+ 1\)/);
   });
 });
+
+// v2.71.0: "On this page" grid with a one-line description per section; Nourish added.
+describe('page index descriptions and Nourish (v2.71.0)', () => {
+  it('every Resources group has a one-line summary of at most 70 characters', async () => {
+    const { RESOURCES } = await import('../../data/resources.js');
+    for (const g of RESOURCES) {
+      expect(typeof g.summary, g.group).toBe('string');
+      expect(g.summary.length, g.group).toBeLessThanOrEqual(70);
+    }
+  });
+  it('Nourish is listed under Testing & clinical services with a caveat', async () => {
+    const { RESOURCES } = await import('../../data/resources.js');
+    const g = RESOURCES.find(x => x.group === 'Testing & clinical services');
+    const n = g.items.find(i => i.name === 'Nourish');
+    expect(n).toBeDefined();
+    expect(n.caveat).toMatch(/GLP-1/);
+  });
+  it('the index keeps its "On this page" heading and passes descriptions on both hub pages', async () => {
+    const { readFileSync } = await import('node:fs');
+    expect(readFileSync('src/components/PageIndex.astro', 'utf8')).toMatch(/heading = 'On this page'/);
+    expect(readFileSync('src/pages/resources.astro', 'utf8')).toMatch(/desc: g\.summary/);
+    expect(readFileSync('src/pages/tools/index.astro', 'utf8')).toMatch(/desc: categoryIntro\[g\]/);
+  });
+});
