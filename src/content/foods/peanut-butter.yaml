@@ -1,0 +1,24 @@
+# Peanut butter. Every value copied from USDA FoodData Central, SR Legacy (April 2018 release, the
+# final one), per 100 g, exactly as published. Serving weights are USDA's portions for the same entry.
+draft: true
+name: Peanut butter
+group: nuts
+dek: "Calories, protein, carbs, fat and fiber in smooth and chunky peanut butter, and the nutrients it gives you the most of."
+checked: 2026-12-09
+forms:
+  - name: "Smooth, salted"
+    usda: "Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)"
+    fdcId: 174266
+    # USDA's 598 kcal comes from peanut factors (3.47/4.07/8.37, on the entry); 4/4/9 gives 641.
+    factors: { protein: 3.47, carbs: 4.07, fat: 8.37 }
+    serving: { label: "2 tbsp", g: 32 }
+    per100: { kcal: 598, protein: 22.2, carbs: 22.3, fat: 51.4, fiber: 5 }
+    micros: { vitamin-a: 0, vitamin-c: 0, vitamin-d: 0, vitamin-e: 9.1, vitamin-k: 0.3, thiamin: 0.15, riboflavin: 0.192, niacin: 13.1, vitamin-b6: 0.441, folate: 87, vitamin-b12: 0, pantothenic-acid: 1.14, choline: 63, calcium: 49, iron: 1.74, magnesium: 168, phosphorus: 335, potassium: 558, zinc: 2.51, copper: 0.422, manganese: 1.67, selenium: 4.1 }
+  - name: "Chunky, salted"
+    usda: "Peanut butter, chunk style, with salt"
+    fdcId: 174265
+    # USDA's 589 kcal comes from peanut factors (3.47/4.07/8.37, on the entry); 4/4/9 gives 632.
+    factors: { protein: 3.47, carbs: 4.07, fat: 8.37 }
+    serving: { label: "2 tbsp", g: 32 }
+    per100: { kcal: 589, protein: 24.1, carbs: 21.6, fat: 49.9, fiber: 8 }
+    micros: { vitamin-a: 0, vitamin-c: 0, vitamin-d: 0, vitamin-e: 6.3, vitamin-k: 0.5, thiamin: 0.106, riboflavin: 0.111, niacin: 13.7, vitamin-b6: 0.418, folate: 92, vitamin-b12: 0, pantothenic-acid: 1.12, choline: 61.3, calcium: 45, iron: 1.9, magnesium: 160, phosphorus: 319, potassium: 745, zinc: 2.79, copper: 0.578, manganese: 1.8, selenium: 8.2 }

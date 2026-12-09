@@ -1,0 +1,25 @@
+# Avocados. Every value copied from USDA FoodData Central, SR Legacy (April 2018 release, the
+# final one), per 100 g, exactly as published. Serving weights are USDA's portions for the same entry.
+draft: true
+name: Avocados
+searchName: Avocado
+group: fruits
+dek: "Calories, protein, carbs, fat and fiber in raw avocado, all kinds and California (Hass), and the nutrients it gives you the most of."
+checked: 2026-12-09
+forms:
+  - name: "Raw, all kinds"
+    usda: "Avocados, raw, all commercial varieties"
+    fdcId: 171705
+    # USDA's 160 kcal comes from avocado factors (3.36/3.60/8.37, on the entry); 4/4/9 gives 174.
+    factors: { protein: 3.36, carbs: 3.6, fat: 8.37 }
+    serving: { label: "1 cup, cubed", g: 150 }
+    per100: { kcal: 160, protein: 2, carbs: 8.53, fat: 14.7, fiber: 6.7 }
+    micros: { vitamin-a: 7, vitamin-c: 10, vitamin-d: 0, vitamin-e: 2.07, vitamin-k: 21, thiamin: 0.067, riboflavin: 0.13, niacin: 1.74, vitamin-b6: 0.257, folate: 81, vitamin-b12: 0, pantothenic-acid: 1.39, choline: 14.2, calcium: 12, iron: 0.55, magnesium: 29, phosphorus: 52, potassium: 485, zinc: 0.64, copper: 0.19, manganese: 0.142, selenium: 0.4 }
+  - name: "Raw, California (Hass)"
+    usda: "Avocados, raw, California"
+    fdcId: 171706
+    # USDA's 167 kcal comes from avocado factors (3.36/3.60/8.37, on the entry); 4/4/9 gives 181.
+    factors: { protein: 3.36, carbs: 3.6, fat: 8.37 }
+    serving: { label: "1 avocado, no skin or pit", g: 136 }
+    per100: { kcal: 167, protein: 1.96, carbs: 8.64, fat: 15.4, fiber: 6.8 }
+    micros: { vitamin-a: 7, vitamin-c: 8.8, vitamin-d: 0, vitamin-e: 1.97, vitamin-k: 21, thiamin: 0.075, riboflavin: 0.143, niacin: 1.91, vitamin-b6: 0.287, folate: 89, vitamin-b12: 0, pantothenic-acid: 1.46, choline: 14.2, calcium: 13, iron: 0.61, magnesium: 29, phosphorus: 54, potassium: 507, zinc: 0.68, copper: 0.17, manganese: 0.149, selenium: 0.4 }

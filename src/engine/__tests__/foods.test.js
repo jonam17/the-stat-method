@@ -39,11 +39,19 @@ describe('food files', () => {
         // USDA works calories out with food-specific factors, so 4/4/9 is only a rough
         // check; per 100 g these foods sit within 10 kcal of it. A bigger gap is a typo, unless the
         // form is marked atwaterGap after re-checking (then within 25 kcal).
-        const tol = v.atwaterGap ? 25 : 10;
-        it(`${v.name}: calories within ${tol} kcal of 4/4/9 per 100 g`, () => {
-          const p = v.per100;
-          expect(Math.abs(4 * p.protein + 4 * p.carbs + 9 * p.fat - p.kcal)).toBeLessThanOrEqual(tol);
-        });
+        // Where the form carries USDA's own factors, calories must match them within 3 kcal instead.
+        if (v.factors) {
+          it(`${v.name}: calories within 3 kcal of USDA's own factors per 100 g`, () => {
+            const p = v.per100, f = v.factors;
+            expect(Math.abs(f.protein * p.protein + f.carbs * p.carbs + f.fat * p.fat - p.kcal)).toBeLessThanOrEqual(3);
+          });
+        } else {
+          const tol = v.atwaterGap ? 25 : 10;
+          it(`${v.name}: calories within ${tol} kcal of 4/4/9 per 100 g`, () => {
+            const p = v.per100;
+            expect(Math.abs(4 * p.protein + 4 * p.carbs + 9 * p.fat - p.kcal)).toBeLessThanOrEqual(tol);
+          });
+        }
         it(`${v.name}: protein, carbs, fat and fiber add up to no more than 100 g`, () => {
           const p = v.per100;
           expect(p.protein + p.carbs + p.fat).toBeLessThanOrEqual(100);

@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 29 sourced articles · 1,626 unit tests · no framework JavaScript on content pages**
+**20 calculators · 29 sourced articles · 1,653 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,18 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.70.0 — Three foods as drafts: tuna, peanut butter, avocado
+
+- **Three foods, `draft: true`:** tuna (light, canned in water or oil, drained), peanut butter (smooth and
+  chunky, salted) and avocado (raw, all kinds and California). Every value copied by script from USDA
+  FoodData Central, SR Legacy (April 2018), shown to three significant figures as on the FDC site; all
+  values re-checked against the CSV by a second script. Servings are USDA portions for each entry.
+- **New food group** "Nuts, seeds and nut butters" (`nuts`), for peanut butter now and almonds later.
+  Peanuts are botanically legumes (USDA files them there), but readers look for peanut butter with nuts.
+- **USDA's own energy factors** (new optional `factors` on a food form): peanut butter is 598 kcal per
+  100 g from peanut factors, where 4/4/9 gives 641, beyond the test's 25 kcal allowance. Avocado
+  (160 vs 174) uses its factors too. The foods test checks such forms against the factors, within 3 kcal.
 
 ### v2.69.0 — Publish: HIIT versus steady cardio
 

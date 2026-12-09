@@ -1,0 +1,20 @@
+# Tuna. Every value copied from USDA FoodData Central, SR Legacy (April 2018 release, the
+# final one), per 100 g, exactly as published. Serving weights are USDA's portions for the same entry.
+draft: true
+name: Tuna
+group: fish
+dek: "Calories, protein, carbs, fat and fiber in canned light tuna, packed in water or oil and drained, and the nutrients it gives you the most of."
+checked: 2026-12-09
+forms:
+  - name: "Light, canned in water, drained"
+    usda: "Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)"
+    fdcId: 173709
+    serving: { label: "3 oz", g: 85 }
+    per100: { kcal: 86, protein: 19.4, carbs: 0, fat: 0.96, fiber: 0 }
+    micros: { vitamin-a: 17, vitamin-c: 0, vitamin-d: 1.2, vitamin-e: 0.33, vitamin-k: 0.2, thiamin: 0.03, riboflavin: 0.084, niacin: 10.1, vitamin-b6: 0.319, folate: 4, vitamin-b12: 2.55, pantothenic-acid: 0.148, choline: 29.3, calcium: 17, iron: 1.63, magnesium: 23, phosphorus: 139, potassium: 179, zinc: 0.69, copper: 0.05, manganese: 0.019, selenium: 70.6 }
+  - name: "Light, canned in oil, drained"
+    usda: "Fish, tuna, light, canned in oil, drained solids"
+    fdcId: 173708
+    serving: { label: "3 oz", g: 85 }
+    per100: { kcal: 198, protein: 29.1, carbs: 0, fat: 8.21, fiber: 0 }
+    micros: { vitamin-a: 23, vitamin-c: 0, vitamin-d: 6.7, vitamin-e: 0.87, vitamin-k: 44, thiamin: 0.038, riboflavin: 0.12, niacin: 12.4, vitamin-b6: 0.11, folate: 5, vitamin-b12: 2.2, pantothenic-acid: 0.37, choline: 29.3, calcium: 13, iron: 1.39, magnesium: 31, phosphorus: 311, potassium: 207, zinc: 0.9, copper: 0.071, manganese: 0.015, selenium: 76 }

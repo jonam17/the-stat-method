@@ -4,6 +4,7 @@ export const FOOD_GROUPS = [
   { key: 'vegetables', label: 'Vegetables' },
   { key: 'grains', label: 'Grains' },
   { key: 'legumes', label: 'Beans, lentils and soy' },
+  { key: 'nuts', label: 'Nuts, seeds and nut butters' },
   { key: 'meat', label: 'Meat and poultry' },
   { key: 'fish', label: 'Fish' },
   { key: 'eggs-dairy', label: 'Eggs and dairy' },

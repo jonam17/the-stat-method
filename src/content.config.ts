@@ -397,7 +397,7 @@ const foods = defineCollection({
     // The name as people search for it, in title case, used in the page title ("Banana", not "Bananas").
     // Optional: without it the title uses `name` in title case. See foodPageTitle() in src/data/foods-meta.js.
     searchName: z.string().max(20).optional(),
-    group: z.enum(['fruits', 'vegetables', 'grains', 'legumes', 'meat', 'fish', 'eggs-dairy']),   // FOOD_GROUPS (keep in step)
+    group: z.enum(['fruits', 'vegetables', 'grains', 'legumes', 'nuts', 'meat', 'fish', 'eggs-dairy']),   // FOOD_GROUPS (keep in step)
     dek: z.string().min(40).max(200),
     checked: z.coerce.date(),
     forms: z.array(z.object({
@@ -407,6 +407,10 @@ const foods = defineCollection({
       // Set only where USDA's food-specific energy factors put calories more than 10 kcal per 100 g from
       // 4/4/9 and the figure was re-checked against the source (raw white rice: 365 vs 354, v2.56.1).
       atwaterGap: z.boolean().optional(),
+      // USDA's own energy factors for the entry (food_calorie_conversion_factor in the SR Legacy files),
+      // where 4/4/9 is more than 25 kcal per 100 g off (peanut butter: 641 vs USDA's 598, v2.70.0).
+      // The test then checks calories against these instead.
+      factors: z.object({ protein: z.number().positive(), carbs: z.number().positive(), fat: z.number().positive() }).optional(),
       serving: z.object({ label: z.string(), g: z.number().positive() }).optional(),
       per100,
       micros: z.record(z.string(), z.number().min(0)),
