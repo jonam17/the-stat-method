@@ -15,11 +15,11 @@ note it here and send it back to a drafting session; don't un-draft.
 | # | Reference | Read | Tier | Result |
 |---|---|---|---|---|
 | 1 | Wewege et al. 2017 | Full text (PDF supplied by the maintainer 2026-12-08) | Full | Pass |
-| 2 | Milanović et al. 2015 | Accepted manuscript, checked against the published abstract (done for the VO2 max article, 2026-10-28) | Full | Pass |
+| 2 | Milanović et al. 2015 | Published PDF, read 2026-12-09 (earlier: accepted manuscript) | Full | Pass |
 | 3 | Sultana et al. 2019 | Full text (PDF supplied by the maintainer) | Full | Pass |
-| 4 | Steele et al. 2021 | Full text, open access (PubMed Central) | Full | Pass |
+| 4 | Steele et al. 2021 | Published PDF, read 2026-12-09 | Full | Pass |
 | 5 | Roy et al. 2018 | Full text (PDF supplied by the maintainer) | Full | Pass |
-| 6 | Jung et al. 2020 | Full text, open access (PubMed Central) | Full | Pass |
+| 6 | Jung et al. 2020 | Published PDF, read 2026-12-09 | Full | Pass |
 | 7 | Rognmo et al. 2012 | **Abstract only** (publisher page and PubMed record); the maintainer could not get the PDF | Light | Pass, with limits |
 
 [7] supports one paragraph and uses only figures that are in its abstract. The article says the
@@ -43,6 +43,21 @@ patients were supervised and in cardiac rehabilitation, which is what the abstra
   only event counts, not a recommendation, so the risk is low; recorded here to check if the PDF turns up.
 - The Norwegian 4×4 and why fitness matters are linked to the VO2 max article, not repeated, and Zone 2
   is linked to its own article, as ARTICLE-BACKLOG asks.
+
+**Second pass, 2026-12-09 (Milanović, Steele and Jung PDFs supplied by the maintainer):** one correction.
+- [2] The draft said VO2 max "rose by about 5.5 mL/kg/min with interval training and 4.9 with continuous
+  endurance training" and then called "the 1.2 difference" possibly small. Those two numbers are each
+  *against non-exercising controls* (abstract, §3.1–3.2); the head-to-head figure (HIT vs endurance) is
+  1.2 ±0.9 mL/kg/min, "possibly small" (§3.3), so the sentence read as if 5.5 − 4.9 = 1.2. Rewritten to
+  say which comparison each number is, and the key takeaway now gives only the head-to-head figure.
+  Also added: average age 25.1 (abstract); publication bias for all analyses (Egger p<0.10, results).
+- [6] "Inactive" changed to "low-active" (inclusion: two or fewer bouts of exercise a week); added that
+  both groups got behaviour-change coaching. Checked and unchanged: 99 participants, HIIT 75 vs MICT 150
+  min, 2 weeks supervised (7 sessions), ~33 min more purposeful exercise with MICT, HIIT logged 1.9 then
+  1.0 sessions a week, fitness similar.
+- [4] Checked and unchanged: 54 studies; fat mass −0.17 kg favouring MICT, interval −0.66 to +0.31 kg; fat-free
+  mass trivial; Viana 2019 "criticized ... leading to its retraction" (introduction).
+- [1], [3], [5] were read from PDFs on 2026-12-07 (Wewege, Sultana, Roy). [7] still abstract only.
 
 ---
 

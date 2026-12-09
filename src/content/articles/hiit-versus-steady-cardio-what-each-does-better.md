@@ -15,7 +15,7 @@ author: The Stat Method
 relatedTool: heart-rate-zones
 keyTakeaways:
   - "In studies of HIIT for fat loss, intervals meant short bursts above about 85% of maximum heart rate. Steady cardio meant continuous work at 60–75%."
-  - "For fitness, intervals win by a small margin. In healthy 18–45-year-olds, VO2 max rose by about 5.5 mL/kg/min with intervals against 4.9 with continuous training."
+  - "For fitness, intervals win by a small margin. In healthy 18–45-year-olds, intervals came out about 1.2 mL/kg/min of VO2 max ahead of continuous training."
   - "For fat loss, it is about even. A review of 54 studies put the difference in fat lost at 0.17 kg in steady cardio's favour, with a range that includes zero."
   - "HIIT takes less time: about 95 minutes a week against 158 in one review, for similar fat loss."
   - "Outside the lab, people stop doing HIIT. In a 12-month study, the share keeping up two or more sessions a week fell from 61% to 20%, and a year in, weight change was no different from steady exercise."
@@ -72,9 +72,10 @@ has its own article; this one compares hard intervals with steady work in genera
 <h2 id="fitness">Fitness: intervals win, narrowly</h2>
 
 For aerobic fitness, measured as VO2 max, intervals do a little better. A 2015 meta-analysis pooled
-28 trials with 723 healthy adults aged 18 to 45. VO2 max rose by about 5.5 mL/kg/min with interval
-training and 4.9 mL/kg/min with continuous endurance training. The authors rated the 1.2 mL/kg/min
-difference between them a "possibly small" benefit for intervals. [2] They also found signs of
+28 trials with 723 healthy adults aged 18 to 45 (average age 25). Compared with people who didn't
+exercise, VO2 max rose by about 5.5 mL/kg/min with interval training and 4.9 mL/kg/min with
+continuous endurance training. Head to head, intervals came out 1.2 mL/kg/min ahead (give or take
+0.9), which the authors rated a "possibly small" benefit. [2] They also found signs of
 publication bias in all their analyses, so the true gap may be smaller. [2]
 
 The edge holds even when the intervals are short. A 2019 review looked only at "low-volume" HIIT,
@@ -126,9 +127,9 @@ difference between the groups in weight or visceral fat, although the HIIT group
 exercise more. [5] The 23% who kept HIIT up lost more weight. But people chose their programme and
 whether to stick with it, so that doesn't show HIIT caused the difference. [5]
 
-A Canadian trial randomly assigned 99 inactive adults with overweight or obesity to HIIT (75 minutes
-a week prescribed) or steady exercise (150 minutes). After two weeks of supervised training they
-trained on their own for a year. Fitness rose about equally in both groups. But the steady group
+A Canadian trial randomly assigned 99 low-active adults with overweight or obesity to HIIT (75 minutes
+a week prescribed) or steady exercise (150 minutes). After two weeks of supervised training, with
+some behaviour-change coaching, they trained on their own for a year. Fitness rose about equally in both groups. But the steady group
 added about 33 more minutes a week of purposeful exercise, measured with activity trackers. In the
 second half of the year, the HIIT group logged about one HIIT session a week. [6] The authors
 suggested that prescribing HIIT alone may not be the best approach in the real world. [6]

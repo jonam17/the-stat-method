@@ -357,6 +357,12 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 
 Every release is tagged. Newest first.
 
+### v2.68.1 — HIIT draft: Milanović comparison corrected
+
+- Checked against the Milanović, Steele and Jung PDFs. The VO2 max sentence mixed two comparisons
+  (gains against non-exercising controls versus the head-to-head 1.2 mL/kg/min); rewritten. Jung's
+  participants are "low-active" with behaviour-change coaching. Review record updated. Still `draft: true`.
+
 ### v2.68.0 — Publish: Alcohol and training
 
 - *Alcohol and training: muscle, recovery and calories* reviewed and approved by the maintainer
