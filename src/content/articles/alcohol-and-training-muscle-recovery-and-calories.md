@@ -4,7 +4,6 @@ dek: "Heavy drinking after training blunts muscle building and sleep recovery an
 category: Nutrition
 conclusion: "A big night costs you some muscle building and a night of poor recovery, and the calories count either way. The evidence is thin for smaller amounts, so don't claim more for it than it shows."
 published: 2026-12-27
-draft: true
 readMinutes: 6
 # aiAssisted: true renders "Drafted with AI assistance, then edited and
 # fact-checked by a human." Set false ONLY if no AI drafted any of it.

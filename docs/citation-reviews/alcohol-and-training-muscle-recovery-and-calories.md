@@ -1,9 +1,9 @@
 # Citation review: Alcohol and training, muscle, recovery and calories
 
 Article: `src/content/articles/alcohol-and-training-muscle-recovery-and-calories.md`
-Verified by: the AI drafting session, 2026-12-08 · Human review: pending (Jonathan Morales)
+Verified by: the AI drafting session, 2026-12-08 · Human review: Jonathan Morales, 2026-12-08
 Method: `docs/citation-checklist.md`, six checks per reference, then every cited sentence checked
-against a specific passage. Draft (`draft: true`), dated Sunday 2026-12-27.
+against a specific passage. Published Sunday 2026-12-27 (draft flag removed after human review, v2.68.0).
 
 **How to review.** Spot-check the ★ claims against the passages named. If anything doesn't match,
 note it here and send it back to a drafting session; don't un-draft.
