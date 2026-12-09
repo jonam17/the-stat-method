@@ -17,7 +17,7 @@ keyTakeaways:
   - "A US standard drink is 14 g of pure alcohol: 12 fl oz of regular beer, 5 fl oz of wine or 1.5 fl oz of spirits. The 2025–2030 federal guidelines say to drink less but give no number."
   - "In the best experiment, about 119 g of alcohol (roughly 8½ US drinks) after a hard session cut muscle protein synthesis by 24%, even with protein. It had 8 men."
   - "In 12 small studies of drinking after resistance training, strength, power and soreness were mostly unchanged for 48 hours. The measured effects were on muscle building, hormones and sleep."
-  - "Sleeping heart rate rose and recovery fell on drinking nights, even at about one portion: the recovery measure fell 9 points at low intake and 39 at high intake."
+  - "Sleeping heart rate rose and recovery fell on drinking nights, even at about one portion: time spent in recovery fell 9 percentage points at low intake and 39 at high intake."
   - "People don't eat less to make up for alcohol. Across 8 studies of adults aged 18–37, drinks added about 1,072 kJ (256 kcal) to total energy intake."
 toc:
   - { id: "what-counts", label: "What counts as a drink" }
@@ -85,10 +85,13 @@ Protein softened the effect. It didn't cancel it.
 
 A 2019 systematic review gathered 12 small crossover studies, with 127 participants in all, of
 drinking after resistance exercise. The doses averaged 1.1 g/kg and ran from 0.6 to 1.5 g/kg. Across
-them, muscle protein synthesis and testosterone were lower with alcohol and cortisol was higher. [4]
+them, most biological measures didn't differ. The author concluded that cortisol rose and
+testosterone and muscle protein synthesis fell. [4] But only the 2014 study measured protein
+synthesis, and the hormone results varied between studies: one found testosterone higher after
+alcohol. [4]
 
 What nobody has shown is what smaller amounts do, or whether regular drinking changes muscle gain
-over months. The 2014 study took muscle samples at only two time points after a single session. [3] The
+over months. The 2014 study followed a single session for 8 hours. [3] The
 review looked only at effects up to 48 hours, and its author called the evidence base "very limited".
 [4] The author suggests regular post-training drinking could impair long-term adaptation but calls
 that speculative. [4]
@@ -105,18 +108,19 @@ muscular endurance and soreness were unchanged after drinking. One study found g
 strength 36 hours after damaging eccentric exercise. [4] The review's outcomes were measured from 2
 to 48 hours afterwards, so it says nothing about longer effects. [4]
 
-Sleep is where the evidence is largest. A Finnish study followed 4,098 employees who wore a heart
+Sleep is where the evidence is largest. A Finnish study followed 4,098 employees aged 19 to 65 who wore a heart
 rate recorder, and compared each person's drinking days with their own non-drinking days. It looked
 at the first three hours of sleep. [5] Drinking raised heart rate and cut heart rate variability, a
 measure of how relaxed the nervous system is, and the effect grew with the amount: [5]
 
-| Alcohol that day | Average portions (12 g each) | Heart rate | Recovery measure |
+| Alcohol that day | Average portions (12 g each) | Heart rate | Time in recovery |
 |---|---|---|---|
 | Low (up to 0.25 g/kg) | 1.1 | +1.4 beats/min | −9.3 points |
 | Moderate (0.25–0.75 g/kg) | 2.9 | +4.0 beats/min | −24.0 points |
 | High (over 0.75 g/kg) | 7.0 | +8.7 beats/min | −39.2 points |
 
-The "recovery measure" is a score the recorder's software derives from heart rate variability. [5]
+"Time in recovery" is the share of those three hours that the recorder's software classed as
+recovery, based on heart rate and heart rate variability; the changes are in percentage points. [5]
 The study counts drinks in 12 g portions, which is not the US 14 g standard drink. It didn't measure
 sleep stages, so "sleep" here means what the heart did during sleep. [5] The authors list the
 limits: exact doses, drinking times and sleep timing were unknown, and heavier intakes may have been
@@ -136,11 +140,12 @@ Alcohol adds calories, and people don't make them up by eating less. A 2019 meta
 trials in healthy adults aged 18 to 37, comparing alcoholic drinks with non-alcoholic ones or none.
 In 12 studies with 417 participants, alcohol raised food energy intake by about 343 kJ (82 kcal).
 In 8 studies with 269 participants, it raised total energy intake, drinks included, by about
-1,072 kJ (256 kcal). [6] No included study found that people ate less food to compensate. [6]
+1,072 kJ (256 kcal). [6] Across the studies, the authors found consistently that people did not
+eat less to make up for the alcohol. [6]
 
-The doses tested ran up to 54 g, or 0.75 g/kg. [6] The authors cautioned that results may not carry
-over to older adults, and that some analyses were heterogeneous and showed signs of small-study
-effects. [6] The kilocalorie conversions are ours (1 kcal = 4.184 kJ).
+Fixed doses in the trials went up to 54 g, about four US drinks. [6] Most participants were young,
+and 60% were women. The authors cautioned that results may not carry over to other age groups, and
+that the studies varied a lot and the food-intake result showed signs of small-study effects. [6] The kilocalorie conversions are ours (1 kcal = 4.184 kJ).
 
 If you track intake against a target from the [Macro Calculator](/tools/macro-calculator/), the
 drinks count, and so does the extra eating that tends to come with them. [6] For how protein fits in

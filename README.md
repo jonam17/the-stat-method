@@ -357,6 +357,15 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 
 Every release is tagged. Newest first.
 
+### v2.67.1 — Alcohol article: second check against the PDFs
+
+- All six sources reread from PDFs the maintainer supplied. Four sentences corrected where the draft
+  said more than the papers: the review's hormone and protein-synthesis findings (only one study
+  measured synthesis; testosterone results varied), the Finnish study's "time in recovery" measure
+  (now named and in percentage points), the appetite review's "no study" claim (one study did find
+  less eating; the authors call no-compensation consistent) and its dose ceiling. Review record updated.
+  Still `draft: true`.
+
 ### v2.67.0 — Alcohol and training article (draft)
 
 - **New article, `draft: true`:** *Alcohol and training: muscle, recovery and calories*, dated Sunday
