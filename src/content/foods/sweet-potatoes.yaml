@@ -1,0 +1,21 @@
+# Sweet potatoes. Every value copied from USDA FoodData Central, SR Legacy (April 2018 release, the
+# final one), per 100 g, exactly as published. Serving weights are USDA's portions for the same entry.
+draft: true
+name: Sweet potatoes
+searchName: Sweet potato
+group: vegetables
+dek: "Calories, protein, carbs, fat and fiber in sweet potatoes baked in the skin and boiled, and the nutrients they give you the most of."
+checked: 2026-12-09
+forms:
+  - name: "Baked in skin, flesh, no salt"
+    usda: "Sweet potato, cooked, baked in skin, flesh, without salt"
+    fdcId: 168483
+    serving: { label: "1 medium sweet potato", g: 114 }
+    per100: { kcal: 90, protein: 2.01, carbs: 20.7, fat: 0.15, fiber: 3.3 }
+    micros: { vitamin-a: 961, vitamin-c: 19.6, vitamin-d: 0, vitamin-e: 0.71, vitamin-k: 2.3, thiamin: 0.107, riboflavin: 0.106, niacin: 1.49, vitamin-b6: 0.286, folate: 6, vitamin-b12: 0, pantothenic-acid: 0.884, choline: 13.1, calcium: 38, iron: 0.69, magnesium: 27, phosphorus: 54, potassium: 475, zinc: 0.32, copper: 0.161, manganese: 0.497, selenium: 0.2 }
+  - name: "Boiled without skin, no salt"
+    usda: "Sweet potato, cooked, boiled, without skin"
+    fdcId: 168484
+    serving: { label: "1 medium sweet potato", g: 151 }
+    per100: { kcal: 76, protein: 1.37, carbs: 17.7, fat: 0.14, fiber: 2.5 }
+    micros: { vitamin-a: 787, vitamin-c: 12.8, vitamin-d: 0, vitamin-e: 0.94, vitamin-k: 2.1, thiamin: 0.056, riboflavin: 0.047, niacin: 0.538, vitamin-b6: 0.165, folate: 6, vitamin-b12: 0, pantothenic-acid: 0.581, choline: 10.8, calcium: 27, iron: 0.72, magnesium: 18, phosphorus: 32, potassium: 230, zinc: 0.2, copper: 0.094, manganese: 0.266, selenium: 0.2 }

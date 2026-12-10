@@ -1,0 +1,20 @@
+# Broccoli. Every value copied from USDA FoodData Central, SR Legacy (April 2018 release, the
+# final one), per 100 g, exactly as published. Serving weights are USDA's portions for the same entry.
+draft: true
+name: Broccoli
+group: vegetables
+dek: "Calories, protein, carbs, fat and fiber in raw and boiled broccoli, and the nutrients it gives you the most of."
+checked: 2026-12-09
+forms:
+  - name: "Raw"
+    usda: "Broccoli, raw"
+    fdcId: 170379
+    serving: { label: "1 cup, chopped", g: 91 }
+    per100: { kcal: 34, protein: 2.82, carbs: 6.64, fat: 0.37, fiber: 2.6 }
+    micros: { vitamin-a: 31, vitamin-c: 89.2, vitamin-d: 0, vitamin-e: 0.78, vitamin-k: 102.0, thiamin: 0.071, riboflavin: 0.117, niacin: 0.639, vitamin-b6: 0.175, folate: 63, vitamin-b12: 0, pantothenic-acid: 0.573, choline: 18.7, calcium: 47, iron: 0.73, magnesium: 21, phosphorus: 66, potassium: 316, zinc: 0.41, copper: 0.049, manganese: 0.21, selenium: 2.5 }
+  - name: "Boiled, drained, no salt"
+    usda: "Broccoli, cooked, boiled, drained, without salt"
+    fdcId: 169967
+    serving: { label: "½ cup, chopped", g: 78 }
+    per100: { kcal: 35, protein: 2.38, carbs: 7.18, fat: 0.41, fiber: 3.3 }
+    micros: { vitamin-a: 77, vitamin-c: 64.9, vitamin-d: 0, vitamin-e: 1.45, vitamin-k: 141.0, thiamin: 0.063, riboflavin: 0.123, niacin: 0.553, vitamin-b6: 0.2, folate: 108, vitamin-b12: 0, pantothenic-acid: 0.616, choline: 40.1, calcium: 40, iron: 0.67, magnesium: 21, phosphorus: 67, potassium: 293, zinc: 0.45, copper: 0.061, manganese: 0.194, selenium: 1.6 }

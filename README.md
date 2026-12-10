@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 29 sourced articles · 1,665 unit tests · no framework JavaScript on content pages**
+**20 calculators · 29 sourced articles · 1,692 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,14 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.77.0 — Three foods as drafts: almonds, sweet potato, broccoli
+
+- **Three foods, `draft: true`:** almonds (raw; dry roasted, no salt; 1 oz servings), sweet potatoes (baked in
+  skin; boiled without skin; 1 medium), broccoli (raw, 1 cup chopped; boiled, ½ cup chopped). Values copied by
+  script from USDA SR Legacy (April 2018) and checked a second time against the CSV. Almonds carry USDA's own
+  energy factors (`factors`: 579 and 598 kcal vs 620 and 641 from 4/4/9), like peanut butter; sweet potato and
+  broccoli pass the 4/4/9 check. Visible only in `npm run dev` until the maintainer approves them.
 
 ### v2.76.0 — Follow links switched on
 

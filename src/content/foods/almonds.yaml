@@ -1,0 +1,24 @@
+# Almonds. Every value copied from USDA FoodData Central, SR Legacy (April 2018 release, the
+# final one), per 100 g, exactly as published. Serving weights are USDA's portions for the same entry.
+draft: true
+name: Almonds
+group: nuts
+dek: "Calories, protein, carbs, fat and fiber in raw and dry-roasted almonds, and the nutrients they give you the most of."
+checked: 2026-12-09
+forms:
+  - name: "Raw"
+    usda: "Nuts, almonds"
+    fdcId: 170567
+    # USDA's 579 kcal comes from almond factors (3.47/4.07/8.37, on the entry); 4/4/9 gives 620.
+    factors: { protein: 3.47, carbs: 4.07, fat: 8.37 }
+    serving: { label: "1 oz (23 almonds)", g: 28.35 }
+    per100: { kcal: 579, protein: 21.1, carbs: 21.6, fat: 49.9, fiber: 12.5 }
+    micros: { vitamin-a: 0, vitamin-c: 0, vitamin-d: 0, vitamin-e: 25.6, vitamin-k: 0, thiamin: 0.205, riboflavin: 1.14, niacin: 3.62, vitamin-b6: 0.137, folate: 44, vitamin-b12: 0, pantothenic-acid: 0.471, choline: 52.1, calcium: 269, iron: 3.71, magnesium: 270, phosphorus: 481, potassium: 733, zinc: 3.12, copper: 1.03, manganese: 2.18, selenium: 4.1 }
+  - name: "Dry roasted, no salt"
+    usda: "Nuts, almonds, dry roasted, without salt added"
+    fdcId: 170158
+    # USDA's 598 kcal comes from almond factors (3.47/4.07/8.37, on the entry); 4/4/9 gives 641.
+    factors: { protein: 3.47, carbs: 4.07, fat: 8.37 }
+    serving: { label: "1 oz (22 almonds)", g: 28.35 }
+    per100: { kcal: 598, protein: 21.0, carbs: 21.0, fat: 52.5, fiber: 10.9 }
+    micros: { vitamin-a: 0, vitamin-c: 0, vitamin-d: 0, vitamin-e: 23.9, vitamin-k: 0, thiamin: 0.077, riboflavin: 1.2, niacin: 3.64, vitamin-b6: 0.136, folate: 55, vitamin-b12: 0, pantothenic-acid: 0.321, choline: 52.1, calcium: 268, iron: 3.73, magnesium: 279, phosphorus: 471, potassium: 713, zinc: 3.31, copper: 1.1, manganese: 2.23, selenium: 2 }
