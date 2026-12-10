@@ -357,6 +357,11 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 
 Every release is tagged. Newest first.
 
+### v2.74.0 — Publish tuna, peanut butter and avocado
+
+- `src/content/foods/{tuna,peanut-butter,avocados}.yaml`: `draft: false` after the maintainer checked them (12/9).
+  The Library now has 19 foods; Nuts, seeds and nut butters is a new group.
+
 ### v2.73.0 — Social accounts: config, structured data, Follow links (hidden until launch)
 
 - `SOCIAL` in `src/site.config.js` now holds the six brand accounts (Instagram, YouTube, TikTok,
