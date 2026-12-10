@@ -95,10 +95,10 @@ export const SOCIAL = {
 
 /**
  * Whether the visible "Follow" links (footer, About) and the Privacy sentence about them are
- * shown. The structured data (sameAs, twitter:creator) does not depend on this. Set true in the
- * 12/31 launch release; until then the accounts are not linked from any page text.
+ * shown. The structured data (sameAs, twitter:creator) does not depend on this. Switched on 12/9
+ * (v2.76.0) at the maintainer's request, ahead of the 12/31 launch; set false to hide them again.
  */
-export const SOCIAL_LINKS_SHOWN = false;
+export const SOCIAL_LINKS_SHOWN = true;
 
 /** Order and display names of the visible links; the address is built from the handle. */
 const SOCIAL_PLATFORMS = [

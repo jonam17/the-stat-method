@@ -357,6 +357,12 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 
 Every release is tagged. Newest first.
 
+### v2.76.0 — Follow links switched on
+
+- `SOCIAL_LINKS_SHOWN` is now `true` (maintainer, 12/9, to test the icons before launch): the footer Follow row
+  appears on every page, the About page shows its Follow box, and the Privacy page carries the social-accounts
+  paragraph and the extra clause about counted clicks. Set it back to `false` to hide all three.
+
 ### v2.75.0 — Count clicks on the article's top calculator link
 
 - Found in the Umami check on 12/9: `article-to-calculator` fired for the end-of-article button but not the top
