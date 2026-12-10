@@ -1,6 +1,6 @@
 # Broccoli. Every value copied from USDA FoodData Central, SR Legacy (April 2018 release, the
 # final one), per 100 g, exactly as published. Serving weights are USDA's portions for the same entry.
-draft: true
+draft: false
 name: Broccoli
 group: vegetables
 dek: "Calories, protein, carbs, fat and fiber in raw and boiled broccoli, and the nutrients it gives you the most of."

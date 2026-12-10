@@ -1,0 +1,21 @@
+# Chickpeas. Every value copied from USDA FoodData Central, SR Legacy (April 2018 release, the
+# final one), per 100 g, exactly as published. Serving weights are USDA's portions for the same entry.
+draft: true
+name: Chickpeas
+searchName: Chickpea
+group: legumes
+dek: "Calories, protein, carbs, fat and fiber in chickpeas boiled from dry and canned (drained and rinsed), and the nutrients they give you the most of."
+checked: 2026-12-09
+forms:
+  - name: "Boiled from dry, no salt"
+    usda: "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt"
+    fdcId: 173757
+    serving: { label: "1 cup", g: 164 }
+    per100: { kcal: 164, protein: 8.86, carbs: 27.4, fat: 2.59, fiber: 7.6 }
+    micros: { vitamin-a: 1, vitamin-c: 1.3, vitamin-d: 0, vitamin-e: 0.35, vitamin-k: 4, thiamin: 0.116, riboflavin: 0.063, niacin: 0.526, vitamin-b6: 0.139, folate: 172, vitamin-b12: 0, pantothenic-acid: 0.286, choline: 42.8, calcium: 49, iron: 2.89, magnesium: 48, phosphorus: 168, potassium: 291, zinc: 1.53, copper: 0.352, manganese: 1.03, selenium: 3.7 }
+  - name: "Canned, drained and rinsed"
+    usda: "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained, rinsed in tap water"
+    fdcId: 173801
+    serving: { label: "1 cup, drained and rinsed", g: 152 }
+    per100: { kcal: 138, protein: 7.04, carbs: 22.9, fat: 2.47, fiber: 6.3 }
+    micros: { vitamin-a: 1, vitamin-c: 0.1, vitamin-d: 0, vitamin-e: 0.29, vitamin-k: 3.4, thiamin: 0.025, riboflavin: 0.015, niacin: 0.125, vitamin-b6: 0.116, folate: 41, vitamin-b12: 0, calcium: 43, iron: 0.98, magnesium: 24, phosphorus: 80, potassium: 109, zinc: 0.59, copper: 0.25, manganese: 0.8, selenium: 3.1 }

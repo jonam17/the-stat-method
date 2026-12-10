@@ -1,0 +1,21 @@
+# Blueberries. Every value copied from USDA FoodData Central, SR Legacy (April 2018 release, the
+# final one), per 100 g, exactly as published. Serving weights are USDA's portions for the same entry.
+draft: true
+name: Blueberries
+searchName: Blueberry
+group: fruits
+dek: "Calories, protein, carbs, fat and fiber in raw and frozen (unsweetened) blueberries, and the nutrients they give you the most of."
+checked: 2026-12-09
+forms:
+  - name: "Raw"
+    usda: "Blueberries, raw"
+    fdcId: 171711
+    serving: { label: "1 cup", g: 148 }
+    per100: { kcal: 57, protein: 0.74, carbs: 14.5, fat: 0.33, fiber: 2.4 }
+    micros: { vitamin-a: 3, vitamin-c: 9.7, vitamin-d: 0, vitamin-e: 0.57, vitamin-k: 19.3, thiamin: 0.037, riboflavin: 0.041, niacin: 0.418, vitamin-b6: 0.052, folate: 6, vitamin-b12: 0, pantothenic-acid: 0.124, choline: 6, calcium: 6, iron: 0.28, magnesium: 6, phosphorus: 12, potassium: 77, zinc: 0.16, copper: 0.057, manganese: 0.336, selenium: 0.1 }
+  - name: "Frozen, unsweetened"
+    usda: "Blueberries, frozen, unsweetened (Includes foods for USDA's Food Distribution Program)"
+    fdcId: 173950
+    serving: { label: "1 cup, frozen", g: 155 }
+    per100: { kcal: 51, protein: 0.42, carbs: 12.2, fat: 0.64, fiber: 2.7 }
+    micros: { vitamin-a: 2, vitamin-c: 2.5, vitamin-d: 0, vitamin-e: 0.48, vitamin-k: 16.4, thiamin: 0.032, riboflavin: 0.037, niacin: 0.52, vitamin-b6: 0.059, folate: 7, vitamin-b12: 0, pantothenic-acid: 0.125, choline: 5.1, calcium: 8, iron: 0.18, magnesium: 5, phosphorus: 11, potassium: 54, zinc: 0.07, copper: 0.033, manganese: 0.147, selenium: 0.1 }

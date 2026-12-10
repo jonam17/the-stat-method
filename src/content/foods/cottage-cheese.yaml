@@ -1,0 +1,20 @@
+# Cottage cheese. Every value copied from USDA FoodData Central, SR Legacy (April 2018 release, the
+# final one), per 100 g, exactly as published. Serving weights are USDA's portions for the same entry.
+draft: true
+name: Cottage cheese
+group: eggs-dairy
+dek: "Calories, protein, carbs, fat and fiber in regular (4%) and 2% cottage cheese, and the nutrients it gives you the most of."
+checked: 2026-12-09
+forms:
+  - name: "Regular (creamed, 4%)"
+    usda: "Cheese, cottage, creamed, large or small curd"
+    fdcId: 172179
+    serving: { label: "4 oz", g: 113 }
+    per100: { kcal: 98, protein: 11.1, carbs: 3.38, fat: 4.3, fiber: 0 }
+    micros: { vitamin-a: 37, vitamin-c: 0, vitamin-d: 0.1, vitamin-e: 0.08, vitamin-k: 0, thiamin: 0.027, riboflavin: 0.163, niacin: 0.099, vitamin-b6: 0.046, folate: 12, vitamin-b12: 0.43, pantothenic-acid: 0.557, choline: 18.4, calcium: 83, iron: 0.07, magnesium: 8, phosphorus: 159, potassium: 104, zinc: 0.4, copper: 0.029, manganese: 0.002, selenium: 9.7 }
+  - name: "Lowfat, 2%"
+    usda: "Cheese, cottage, lowfat, 2% milkfat"
+    fdcId: 172182
+    serving: { label: "4 oz", g: 113 }
+    per100: { kcal: 81, protein: 10.4, carbs: 4.76, fat: 2.27, fiber: 0 }
+    micros: { vitamin-a: 68, vitamin-c: 0, vitamin-d: 0, vitamin-e: 0.08, vitamin-k: 0, thiamin: 0.02, riboflavin: 0.251, niacin: 0.103, vitamin-b6: 0.057, folate: 8, vitamin-b12: 0.47, pantothenic-acid: 0.524, choline: 16.3, calcium: 111, iron: 0.13, magnesium: 9, phosphorus: 150, potassium: 125, zinc: 0.51, copper: 0.033, manganese: 0.015, selenium: 11.9 }

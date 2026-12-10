@@ -1,6 +1,6 @@
 # Almonds. Every value copied from USDA FoodData Central, SR Legacy (April 2018 release, the
 # final one), per 100 g, exactly as published. Serving weights are USDA's portions for the same entry.
-draft: true
+draft: false
 name: Almonds
 group: nuts
 dek: "Calories, protein, carbs, fat and fiber in raw and dry-roasted almonds, and the nutrients they give you the most of."
