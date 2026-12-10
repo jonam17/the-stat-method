@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 29 sourced articles · 1,664 unit tests · no framework JavaScript on content pages**
+**20 calculators · 29 sourced articles · 1,665 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,13 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.75.0 — Count clicks on the article's top calculator link
+
+- Found in the Umami check on 12/9: `article-to-calculator` fired for the end-of-article button but not the top
+  link. Since the summary box replaced the compact bar, the top link ("Try the <Tool> →" in `ArticleBrief.astro`) had
+  no tracking attributes. It now carries `article-to-calculator`, the tool slug and `spot="top"`; the unused
+  compact `ToolCta` variant still has the same attributes. Links inside the article text are not counted.
 
 ### v2.74.0 — Publish tuna, peanut butter and avocado
 

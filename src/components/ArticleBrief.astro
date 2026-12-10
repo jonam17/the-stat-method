@@ -32,7 +32,7 @@ const tool = toolSlug ? findTool(toolSlug) : null;
       <div class="brief-end">
         {conclusion && <p class="brief-conclusion">{conclusion}</p>}
         {tool && (
-          <a class="brief-cta" href={`/tools/${tool.slug}/`}>
+          <a class="brief-cta" href={`/tools/${tool.slug}/`} data-umami-event="article-to-calculator" data-umami-event-tool={tool.slug} data-umami-event-spot="top">
             Try the {tool.name} <span aria-hidden="true">→</span>
           </a>
         )}

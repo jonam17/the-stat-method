@@ -174,3 +174,11 @@ describe('footer follow icons (v2.73.0)', () => {
     expect(css).toMatch(/\.foot \.foot-social a:hover[^{]*\{background:var\(--signal\)/);
   });
 });
+
+// v2.75.0: the calculator link in the article summary box (the page's top link) is counted like the end link.
+describe('article top calculator link is tracked (v2.75.0)', () => {
+  it('the summary-box link carries the article-to-calculator event with spot "top"', () => {
+    const s = readFileSync('src/components/ArticleBrief.astro', 'utf8');
+    expect(s).toMatch(/class="brief-cta"[^>]*data-umami-event="article-to-calculator"[^>]*data-umami-event-tool=\{tool\.slug\}[^>]*data-umami-event-spot="top"/);
+  });
+});
