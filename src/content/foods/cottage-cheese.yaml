@@ -1,6 +1,6 @@
 # Cottage cheese. Every value copied from USDA FoodData Central, SR Legacy (April 2018 release, the
 # final one), per 100 g, exactly as published. Serving weights are USDA's portions for the same entry.
-draft: true
+draft: false
 name: Cottage cheese
 group: eggs-dairy
 dek: "Calories, protein, carbs, fat and fiber in regular (4%) and 2% cottage cheese, and the nutrients it gives you the most of."

@@ -357,6 +357,11 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 
 Every release is tagged. Newest first.
 
+### v2.79.0 — Publish chickpeas, cottage cheese and blueberries
+
+- `src/content/foods/{chickpeas,cottage-cheese,blueberries}.yaml`: `draft: false` after the maintainer checked them
+  (12/10). The Library now has 25 foods.
+
 ### v2.78.0 — Publish almonds, sweet potato, broccoli; draft chickpeas, cottage cheese, blueberries
 
 - `src/content/foods/{almonds,sweet-potatoes,broccoli}.yaml`: `draft: false` after the maintainer checked them
