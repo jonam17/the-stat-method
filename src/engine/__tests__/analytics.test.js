@@ -65,8 +65,9 @@ describe('what the code may send', () => {
     for (const f of src) {
       for (const m of read(f).matchAll(/data-umami-event(?:-([a-z]+))?=(\{[^}]*\}|"[^"]*")/g)) {
         const [, key, val] = m;
-        if (!key) expect(val, f).toBe('"article-to-calculator"');
+        if (!key) expect(val, f).toMatch(/^"(article-to-calculator|social-click)"$/);
         else if (key === 'tool') expect(val, f).toBe('{tool.slug}');
+        else if (key === 'platform') expect(val, f).toBe('{l.key}');
         else if (key === 'spot') expect(val, f).toMatch(/^"(top|end)"$/);
         else throw new Error(`${f}: unexpected data-umami-event-${key}`);
       }

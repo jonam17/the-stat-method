@@ -22,7 +22,8 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 import '../styles/global.css';
-import { SITE, AUTHOR, SOCIAL, ANALYTICS, authorLine, abs, supportUrl, repoUrl } from '../site.config.js';
+import { SOCIAL_ICONS } from '../data/social-icons.js';
+import { SITE, AUTHOR, SOCIAL, SOCIAL_LINKS_SHOWN, socialLinks, ANALYTICS, authorLine, abs, supportUrl, repoUrl } from '../site.config.js';
 
 const {
   title, description,
@@ -110,8 +111,8 @@ const breadcrumb = {
   ],
 };
 // Organization (SEO audit, v2.54.2): on the homepage only, says who publishes the site. No logo until
-// the logo is decided (PENDING item 61); sameAs lists only the site's own accounts (SOCIAL), none yet.
-const sameAs = Object.entries(SOCIAL).filter(([, h]) => h).map(([k, h]) => k === 'x' ? `https://x.com/${h}` : null).filter(Boolean);
+// the logo is decided (PENDING item 61); sameAs lists only the site's own accounts (SOCIAL).
+const sameAs = socialLinks().map(l => l.url);
 const organization = pageType === 'WebSite' ? {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -278,6 +279,11 @@ const footerToolGroups = TOOL_GROUPS.filter(g => liveTools().some(t => t.categor
           <p>Making the math behind health, fitness and nutrition advice visible,
             checkable, and free — so you can judge a number instead of trusting it blindly.
             <a href="/about/">Our mission →</a></p>
+          {SOCIAL_LINKS_SHOWN && socialLinks().length > 0 && (
+            <p class="foot-social"><span class="foot-h">Follow</span>
+              {socialLinks().map(l => <a href={l.url} rel="me noopener" aria-label={`The Stat Method on ${l.label}`} title={l.label} data-umami-event="social-click" data-umami-event-platform={l.key}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d={SOCIAL_ICONS[l.key]} /></svg></a>)}
+            </p>
+          )}
         </div>
         <div><h2 class="foot-h">Tools</h2>
           {/* One link per tool category (audit 2026-12, release A); was a lone "Macro calculator". */}

@@ -81,11 +81,41 @@ export const AUTHOR = {
 /**
  * The site's own social accounts, as handles without the @. Leave a value empty
  * until the account exists: an empty handle emits nothing, so no page can credit
- * or link to an account someone else owns.
+ * or link to an account someone else owns. Reddit is deliberately absent: it is a
+ * personal-style username, not the brand account.
  */
 export const SOCIAL = {
-  x: '',            // emitted as twitter:creator on every page
+  instagram: 'thestatmethod',
+  youtube: 'TheStatMethod',
+  tiktok: 'thestatmethod',
+  pinterest: 'thestatmethod',
+  threads: 'thestatmethod',
+  x: 'thestatmethod',   // also emitted as twitter:creator on every page
 };
+
+/**
+ * Whether the visible "Follow" links (footer, About) and the Privacy sentence about them are
+ * shown. The structured data (sameAs, twitter:creator) does not depend on this. Set true in the
+ * 12/31 launch release; until then the accounts are not linked from any page text.
+ */
+export const SOCIAL_LINKS_SHOWN = false;
+
+/** Order and display names of the visible links; the address is built from the handle. */
+const SOCIAL_PLATFORMS = [
+  ['instagram', 'Instagram', h => `https://www.instagram.com/${h}/`],
+  ['youtube',   'YouTube',   h => `https://www.youtube.com/@${h}`],
+  ['tiktok',    'TikTok',    h => `https://www.tiktok.com/@${h}`],
+  ['pinterest', 'Pinterest', h => `https://www.pinterest.com/${h}/`],
+  ['threads',   'Threads',   h => `https://www.threads.com/@${h}`],
+  ['x',         'X',         h => `https://x.com/${h}`],
+];
+
+/** Accounts that have a handle, as [{ key, label, url }], in display order. */
+export function socialLinks() {
+  return SOCIAL_PLATFORMS
+    .filter(([key]) => SOCIAL[key])
+    .map(([key, label, url]) => ({ key, label, url: url(SOCIAL[key]) }));
+}
 
 /**
  * Legal / jurisdiction details used by the policy pages.

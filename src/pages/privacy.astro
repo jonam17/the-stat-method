@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE, LEGAL } from '../site.config.js';
+import { SITE, LEGAL, SOCIAL_LINKS_SHOWN } from '../site.config.js';
 const updated = 'December 2026';
 ---
 <BaseLayout title="Privacy" description="Anonymous visit counts, why the numbers you type never leave your browser, what Umami and Cloudflare can see, and your rights.">
@@ -57,8 +57,14 @@ const updated = 'December 2026';
       in a link we shared), your browser, operating system and
       device type, and your approximate location. We also count clicks on a few buttons:
       Copy results, Save as PDF, the embed-code button, the links from an article to its
-      calculator, and opening the site search. For a click we record the button's name and
-      which calculator page it was on — nothing else.</p>
+      calculator, {SOCIAL_LINKS_SHOWN && <>the links to our social media accounts, </>}and opening the site search. For a click we record the button's name and
+      which calculator page it was on{SOCIAL_LINKS_SHOWN && <> (for a social link, which account)</>} — nothing else.</p>
+    {SOCIAL_LINKS_SHOWN && (
+      <p><strong>Social media accounts:</strong> the links go to Instagram, YouTube, TikTok,
+        Pinterest, Threads and X. Once you open one of those sites, its own privacy policy
+        applies, not this one. If you send us a message or a comment there, that platform keeps
+        it under its own policy, and we can see it.</p>
+    )}
     <p><strong>What they never include:</strong> anything you type into a calculator or a
       result worked out from it (see above: those never leave your browser), anything you
       type into the search box, your name or email address, or a cookie or other

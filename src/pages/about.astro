@@ -1,5 +1,5 @@
 ---
-import { AUTHOR, repoUrl } from '../site.config.js';
+import { AUTHOR, repoUrl, SOCIAL_LINKS_SHOWN, socialLinks } from '../site.config.js';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="About & methodology — The Stat Method"
@@ -59,6 +59,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <h3>Open source</h3>
           <a href={repoUrl()} rel="noopener">Every calculator on GitHub →</a>
         </div>
+        {SOCIAL_LINKS_SHOWN && socialLinks().length > 0 && (
+          <div class="box">
+            <h3>Follow</h3>
+            {socialLinks().map(l => <a href={l.url} rel="me noopener" data-umami-event="social-click" data-umami-event-platform={l.key}>{l.label} →</a>)}
+          </div>
+        )}
       </aside>
     </div>
   </div>

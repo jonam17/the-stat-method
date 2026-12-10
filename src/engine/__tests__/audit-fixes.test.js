@@ -124,3 +124,53 @@ describe('homepage tools list (v2.72.0)', () => {
     expect(readFileSync('src/styles/global.css', 'utf8')).toMatch(/\.instrument-row:hover \.instrument-name\{[^}]*var\(--signal\)/);
   });
 });
+
+// v2.73.0: the six brand accounts, linked from the footer and About at launch (SOCIAL_LINKS_SHOWN).
+describe('social links (v2.73.0)', () => {
+  it('builds the six account addresses from the handles, in display order', async () => {
+    const { socialLinks } = await import('../../site.config.js');
+    expect(socialLinks().map(l => l.key)).toEqual(['instagram', 'youtube', 'tiktok', 'pinterest', 'threads', 'x']);
+    const by = Object.fromEntries(socialLinks().map(l => [l.key, l.url]));
+    expect(by.instagram).toBe('https://www.instagram.com/thestatmethod/');
+    expect(by.youtube).toBe('https://www.youtube.com/@TheStatMethod');
+    expect(by.tiktok).toBe('https://www.tiktok.com/@thestatmethod');
+    expect(by.pinterest).toBe('https://www.pinterest.com/thestatmethod/');
+    expect(by.threads).toBe('https://www.threads.com/@thestatmethod');
+    expect(by.x).toBe('https://x.com/thestatmethod');
+  });
+  it('lists no Reddit account and only https addresses', async () => {
+    const { SOCIAL, socialLinks } = await import('../../site.config.js');
+    expect(SOCIAL).not.toHaveProperty('reddit');
+    for (const l of socialLinks()) expect(l.url).toMatch(/^https:\/\//);
+  });
+  it('the visible links are gated by one switch and carry the click event and rel="me"', () => {
+    const layout = readFileSync('src/layouts/BaseLayout.astro', 'utf8');
+    const about = readFileSync('src/pages/about.astro', 'utf8');
+    const privacy = readFileSync('src/pages/privacy.astro', 'utf8');
+    for (const src of [layout, about]) {
+      expect(src).toMatch(/SOCIAL_LINKS_SHOWN/);
+      expect(src).toMatch(/data-umami-event="social-click"/);
+      expect(src).toMatch(/rel="me noopener"/);
+    }
+    expect(privacy).toMatch(/SOCIAL_LINKS_SHOWN/);
+  });
+  it('the structured data lists every account', () => {
+    expect(readFileSync('src/layouts/BaseLayout.astro', 'utf8')).toMatch(/const sameAs = socialLinks\(\)\.map\(l => l\.url\)/);
+  });
+});
+
+describe('footer follow icons (v2.73.0)', () => {
+  it('has a mark for every account and labels each icon-only link', async () => {
+    const { SOCIAL_ICONS } = await import('../../data/social-icons.js');
+    const { socialLinks } = await import('../../site.config.js');
+    for (const l of socialLinks()) expect(SOCIAL_ICONS[l.key], l.key).toMatch(/^M[\d.\-\s]/);
+    const layout = readFileSync('src/layouts/BaseLayout.astro', 'utf8');
+    expect(layout).toMatch(/aria-label=\{`The Stat Method on \$\{l\.label\}`\}/);
+    expect(layout).toMatch(/<svg[^>]*aria-hidden="true"/);
+  });
+  it('tiles are square and turn signal orange on hover', () => {
+    const css = readFileSync('src/styles/global.css', 'utf8');
+    expect(css).toMatch(/\.foot \.foot-social a\{[^}]*border-radius:0/);
+    expect(css).toMatch(/\.foot \.foot-social a:hover[^{]*\{background:var\(--signal\)/);
+  });
+});
