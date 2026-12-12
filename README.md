@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 29 sourced articles · 1,720 unit tests · no framework JavaScript on content pages**
+**20 calculators · 29 sourced articles · 1,724 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,21 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.81.0 — Accessibility: statement page, focus ring, dark sticky bar, 320px reflow check
+
+- **New `/accessibility/` page**, linked in the footer's Site column: aims at WCAG 2.2 AA, says how the site is
+  built and tested, lists known limitations (comma decimals; the page around an embed), and how to report a
+  barrier (support address with "Accessibility" in the subject, or Report a problem; reply within 7 days).
+- **Macro calculator custom % fields:** the focus state was a 15% orange glow, barely visible; it is now the same
+  solid signal ring as every other input.
+- **Bug found by axe while testing:** in dark mode on phones the Macro calculator's sticky result bar was light
+  with light text (1.37:1). It used `background:var(--ink)`, the trap already pinned for `.results`, `.cta-card`
+  and others, and was missed because it only shows at 760px and below. Pinned to #171717. A sweep of 32 pages
+  (all 20 calculators) in both themes at 360 and 1440px now shows 0 axe violations.
+- **`qa:smoke` checks reflow at 320px** (WCAG 1.4.10) on eight page types.
+- Laws of UX reviewed against the site (12/11): nothing else to change before the freeze; accepting comma
+  decimals moves to after launch.
 
 ### v2.80.0 — SECURITY.md
 

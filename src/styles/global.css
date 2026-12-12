@@ -261,7 +261,8 @@ button{font-family:inherit}
 .pctwrap input{width:100%;font-family:var(--mono);font-weight:700;font-size:19px;line-height:1;
   color:#F2F1EE;background:#141414;border:1px solid #2A2A2A;border-radius:0;
   padding:8px 25px 8px 10px;outline:none;-moz-appearance:textfield}
-.pctwrap input:focus{border-color:#5E5E58;box-shadow:0 0 0 2px rgba(226,85,27,.15)}
+/* v2.81.0: same solid signal ring as every other calculator input (was a 15% glow, barely visible). */
+.pctwrap input:focus{border-color:var(--signal);box-shadow:0 0 0 2px var(--signal)}
 .pctwrap .pc{position:absolute;right:10px;top:50%;transform:translateY(-50%);
   font-family:var(--mono);font-size:11.5px;color:#82827C;pointer-events:none}
 .mcard.err .pctwrap input{border-color:var(--nutrition);box-shadow:0 0 0 2px rgba(232,119,106,.18);color:#E8776A}
@@ -1461,6 +1462,9 @@ footer{border-top:1px solid var(--rule)}
 :root[data-theme="dark"] .band{background:#171717;color:#F2F1EE}
 :root[data-theme="dark"] .pctrow{background:#171717}
 :root[data-theme="dark"] .mt-row span{background:#171717}
+/* v2.81.0: the phone-only sticky result bar on the Macro calculator (<=760px) had the same trap and was
+   missed because it never shows at desktop width: light text on a light bar (1.37:1). axe found it. */
+:root[data-theme="dark"] .calc-stickybar{background:#171717;color:#F2F1EE;border:1px solid var(--line)}
 
 /* Form controls. The pressed segment stays an inverted block — it just
    inverts the other way now. */

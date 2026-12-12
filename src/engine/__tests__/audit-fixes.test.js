@@ -192,3 +192,27 @@ describe('security policy (v2.80.0)', () => {
     expect(readFileSync('README.md', 'utf8')).toMatch(/\(SECURITY\.md\)/);
   });
 });
+
+// v2.81.0: accessibility statement, visible focus on the macro % fields, dark sticky bar pinned.
+describe('accessibility fixes (v2.81.0)', () => {
+  it('the statement page exists, names WCAG 2.2 AA and a reporting route, and is in the footer', () => {
+    const page = readFileSync('src/pages/accessibility.astro', 'utf8');
+    expect(page).toMatch(/WCAG\) 2\.2 at level AA/);
+    expect(page).toMatch(/LEGAL\.supportEmail/);
+    expect(page).toMatch(/href="\/report\/"/);
+    expect(page).toMatch(/Limitations we know about/);
+    expect(readFileSync('src/layouts/BaseLayout.astro', 'utf8')).toMatch(/<a href="\/accessibility\/">Accessibility<\/a>/);
+  });
+  it('the macro % fields get the same solid focus ring as other inputs', () => {
+    const css = readFileSync('src/styles/global.css', 'utf8');
+    expect(css).toMatch(/\.pctwrap input:focus\{border-color:var\(--signal\);box-shadow:0 0 0 2px var\(--signal\)\}/);
+    expect(css).not.toMatch(/rgba\(226,85,27,\.15\)/);
+  });
+  it('every light-text panel on background:var(--ink) is pinned dark in dark mode, the sticky bar included', () => {
+    const css = readFileSync('src/styles/global.css', 'utf8');
+    expect(css).toMatch(/:root\[data-theme="dark"\] \.calc-stickybar\{background:#171717/);
+  });
+  it('the smoke check covers reflow at 320px', () => {
+    expect(readFileSync('scripts/smoke-qa.mjs', 'utf8')).toMatch(/width: 320/);
+  });
+});

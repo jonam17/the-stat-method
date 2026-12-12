@@ -144,6 +144,15 @@ try {
   await mobile.goto(origin + '/', { waitUntil: 'networkidle' });
   const mobileOverflow = await mobile.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
   mobileOverflow ? fail('homepage has horizontal overflow at 390px') : pass('homepage has no horizontal overflow at 390px');
+  // v2.81.0: WCAG 1.4.10 reflow is defined at 320 CSS px wide. Check a spread of page types.
+  const narrow = await browser.newPage({ viewport: { width: 320, height: 640 } });
+  for (const route of ['/', '/tools/', '/tools/macro-calculator/', '/tools/baseline/', '/articles/tdee-explained/',
+                       '/library/foods/', '/library/foods/peanut-butter/', '/accessibility/']) {
+    await narrow.goto(origin + route, { waitUntil: 'networkidle' });
+    const over = await narrow.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+    over ? fail(`${route} has horizontal overflow at 320px`) : pass(`${route} has no horizontal overflow at 320px`);
+  }
+  await narrow.close();
   // v2.54.3: the menu is a button + popover. Check it exists and actually opens.
   const menu = mobile.locator('.mobile-nav-btn');
   if (await menu.count()) {

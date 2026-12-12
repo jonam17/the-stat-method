@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { LEGAL } from '../site.config.js';
+// v2.81.0: accessibility statement. Keep "Last reviewed" in step with real checks, and keep the
+// known-limitations list honest: add a limitation the day it is found, remove it the day it is fixed.
+const reviewed = 'December 11, 2026';
+---
+<BaseLayout title="Accessibility — The Stat Method"
+  description="The accessibility standard The Stat Method works to, how the site is tested, the limitations we know about, and how to report a barrier.">
+  <div class="wrap section">
+    <div class="article-grid">
+      <article class="article">
+        <span class="eyebrow">Accessibility</span>
+        <h1>Everyone should be able to use these calculators.</h1>
+        <p class="dek">Last reviewed {reviewed}.</p>
+
+        <div class="prose">
+          <h2>The standard we work to</h2>
+          <p>
+            We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA across the
+            whole site: the calculators, the articles, the Library and the embeddable calculators.
+            Where we fall short, we say so below and fix it.
+          </p>
+
+          <h2>How the site is built for it</h2>
+          <ul>
+            <li>Every calculator field has a written label, and hints and error messages are tied to
+              their field, so screen readers read them with it.</li>
+            <li>Results update as you type and are announced to screen readers without moving your
+              place on the page.</li>
+            <li>Everything works by keyboard, with a visible focus outline, and each page starts with a
+              link that skips straight to the content.</li>
+            <li>Text and controls meet WCAG contrast ratios in both the light and the dark theme.</li>
+            <li>Buttons and links on phones are at least 44 pixels tall, and pages fit a 320-pixel-wide
+              screen and 200% zoom without sideways scrolling.</li>
+            <li>Animation is turned off if your device asks for reduced motion.</li>
+            <li>We use no accessibility overlay or widget. Problems are fixed in the site's own code.</li>
+          </ul>
+
+          <h2>How it is tested</h2>
+          <p>
+            Before every release, automated checks run the axe accessibility engine on key pages, in both
+            themes, on phone and desktop widths. The release checks also cover heading structure,
+            labels, keyboard use of the site search, touch target size and narrow-screen layout. A
+            release that fails them is not published. Automated tools can't find everything, so we also
+            check new calculators by hand with a keyboard.
+          </p>
+
+          <h2>Limitations we know about</h2>
+          <ul>
+            <li>Number fields expect a point for decimals (70.5). Some browsers drop a comma typed
+              instead, so 70,5 is read as 705: usually an out-of-range message appears, but check the
+              number if you type commas. We plan to accept both.</li>
+            <li>Embedded calculators on other websites follow our code, but the page around them is
+              the other site's responsibility.</li>
+          </ul>
+
+          <h2>Report a barrier</h2>
+          <p>
+            If something on the site is hard or impossible for you to use, please tell us.
+            Email <a href={`mailto:${LEGAL.supportEmail}?subject=Accessibility`}>{LEGAL.supportEmail}</a> with
+            "Accessibility" in the subject line, or use the <a href="/report/">Report a problem</a> page.
+            Say which page it was, what you were trying to do, and, if you're happy to, the device,
+            browser and any assistive technology you use. We reply within 7 days, and we can give you
+            the information you need another way while we fix it.
+          </p>
+        </div>
+      </article>
+
+      <aside class="aside">
+        <div class="box">
+          <h3>Related</h3>
+          <a href="/report/">Report a problem →</a>
+          <a href="/methodology/">Methodology &amp; sources →</a>
+          <a href="/privacy/">Privacy →</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
