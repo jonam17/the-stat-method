@@ -182,3 +182,13 @@ describe('article top calculator link is tracked (v2.75.0)', () => {
     expect(s).toMatch(/class="brief-cta"[^>]*data-umami-event="article-to-calculator"[^>]*data-umami-event-tool=\{tool\.slug\}[^>]*data-umami-event-spot="top"/);
   });
 });
+
+// v2.80.0: a security policy with a private reporting route, linked from the README.
+describe('security policy (v2.80.0)', () => {
+  it('SECURITY.md exists, gives a private route and is linked from the README', () => {
+    const s = readFileSync('SECURITY.md', 'utf8');
+    expect(s).toMatch(/hello@thestatmethod\.com/);
+    expect(s).toMatch(/not in a public GitHub issue/);
+    expect(readFileSync('README.md', 'utf8')).toMatch(/\(SECURITY\.md\)/);
+  });
+});

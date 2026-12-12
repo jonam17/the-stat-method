@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 29 sourced articles · 1,719 unit tests · no framework JavaScript on content pages**
+**20 calculators · 29 sourced articles · 1,720 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,15 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.80.0 — SECURITY.md
+
+- New `SECURITY.md`: how to report a vulnerability privately (email, or GitHub's private reporting if turned on),
+  what to expect from a one-person project (acknowledgement within 7 days, fix noted in the changelog, credit if
+  wanted), and what is in and out of scope. The README's Contributing section points to it.
+- Added after an outside security review (12/10), checked against the repo: headers and CSP, Dependabot and the
+  gitleaks scan were already in place; the remaining gaps (uptime monitoring, GitHub settings check) are
+  maintainer tasks in PENDING.
 
 ### v2.79.0 — Publish chickpeas, cottage cheese and blueberries
 
@@ -2402,7 +2411,8 @@ reserved. 18 calculators, 19 articles, 235 tests, 80 of 80 citations verified.
 Calculators and articles are added and changed by the maintainer only, so pull requests that
 change content are not merged — open an issue instead. Bug reports on the math are especially
 welcome: if a formula is misapplied or a citation is wrong, include the input values and the
-result you expected. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+result you expected. See [`CONTRIBUTING.md`](CONTRIBUTING.md). Security problems go privately to the
+address in [`SECURITY.md`](SECURITY.md), not to a public issue.
 
 Corrections are logged publicly, and articles carry a visible last-updated date.
 
