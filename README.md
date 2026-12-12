@@ -357,6 +357,12 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 
 Every release is tagged. Newest first.
 
+### v2.81.1 — Accessibility page: comma decimals stay a known limitation
+
+- The maintainer decided (12/11) not to change number fields to accept commas: the audience is US-based and the
+  range check catches most mistyped commas. `/accessibility/` still lists the limitation but no longer says we
+  plan to fix it.
+
 ### v2.81.0 — Accessibility: statement page, focus ring, dark sticky bar, 320px reflow check
 
 - **New `/accessibility/` page**, linked in the footer's Site column: aims at WCAG 2.2 AA, says how the site is
@@ -369,8 +375,7 @@ Every release is tagged. Newest first.
   and others, and was missed because it only shows at 760px and below. Pinned to #171717. A sweep of 32 pages
   (all 20 calculators) in both themes at 360 and 1440px now shows 0 axe violations.
 - **`qa:smoke` checks reflow at 320px** (WCAG 1.4.10) on eight page types.
-- Laws of UX reviewed against the site (12/11): nothing else to change before the freeze; accepting comma
-  decimals moves to after launch.
+- Laws of UX reviewed against the site (12/11): nothing else to change before the freeze.
 
 ### v2.80.0 — SECURITY.md
 
