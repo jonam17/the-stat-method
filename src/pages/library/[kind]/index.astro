@@ -13,10 +13,16 @@ const items = (await publishedNutrients()).filter(n => n.data.kind === k.key);
   breadcrumbItems={[{ name: 'Library', href: '/library/' }]}>
   <div class="wrap section">
     <div class="crumb"><a href="/library/">Library</a> / {k.label}</div>
-    <h1>{k.label}</h1>
-    {k.intro && k.intro.map(p => <p class="lib-intro">{p}</p>)}
-    <ul class="lib-list">
-      {items.map(n => (<li><a href={`/library/${k.slug}/${n.id}/`}>{n.data.name}</a><span>{n.data.dek}</span></li>))}
-    </ul>
+    {/* v2.82.0: same wrapper as the Foods and Fast food indexes, so the heading, intro and measure match. */}
+    <article class="article lib-page">
+      <h1>{k.label}</h1>
+      <p class="dek">{k.meta}</p>
+      {k.intro && k.intro.map(p => <p class="lib-intro">{p}</p>)}
+      <div class="prose">
+        <ul class="lib-list">
+          {items.map(n => (<li><a href={`/library/${k.slug}/${n.id}/`}>{n.data.name}</a><span>{n.data.dek}</span></li>))}
+        </ul>
+      </div>
+    </article>
   </div>
 </BaseLayout>

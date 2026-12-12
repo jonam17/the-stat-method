@@ -76,7 +76,7 @@ const toolSchema = tool?.live ? {
   extraJsonLd={toolSchema ? [toolSchema] : []}>
   <div class="wrap tool-page">
     <header class="tool-header">
-      <div class="tool-crumb"><a href="/tools/">Toolkit</a><span>/</span>{category}</div>
+      <div class="tool-crumb"><a href="/tools/">Tools</a><span>/</span>{category}</div>
       <div class="tool-header-grid">
         <div>
           <div class="tool-index-label">
@@ -162,10 +162,10 @@ const toolSchema = tool?.live ? {
 
     {related.length > 0 && (
       <section class="related-tools">
-        <div class="section-head"><h2>Continue the calculation</h2><a href="/tools/">VIEW ALL ↗</a></div>
+        <div class="section-head"><h2>Continue the calculation</h2><a href="/tools/">VIEW ALL →</a></div>
         <div class="related-grid">
           {related.map(t => (
-            <a class="related-row" href={`/tools/${t.slug}/`}><span>{t.category}</span><strong>{t.name}</strong><em>↗</em><p>{t.desc}</p></a>
+            <a class="related-row" href={`/tools/${t.slug}/`}><span>{t.category}</span><strong>{t.name}</strong><em>→</em><p>{t.desc}</p></a>
           ))}
         </div>
       </section>
@@ -173,7 +173,7 @@ const toolSchema = tool?.live ? {
 
     {articles.length > 0 && (
       <section class="related-tools">
-        <div class="section-head"><h2>Read next</h2><a href="/articles/">ALL ARTICLES ↗</a></div>
+        <div class="section-head"><h2>Read next</h2><a href="/articles/">ALL ARTICLES →</a></div>
         <div class="cards">
           {articles.map(a => (
             <a class="card" href={`/articles/${a.id}/`}>

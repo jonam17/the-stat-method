@@ -14,10 +14,12 @@ import { CATEGORIES } from '../../data/categories.js';
 
 export async function getStaticPaths() {
   const all = await publishedArticles();
+  // v2.82.0: counts for the filter, so it matches the one on /articles/ ("All 26 | Nutrition 7 …").
+  const counts = Object.fromEntries(CATEGORIES.map(c => [c.name, all.filter(a => a.data.category === c.name).length]));
   return CATEGORIES.map(c => ({
     params: { category: c.slug },
     props: {
-      category: c,
+      category: c, counts, total: all.length,
       articles: all
         .filter(a => a.data.category === c.name)
         .sort((a, b) => b.data.published - a.data.published),
@@ -25,7 +27,7 @@ export async function getStaticPaths() {
   }));
 }
 
-const { category, articles } = Astro.props;
+const { category, articles, counts, total } = Astro.props;
 const fmt = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const toolName = slug => TOOLS.find(t => t.slug === slug)?.name;
 
@@ -60,10 +62,10 @@ const schema = {
     </header>
 
     <nav class="cat-filter ac-filter" aria-label="Article categories">
-      <a href="/articles/">All</a>
+      <a href="/articles/">All <em>{total}</em></a>
       {CATEGORIES.map(c => (
-        <a href={`/articles/${c.slug}/`} data-cat={c.name}
-           aria-current={c.slug === category.slug ? 'page' : undefined}>{c.name}</a>
+        <a href={`/articles/${c.slug}/`}
+           aria-current={c.slug === category.slug ? 'page' : undefined}>{c.name} <em>{counts[c.name]}</em></a>
       ))}
     </nav>
 
@@ -114,9 +116,9 @@ const schema = {
   .ac-rows li{border-bottom:1px solid var(--line)}
   .ac-rows a{display:grid;gap:4px;padding:14px 0;text-decoration:none;color:inherit}
   .ac-rows a:hover strong{text-decoration:underline;text-decoration-color:var(--signal);text-underline-offset:3px}
-  .ac-rows strong{font-family:var(--display);font-size:17px;letter-spacing:-.01em}
+  .ac-rows strong{font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:-.01em}
   .ac-dek{font-size:13.5px;color:var(--ink-soft)}
-  .ac-meta,.ac-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute)}
+  .ac-meta,.ac-tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute)}
   .ac-tag{display:flex;align-items:center;gap:7px;letter-spacing:.1em}
   .ac-dot{width:12px;height:2px;background:var(--ink-mute);flex:none;display:inline-block}
   .ac-dot[data-c="Nutrition"]{background:var(--nutrition)}

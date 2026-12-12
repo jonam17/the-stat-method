@@ -214,8 +214,8 @@ const fmtDate = x => new Date(x).toLocaleDateString('en-US', { year: 'numeric', 
         <p set:html={cite(d.interactions)} />
       </div>
 
-      <section class="refs">
-        <h2>References</h2>
+      <section class="refs" aria-labelledby="refs-h">
+        <h2 class="eyebrow" id="refs-h">References</h2>
         <p class="refs-note">Each reference says how far we checked it.</p>
         <ol>{d.references.map((r, i) => (
           <li id={`ref-${i + 1}`}>{r.text}{r.url && <> <a href={r.url} rel="noopener">{new URL(r.url).hostname.replace(/^www\./, '')}</a></>}

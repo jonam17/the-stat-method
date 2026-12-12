@@ -57,12 +57,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <aside class="aside">
         <div class="box">
           <h3>Open source</h3>
-          <a href={repoUrl()} rel="noopener">Every calculator on GitHub →</a>
+          <a href={repoUrl()} rel="noopener">Every calculator on GitHub ↗</a>
         </div>
         {SOCIAL_LINKS_SHOWN && socialLinks().length > 0 && (
           <div class="box">
             <h3>Follow</h3>
-            {socialLinks().map(l => <a href={l.url} rel="me noopener" data-umami-event="social-click" data-umami-event-platform={l.key}>{l.label} →</a>)}
+            {socialLinks().map(l => <a href={l.url} rel="me noopener" data-umami-event="social-click" data-umami-event-platform={l.key}>{l.label} ↗</a>)}
           </div>
         )}
       </aside>

@@ -19,10 +19,13 @@ const groups = GROUPS.filter(g => all.some(e => e.data.group === g.key));
   breadcrumbItems={[{ name: 'Library', href: '/library/' }]}>
   <div class="wrap section">
     <div class="crumb"><a href="/library/">Library</a> / Exercises</div>
+    {/* v2.82.0: same wrapper as the Foods and Fast food indexes, so the heading, intro and measure match. */}
+    <article class="article lib-page">
     <h1>Exercises</h1>
     <p class="dek">Up to five well-supported choices for each muscle group — not a ranked top five, which the
       research rarely supports, and fewer where only fewer meet our evidence rule. Each page says why the exercise is here, cites the studies, and labels
       what kind of evidence they are.</p>
+    <div class="prose">
     {groups.map(g => (
       <section class="lib-kind">
         <h2 id={g.key}>{g.label}</h2>
@@ -34,5 +37,7 @@ const groups = GROUPS.filter(g => all.some(e => e.data.group === g.key));
         </ul>
       </section>
     ))}
+    </div>
+    </article>
   </div>
 </BaseLayout>

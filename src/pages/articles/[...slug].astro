@@ -100,7 +100,7 @@ const status = PREVIEW ? articleStatus(d) : 'live';
 
         {d.references.length > 0 && (
           <div class="refs" id="references">
-            <div class="eyebrow">References</div>
+            <h2 class="eyebrow">References</h2>
             <ol>
               {d.references.map((r, i) => (
                 <li id={`ref-${i + 1}`}>

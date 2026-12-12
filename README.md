@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 29 sourced articles · 1,724 unit tests · no framework JavaScript on content pages**
+**20 calculators · 29 sourced articles · 1,733 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,25 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.82.0 — UI consistency pass (audit of 12/11)
+
+Full audit and results: `docs/ui-audit-2026-12-11.md`. Approved by the maintainer: everything visible.
+- **Library indexes:** Exercises, Vitamins, Minerals and Other nutrients now use the same article wrapper,
+  heading, intro and reading column as Foods and Fast food (they were in browser-default type).
+- **Headings that had no style:** References (now a real heading styled like the articles' label on all 56
+  Library pages), the FFMI and Powerlifting chart sections, "Build your order", category intros, the Report
+  page and the Tools page's "Start here" heading.
+- **Filters and shapes:** category pages use the same square segmented filter as /articles/, with counts; the
+  last two rounded pills are square.
+- **Orange and arrows:** homepage card links are ink at rest and orange on hover; → means internal, ↗ means it
+  leaves the site or opens a new tab.
+- **Naming:** "Tools" replaces "Toolkit" in tool breadcrumbs and the Tools page eyebrow; that page's title no
+  longer breaks after "built".
+- **Typography:** no text below 10px (mono labels on a 10/11px scale); every heading weight 600, the wordmark
+  stays 700.
+- **Homepage:** the decorative kicker strip, repeated tagline and card eyebrows are removed.
+- axe 0 across 156 combinations; 320px reflow passes; tests pin each change.
 
 ### v2.81.1 — Accessibility page: comma decimals stay a known limitation
 

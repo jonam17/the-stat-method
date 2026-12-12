@@ -25,7 +25,7 @@ const { intro = '', items = [] } = Astro.props;
           <h3>{i.name}</h3>
           <p>{i.why}</p>
           {i.url
-            ? <a class="pick-link" href={i.url} rel="nofollow sponsored noopener" target="_blank">View product →</a>
+            ? <a class="pick-link" href={i.url} rel="nofollow sponsored noopener" target="_blank">View product ↗</a>
             : <span class="pick-link muted">Link pending</span>}
         </div>
       ))}

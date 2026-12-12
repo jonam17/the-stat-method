@@ -74,7 +74,10 @@ describe('less labelling (v2.65.3)', () => {
     const s = read('src/pages/index.astro');
     for (const old of ['THE INSTRUMENTS', 'THE LIBRARY', 'FIELD NOTES', 'hp-num', 'instrument-num']) expect(s).not.toContain(old);
     for (const now of ['>Calculators<', '>Reference library<', '>Latest articles<']) expect(s).toContain(now);
-    expect(s).toContain('MEASURE · UNDERSTAND · IMPROVE');
+    // v2.82.0 (UI audit, maintainer 12/11): the hero kicker strip and the repeated tagline eyebrow are gone too;
+    // the header carries the tagline once.
+    expect(s).not.toContain('MEASURE · UNDERSTAND · IMPROVE');
+    expect(s).not.toContain('hero-kicker');
   });
   it('Resources rows are not numbered', () => {
     const s = read('src/pages/resources.astro');
@@ -214,5 +217,50 @@ describe('accessibility fixes (v2.81.0)', () => {
   });
   it('the smoke check covers reflow at 320px', () => {
     expect(readFileSync('scripts/smoke-qa.mjs', 'utf8')).toMatch(/width: 320/);
+  });
+});
+
+// v2.82.0: UI consistency audit (docs/ui-audit-2026-12-11.md).
+describe('UI consistency (v2.82.0)', () => {
+  const css = readFileSync('src/styles/global.css', 'utf8');
+  const astro = p => readFileSync(p, 'utf8');
+  it('no text is set below 10px and labels use the 10/11px steps', () => {
+    const all = [css, ...['src/pages/index.astro', 'src/pages/articles/index.astro', 'src/pages/library/index.astro',
+      'src/pages/resources.astro', 'src/pages/tools/index.astro', 'src/pages/articles/[category].astro'].map(astro)].join('\n');
+    expect(all).not.toMatch(/font-size:\s*(8|8\.5|9|9\.5|10\.5)px/);
+  });
+  it('corners are square everywhere', () => {
+    expect(css).not.toMatch(/border-radius:\s*999px/);
+  });
+  it('headings are weight 600; only the wordmark keeps 700', () => {
+    expect(css).toMatch(/h1,h2,h3,h4,h5,h6\{font-weight:600\}/);
+    expect(css).toMatch(/\.brandname\{font-family:var\(--display\);font-weight:700/);
+  });
+  it('every Library index uses the article wrapper', () => {
+    for (const p of ['src/pages/library/[kind]/index.astro', 'src/pages/library/exercises/[...index].astro',
+                     'src/pages/library/foods/[...index].astro']) expect(astro(p)).toMatch(/<article class="article lib-page">/);
+  });
+  it('References is a real heading, styled the same on articles and Library pages', () => {
+    for (const p of ['src/pages/articles/[...slug].astro', 'src/pages/library/[kind]/[slug].astro', 'src/pages/library/exercises/[slug].astro'])
+      expect(astro(p)).toMatch(/<h2 class="eyebrow"[^>]*>References<\/h2>/);
+  });
+  it('the category filter matches /articles/: square segments with counts', () => {
+    const cat = astro('src/pages/articles/[category].astro');
+    expect(cat).toMatch(/All <em>\{total\}<\/em>/);
+    expect(css).toMatch(/\.cat-filter\{display:inline-flex;flex-wrap:wrap;margin:0 0 22px;border:1px solid var\(--line-strong\)\}/);
+  });
+  it('orange is not used for links at rest on the homepage', () => {
+    const home = astro('src/pages/index.astro');
+    expect(home).toMatch(/\.hp-go\{[^}]*color:var\(--ink\)/);
+    expect(home).toMatch(/\.hp-caption span:last-child\{color:var\(--ink\)\}/);
+  });
+  it('↗ only on links that leave the page or open a new tab', () => {
+    expect(astro('src/layouts/ToolLayout.astro')).not.toMatch(/VIEW ALL ↗|ALL ARTICLES ↗|<em>↗<\/em>/);
+    expect(astro('src/pages/index.astro')).not.toContain('↗');
+    expect(astro('src/pages/about.astro')).toMatch(/Every calculator on GitHub ↗/);
+  });
+  it('tool pages say "Tools", like the nav', () => {
+    expect(astro('src/layouts/ToolLayout.astro')).toMatch(/<a href="\/tools\/">Tools<\/a>/);
+    expect(astro('src/pages/tools/index.astro')).not.toMatch(/Toolkit|TOOLKIT|<br \/>to show/);
   });
 });
