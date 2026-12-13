@@ -156,6 +156,16 @@ also picked up advisories against sharp (librsvg, which renders the share cards)
 smol-toml. All four were fixed by a plain `npm audit fix` — patch versions only, astro unchanged at
 7.3.3 — and `npm audit` reports zero vulnerabilities.
 
+**Override, 2026-12-12 (v2.83.0, security scan): css-what pinned to ^8.1.0.** Three moderate advisories
+(GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff: CSS selector injection and stack
+exhaustion) hit css-what <8.1.0, reached through svgo (astro's SVG optimiser) and node-html-parser
+(@preact/preset-vite's prerender plugin). Both run only at build time on our own files, so visitors
+were never exposed. `npm audit fix --force` offered to downgrade astro to 5.15.9; instead
+`package.json` has `"overrides": { "css-what": "^8.1.0" }`. The lockfile change was css-what alone, and
+the built site was byte-for-byte identical before and after (diff of all 182 pages). `npm audit`: 0.
+**Remove the override** once svgo and node-html-parser depend on css-select 7+ / css-what 8.1+ on their
+own (check with `npm ls css-what` after the next Astro or Preact update).
+
 **A note on the upgrade itself.** Deleting `package-lock.json` and installing from scratch
 trips an npm resolver crash (`Cannot read properties of null (reading 'edgesOut')`). The
 working sequence is: install once with `--legacy-peer-deps` to generate the lockfile, delete

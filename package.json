@@ -53,5 +53,8 @@
     "playwright": "^1.65.1",
     "sharp": "^0.35.6",
     "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }

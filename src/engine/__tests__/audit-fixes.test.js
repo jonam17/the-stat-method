@@ -264,3 +264,16 @@ describe('UI consistency (v2.82.0)', () => {
     expect(astro('src/pages/tools/index.astro')).not.toMatch(/Toolkit|TOOLKIT|<br \/>to show/);
   });
 });
+
+// v2.83.0: security scan (12/12).
+describe('security scan fixes (v2.83.0)', () => {
+  it('css-what is pinned to the patched release until its parents catch up', () => {
+    const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+    expect(pkg.overrides?.['css-what']).toBe('^8.1.0');
+  });
+  it('the site sends Cross-Origin-Opener-Policy: same-origin', () => {
+    const headers = readFileSync('public/_headers', 'utf8');
+    const site = headers.split(/\n(?=\S)/).find(b => b.split('\n')[0].trim() === '/*');
+    expect(site).toMatch(/^\s+Cross-Origin-Opener-Policy: same-origin$/m);
+  });
+});

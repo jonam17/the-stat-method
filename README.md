@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 29 sourced articles · 1,733 unit tests · no framework JavaScript on content pages**
+**20 calculators · 29 sourced articles · 1,735 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,19 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.83.0 — Security scan (12/12)
+
+- **Scan covered:** dependencies, secrets in the source and the built site, scheduled content leaking into the
+  build, security headers and CSP, every third-party host the pages reference, risky client-side patterns
+  (innerHTML, `set:html`, URL parameters, messages between frames) and the GitHub workflows.
+  Report: `docs/security-scan-2026-12-12.md`.
+- **Fixed:** three moderate advisories in css-what (build-time only, via svgo and the Preact prerender plugin).
+  Pinned with an npm override instead of `npm audit fix --force`, which would have downgraded astro to 5.
+  The built site is byte-identical, and `npm audit` reports 0. See CONVENTIONS §9 for when to remove it.
+- **Added:** `Cross-Origin-Opener-Policy: same-origin` site-wide.
+- Nothing else found. The live site's headers can't be checked from the build machine: run Mozilla
+  Observatory (PENDING 87d).
 
 ### v2.82.0 — UI consistency pass (audit of 12/11)
 
