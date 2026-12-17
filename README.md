@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 29 sourced articles · 1,799 unit tests · no framework JavaScript on content pages**
+**20 calculators · 30 sourced articles · 1,799 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,15 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.86.0 — Article: Five BMR equations, five answers (scheduled 2027-01-03)
+
+- **New article:** `bmr-equations-which-one-fits-you`, scheduled for Sunday 2027-01-03. One worked example
+  through all five equations, who each was built from, how often each lands within 10% (Frankenfield 2003
+  and 2005), and the athlete validation behind the Cunningham default (ten Haaf & Weijs 2014). Every number
+  matches the calculator's engine.
+- **Citation review:** `docs/citation-reviews/bmr-equations-which-one-fits-you.md` (10 references, 9 read
+  in full; the McArdle textbook edition is still to confirm).
 
 ### v2.85.0 — Cunningham is the lean-mass BMR default, in every calculator (12/16)
 
