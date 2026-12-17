@@ -57,10 +57,10 @@ describe('formula selection', () => {
     expect(allBmrFormulas({ ...M, lbm: 64 })).toHaveLength(5);
   });
 
-  it('auto prefers Mifflin without lean mass, Katch-McArdle with it', () => {
+  it('auto prefers Mifflin without lean mass, Cunningham with it (v2.85.0)', () => {
     expect(selectBmr(M, 'auto')).toBeCloseTo(mifflinStJeor(M), 5);
     const withLbm = { ...M, lbm: 64 };
-    expect(selectBmr(withLbm, 'auto')).toBeCloseTo(katchMcArdle(withLbm), 5);
+    expect(selectBmr(withLbm, 'auto')).toBeCloseTo(cunningham(withLbm), 5);
   });
 
   it('falls back to Mifflin for an unknown formula key', () => {

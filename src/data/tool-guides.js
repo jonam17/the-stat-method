@@ -71,7 +71,7 @@ export const GUIDES = {
       ['The spread between formulas is the real answer',
        'Each equation was fitted to a different population sample, which is why they disagree. That spread is the honest uncertainty in any prediction of your expenditure, and no single formula is "correct". Use the recommended one as your starting figure and treat the range as the margin of error.'],
       ['Which formula to trust',
-       'Without a body-fat figure, Mifflin-St Jeor is the best-validated general option. With one, the lean-mass equations (Katch-McArdle, Cunningham) usually track better, because two people at the same weight can carry very different amounts of metabolically active tissue. Cunningham reads higher and was derived in athletic populations.'],
+       'Without a body-fat figure, Mifflin-St Jeor is the best-validated general option. With one, the lean-mass equations usually track better, because two people at the same weight can carry very different amounts of metabolically active tissue. Cunningham is recommended: in recreational athletes it landed within 10% of measured resting energy for most people, better than any other equation tested. Katch-McArdle reads lower and has no validation study of its own, so treat it as the low end.'],
       ['Why your real TDEE probably differs',
        'The largest uncontrolled variable is unconscious movement. Someone who takes twelve thousand incidental steps a day and someone who takes three thousand can differ by four hundred calories at identical bodyweights. If your weight is not moving as the number predicts, the number is wrong for you — not the other way round.'],
     ],

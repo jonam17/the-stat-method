@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 29 sourced articles · 1,792 unit tests · no framework JavaScript on content pages**
+**20 calculators · 29 sourced articles · 1,799 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,24 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.85.0 — Cunningham is the lean-mass BMR default, in every calculator (12/16)
+
+- **Changed:** with body fat entered, the recommended BMR is now Cunningham (1980) instead of Katch-McArdle.
+  Cunningham is the lean-mass equation with a published test against measured resting energy: within 10% for
+  85% of men and 78% of women among 90 recreational athletes (ten Haaf & Weijs, PLoS One 2014). Katch-McArdle
+  comes from a textbook, with no validation study of its own; it is still shown, as the low end. Without body
+  fat nothing changes: Mifflin-St Jeor. Maintainer decision, 12/16.
+- **One rule, one place:** `preferredBmrKey` / `preferredBmr` in `src/engine/energy.js`. The TDEE calculator,
+  Macro calculator (Auto), Baseline, Hand Portions (via the macro engine) and the Deficit Planner's model all
+  call it; the planner had its own copy of the old rule.
+- **Effect:** for the same person with body fat entered, maintenance rises by 130 + 0.4 × lean kg times the
+  activity factor (about 240 kcal/day at 68 kg lean, sedentary). Checked in the browser: TDEE, Macro, Baseline
+  and Deficit Planner all show 1,996 kcal BMR / 3,054 kcal maintenance for 30 y, 80 kg, 180 cm, 15% fat.
+- **Text updated:** TDEE note and references, Macro hint and references, the TDEE guide ("Which formula to
+  trust", which wrongly said Cunningham was derived in athletes; it was derived from Harris and Benedict's
+  non-athletes and validated in athletes later), and the Methodology table.
+- Tests: `bmr-default.test.js` pins the rule and checks every calculator starts from the same number.
 
 ### v2.84.0 — Search titles and descriptions from the Search Console export (12/16)
 

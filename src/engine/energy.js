@@ -17,13 +17,18 @@ export function harrisBenedict({ kg, cm, age, sex }) {
     : 447.593 + 9.247 * kg + 3.098 * cm - 4.330 * age;
 }
 
-/** Katch-McArdle. Lean-mass based — preferred when body fat % is known. */
+/** Katch-McArdle. Lean-mass based; from the McArdle, Katch & Katch textbook, with no validation study of its own. Shown beside Cunningham as the lower lean-mass figure. */
 export function katchMcArdle({ lbm }) {
   if (lbm == null) return null;
   return 370 + 21.6 * lbm;
 }
 
-/** Cunningham (1980). Similar to Katch-McArdle, runs higher; common with athletes. */
+/**
+ * Cunningham (1980). Lean-mass based; refitted from Harris and Benedict's own subjects. The site's
+ * preferred equation when body fat % is known (v2.85.0): in 90 recreational athletes it predicted
+ * within 10% of measured resting energy for 85% of men and 78% of women, the best of the equations
+ * tested (ten Haaf & Weijs, PLoS One 2014). Runs 130 + 0.4 x lean kg above Katch-McArdle.
+ */
 export function cunningham({ lbm }) {
   if (lbm == null) return null;
   return 500 + 22 * lbm;
@@ -73,13 +78,21 @@ export function allBmrFormulas(input) {
   return out;
 }
 
-/** Pick the most appropriate BMR. 'auto' prefers Katch-McArdle when lbm is known. */
+/**
+ * The one rule every calculator uses to pick a BMR (v2.85.0; before, Katch-McArdle was the lean-mass
+ * pick). Body fat known: Cunningham, the lean-mass equation with a published validation. Otherwise
+ * Mifflin-St Jeor, the most reliable in the general population (Frankenfield et al., JADA 2005).
+ */
+export const LEAN_MASS_PREFERRED = 'cunningham';
+export const preferredBmrKey = lbm => (lbm != null ? LEAN_MASS_PREFERRED : 'mifflin');
+export const preferredBmr = input =>
+  input.lbm != null ? cunningham(input) : mifflinStJeor(input);
+
+/** Pick a BMR. 'auto' applies preferredBmrKey: Cunningham when lbm is known, else Mifflin. */
 export function selectBmr(input, formula = 'auto') {
   const map = { mifflin: mifflinStJeor, harris: harrisBenedict,
                 katch: katchMcArdle, cunningham, owen };
-  if (formula === 'auto') {
-    return input.lbm != null ? katchMcArdle(input) : mifflinStJeor(input);
-  }
+  if (formula === 'auto') return preferredBmr(input);
   return map[formula]?.(input) ?? mifflinStJeor(input);
 }
 

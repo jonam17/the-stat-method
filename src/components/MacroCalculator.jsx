@@ -169,7 +169,7 @@ export default function MacroCalculator({ compact = false }) {
           <div className="row2">
             <Num label={<>Body fat <span className="opt">(optional)</span></>}
                  value={bodyfat} onChange={setBodyfat} tag="%" placeholder="—"
-                 hint="Unlocks lean-mass protein and Katch-McArdle." min={1} max={70} />
+                 hint="Unlocks lean-mass protein and the lean-mass BMR equations." min={1} max={70} />
             <div className="field">
               <label htmlFor="formula">BMR formula</label>
               <select id="formula" value={formula} onChange={e => setFormula(e.target.value)}>
@@ -319,7 +319,7 @@ export default function MacroCalculator({ compact = false }) {
             </p>
             <p className="refs">
               Mifflin MD et al., <em>Am J Clin Nutr</em> 1990 · Roza &amp; Shizgal 1984 ·
-              Katch &amp; McArdle · Cunningham 1980 · FAO/WHO/UNU, Human energy requirements, 2004 ·
+              Katch &amp; McArdle · Cunningham 1980 · ten Haaf &amp; Weijs 2014 · FAO/WHO/UNU, Human energy requirements, 2004 ·
               Jäger R et al., <em>J Int Soc Sports Nutr</em> 2017 · Helms ER et al.,
               <em> J Int Soc Sports Nutr</em> 2014 · Institute of Medicine DRI, 2005
             </p>

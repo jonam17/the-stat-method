@@ -18,7 +18,7 @@
  * It is materially more honest than linear arithmetic and materially simpler than
  * the published model. Treat outputs as estimates, not prescriptions.
  */
-import { mifflinStJeor, katchMcArdle } from './energy.js';
+import { preferredBmr } from './energy.js';
 import { lbmFromBodyFat } from './body.js';
 import { intakeFloor, checkRate } from './safety.js';
 
@@ -104,9 +104,8 @@ export function simulate({
   let leanMass = lbm0 != null ? lbm0 : null;
   let weight = kg;
 
-  const bmrAt = (w, lean) =>
-    lean != null ? katchMcArdle({ lbm: lean })
-                 : mifflinStJeor({ kg: w, cm, age, sex });
+  // Same rule as every other calculator (energy.js preferredBmr): Cunningham with lean mass, else Mifflin.
+  const bmrAt = (w, lean) => preferredBmr({ kg: w, cm, age, sex, lbm: lean });
 
   const startTdee = bmrAt(weight, leanMass) * activityFactor;
   const series = [];

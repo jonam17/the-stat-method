@@ -14,7 +14,7 @@
 import { lbmFromBodyFat, bmi, idealWeightFormulas, healthyBmiRange,
          waistToHeight, whtrBand, bmiCategory, bmiBand, bmiCategoryExtended,
          ffmi, ffmiNormalised, ffmiPosition } from './body.js';
-import { allBmrFormulas, ACTIVITY, activityOf, selectBmr, tdee, calorieTarget } from './energy.js';
+import { allBmrFormulas, ACTIVITY, activityOf, selectBmr, tdee, calorieTarget, preferredBmrKey } from './energy.js';
 import { goalDelta, checkEnergyAvailability, eligibility, effectiveFloor, MAX_WEEKLY_LOSS_PCT } from './safety.js';
 import { intakeForTargetByDate, daysToTarget, simulate, staticSeries as staticRuleSeries } from './planner.js';
 import { recommendedGrams, recommendedPercent, resolveSplit } from './macros.js';
@@ -31,8 +31,8 @@ export function tdeeResult({ kg, cm, age, sex, activity, bf }) {
     .map(f => ({ ...f, tdee: f.value * factor }));
   const values = formulas.map(f => f.value);
   const mean = values.reduce((a, b) => a + b, 0) / (values.length || 1);
-  // Recommended = lean-mass based when body fat is known, else Mifflin
-  const preferredKey = lbm != null ? 'katch' : 'mifflin';
+  // Recommended: the site-wide rule in energy.js (Cunningham with body fat, else Mifflin).
+  const preferredKey = preferredBmrKey(lbm);
   const preferred = formulas.find(f => f.key === preferredKey) || formulas[0];
   return {
     formulas, mean, meanTdee: mean * factor, preferred, lbm, factor,

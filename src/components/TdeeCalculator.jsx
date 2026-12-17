@@ -146,7 +146,7 @@ export default function TdeeCalculator() {
               disagree — the {fmt(r.spread)} kcal spread above is the honest uncertainty
               in any prediction, not a defect.
               {r.lbm != null
-                ? ' Because you supplied body fat, the lean-mass equations (Katch-McArdle, Cunningham) are shown and generally track better.'
+                ? ' Because you supplied body fat, the lean-mass equations are shown. Cunningham is recommended: it is the one tested against measured values in people who train. Katch-McArdle, roughly 140 to 170 kcal lower for most adults, is the low end.'
                 : ' Supplying a body-fat estimate unlocks two further equations that are usually more accurate.'}
             </p>
             <p>
@@ -159,7 +159,7 @@ export default function TdeeCalculator() {
             </p>
             <p className="refs">
               Mifflin MD et al., Am J Clin Nutr 1990 · Roza &amp; Shizgal 1984 ·
-              Katch &amp; McArdle · Cunningham JJ 1980 · Owen OE et al. 1986–87 ·
+              Katch &amp; McArdle · Cunningham JJ 1980 · ten Haaf &amp; Weijs 2014 · Owen OE et al. 1986–87 ·
               FAO/WHO/UNU, Human energy requirements, 2004
             </p>
           </Method>

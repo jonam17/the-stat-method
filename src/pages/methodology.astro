@@ -5,8 +5,8 @@ const formulas = [
   { group: 'Basal metabolic rate', items: [
     { name: 'Mifflin-St Jeor', use: 'Default when body fat is unknown', src: 'Mifflin MD, St Jeor ST, et al. Am J Clin Nutr, 1990' },
     { name: 'Revised Harris-Benedict', use: 'Comparison / legacy', src: 'Roza AM, Shizgal HM, 1984' },
-    { name: 'Katch-McArdle', use: 'Default when body fat is supplied', src: 'Katch & McArdle' },
-    { name: 'Cunningham', use: 'Athletic populations; runs higher', src: 'Cunningham JJ, 1980' },
+    { name: 'Cunningham', use: 'Default when body fat is supplied (validated in recreational athletes)', src: 'Cunningham JJ, 1980; ten Haaf T, Weijs PJM, PLoS One, 2014' },
+    { name: 'Katch-McArdle', use: 'Lean-mass comparison; reads lower, no validation study', src: 'McArdle WD, Katch FI, Katch VL, Exercise Physiology (textbook)' },
     { name: 'Owen', use: 'Weight-only simple estimate', src: 'Owen OE, et al. 1986–87' },
     { name: 'Activity level', use: '1.53 sedentary or light, 1.76 active, 2.25 vigorous', src: 'FAO/WHO/UNU, Human energy requirements, 2004' },
   ]},
