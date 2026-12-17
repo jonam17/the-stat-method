@@ -22,13 +22,13 @@ const seoTitles = {
   'macro-calculator': 'Macro Calculator — Calories, Protein, Carbs & Fat',
   'tdee-calculator': 'TDEE Calculator — Total Daily Energy Expenditure',
   'body-fat': 'Body Fat Calculator — Navy, BMI & Skinfold Methods',
-  'ffmi': 'FFMI Calculator — Fat-Free Mass Index',
+  'ffmi': 'FFMI Calculator — Fat-Free Mass Index, Men & Women',
   'deficit-planner': 'Calorie Deficit Calculator — Goal Weight & Timeline',
   'one-rep-max': 'One Rep Max Calculator — 1RM & Training Loads',
   'heart-rate-zones': 'Heart Rate Zone Calculator — Karvonen & HRR',
   'calories-burned': 'Calories Burned Calculator — METs Activity Estimates',
   'powerlifting-score': 'DOTS Calculator — IPF GL Points & Wilks Score',
-  'strength-standards': 'Strength Standards Calculator — Relative Strength',
+  'strength-standards': 'Strength Level Calculator — Squat, Bench & Deadlift',
   'rpe-converter': 'RPE Calculator — RIR & %1RM Converter',
   'plate-loader': 'Plate Calculator — Load Plates & Warm-Up Sets',
   'hand-portions': 'Hand Portion Calculator — Protein, Carbs & Fat',
@@ -49,8 +49,12 @@ const seoDescriptions = {
   'caffeine-half-life': 'See how much caffeine from coffee, tea or energy drinks is left at bedtime, shown as a range because its half-life varies widely between people.',
   // v2.65.2: these three intros ran past 160 characters, so search results cut them off.
   'baseline': 'Your energy needs, body composition and daily targets from one short form, each worked out by the same engine as its own calculator, so the numbers match.',
-  'ffmi': 'Calculate your fat-free mass index (BMI with the fat removed) for men and women, with a height-adjusted figure and where you sit among adults like you.',
-  'strength-standards': 'Where your squat, bench press or deadlift sits among four strength levels from a published training-status model, by bodyweight multiple, men and women.',
+  'ffmi': 'Calculate your FFMI (fat-free mass index): BMI with the fat removed. See what your number means on a percentile chart for men and women by age.',
+  'strength-standards': 'Find your strength level for squat, bench press and deadlift: four standards by bodyweight multiple, for men and women, from a published model.',
+  // v2.84.0 (12/16 Search Console export): the DOTS page ranked for "dots calculator", "gl points" and
+  // "dots score" without those words in its snippet. (Heart rate zones were left alone: the page has no
+  // "Zone 2" band by design, see the Zone 2 article, so a title promising one would mislead.)
+  'powerlifting-score': 'Free DOTS calculator and IPF GL Points calculator for your powerlifting total, men and women, classic or equipped, with what counts as a good score.',
   'deficit-planner': 'Plan a calorie deficit and a goal date with a model that accounts for metabolic slowing, so the projection flattens the way real weight loss does.',
 };
 const metaDescription = seoDescriptions[slug] || intro;

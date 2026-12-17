@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 29 sourced articles · 1,735 unit tests · no framework JavaScript on content pages**
+**20 calculators · 29 sourced articles · 1,792 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,24 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.84.0 — Search titles and descriptions from the Search Console export (12/16)
+
+- **Food pages:** every word of the food's name is now capitalised ("Sweet potato Nutrition Facts" read in
+  lower case). Sweet potatoes lead with calories, because "calories in sweet potato" was its main search.
+  Each food's search description now gives the answer: the first form's USDA serving with its calories,
+  protein, carbs and fat, then what else the page has (`foodMetaDescription` in `src/data/foods-meta.js`).
+- **Exercise pages:** the title no longer spends a third of its length on "— Library — The Stat Method".
+  It leads with the exercise, adds the other name people search for where the export showed one (seated and
+  lying hamstring curl), and says what the page holds (`src/data/exercises-meta.js`).
+- **Tools:** FFMI ("for men and women", percentile chart), Strength Standards (now "Strength Level
+  Calculator", the term people search) and DOTS (names DOTS, IPF GL Points and "good score" in the snippet).
+  Heart Rate Zones was left alone: the page has no "Zone 2" band by design (see the Zone 2 article), so a
+  title promising one would mislead.
+- **Brand suffix (PENDING 90):** kept as it is. BaseLayout adds " — The Stat Method" only when the whole
+  title stays within 60 characters, so search titles lead with what people type and the brand never pushes
+  them past what Google shows.
+- Tests: food titles and descriptions (every food), exercise titles (every exercise).
 
 ### v2.83.0 — Security scan (12/12)
 
