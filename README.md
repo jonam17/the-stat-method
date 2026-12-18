@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 32 sourced articles · 1,799 unit tests · no framework JavaScript on content pages**
+**20 calculators · 33 sourced articles · 1,799 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,15 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.89.0 — Article: Rest between sets (scheduled 2027-01-24)
+
+- **New article:** `rest-between-sets`, scheduled for Sunday 2027-01-24. Where the 30-to-90-second rule came from,
+  hypertrophy by rest length (Grgic 2017; Singer 2024 Bayesian meta-analysis of nine studies), strength by rest length
+  (Grgic 2018), volume as the likely mechanism, and the limits of a small evidence base. Links the Progressive Overload
+  calculator and the training volume article. Draft approved 12/17.
+- **Citation review:** `docs/citation-reviews/rest-between-sets.md` (3 references read in full; the 2016 trial is
+  reported through the reviews because its PDF was unavailable).
 
 ### v2.88.0 — Article: How many steps a day? (scheduled 2027-01-17)
 
