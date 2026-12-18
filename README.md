@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 30 sourced articles · 1,799 unit tests · no framework JavaScript on content pages**
+**20 calculators · 31 sourced articles · 1,799 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,14 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.87.0 — Article: Protein per meal (scheduled 2027-01-10)
+
+- **New article:** `protein-per-meal-and-timing`, scheduled for Sunday 2027-01-10. Where the 20-gram rule came
+  from (Moore 2009, 4 hours), how splitting 80 g changed synthesis (Areta 2013), the 12-hour 100 g study
+  (Trommelen 2023), timing once total protein is accounted for (Schoenfeld 2013 meta-analysis, 2017 trial),
+  and a per-meal split (Schoenfeld & Aragon 2018). Funding and employment ties disclosed in the text.
+- **Citation review:** `docs/citation-reviews/protein-per-meal-and-timing.md` (6 references, all read in full).
 
 ### v2.86.0 — Article: Five BMR equations, five answers (scheduled 2027-01-03)
 
