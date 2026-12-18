@@ -162,7 +162,8 @@ the evidence holds most firmly is the daily total. [4]
 Most of these studies had ties to industry: two of the 2013 authors worked for Nestlé during the
 study, and the 2023 study included an employee of a dairy company, which the paper says had no
 role in the research. The 2013 meta-analysis was funded by a supplement company, which also
-supplied the shakes in the 2017 trial. [2][3][4][5]
+supplied the shakes in the 2017 trial, and the lead author of the 2018 review sits on that
+company's scientific advisory board. [2][3][4][5][6]
 
 <aside class="summary">
 <span class="summary-label">Summary</span>

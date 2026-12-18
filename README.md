@@ -357,6 +357,11 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 
 Every release is tagged. Newest first.
 
+### v2.87.1 — Protein per meal: advisory-board disclosure
+
+- Adds that the 2018 review's lead author sits on the scientific advisory board of the supplement company that
+  funded the 2013 meta-analysis (the review's own Competing interests statement). Maintainer request, 12/17.
+
 ### v2.87.0 — Article: Protein per meal (scheduled 2027-01-10)
 
 - **New article:** `protein-per-meal-and-timing`, scheduled for Sunday 2027-01-10. Where the 20-gram rule came

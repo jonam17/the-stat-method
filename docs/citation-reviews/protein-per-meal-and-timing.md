@@ -1,7 +1,7 @@
 # Citation review: Protein per meal, what the 20-gram limit really measured
 
 Article: `src/content/articles/protein-per-meal-and-timing.md`
-Verified by: the AI drafting session, 2026-12-17 · Human review: Jonathan Morales (pending sign-off)
+Verified by: the AI drafting session, 2026-12-17 · Human review: Jonathan Morales, approved 2026-12-17
 Method: `docs/citation-checklist.md`, six checks per reference, then every cited sentence checked
 against a specific passage. Scheduled for 2027-01-10 in v2.87.0.
 
@@ -56,8 +56,8 @@ note it here and send it back to a drafting session; don't un-draft.
   collection and analysis, or preparation of the manuscript".
 - [4] "Supported by a grant from Dymatize Nutrition".
 - [5] Dymatize provided the supplements; authors received no funding; J. Krieger employed by
-  Weightology. [6] B. Schoenfeld on Dymatize's scientific advisory board (not stated in the article,
-  which names funding of studies, not advisory roles; add if the maintainer prefers).
+  Weightology. [6] B. Schoenfeld on Dymatize's scientific advisory board ("Competing interests"); added to the
+  article in v2.87.1 at the maintainer's request.
 
 ## Consistency with the site
 
