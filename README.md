@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 31 sourced articles · 1,799 unit tests · no framework JavaScript on content pages**
+**20 calculators · 32 sourced articles · 1,799 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,14 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.88.0 — Article: How many steps a day? (scheduled 2027-01-17)
+
+- **New article:** `how-many-steps-a-day`, scheduled for Sunday 2027-01-17. Where 10,000 came from, the 15-cohort
+  meta-analysis (Paluch 2022), the US NHANES cohort (Saint-Maurice 2020), the 2025 dose-response review across eight
+  outcomes (Ding 2025), step norms and cadence (Tudor-Locke 2011), and what observational data can't show. Health
+  framing only; links to the NEAT article and the TDEE calculator's activity setting. Draft approved 12/17.
+- **Citation review:** `docs/citation-reviews/how-many-steps-a-day.md` (4 references, all read in full).
 
 ### v2.87.1 — Protein per meal: advisory-board disclosure
 
