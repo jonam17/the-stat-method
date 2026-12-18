@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 33 sourced articles · 1,799 unit tests · no framework JavaScript on content pages**
+**20 calculators · 34 sourced articles · 1,799 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,14 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.90.0 — Article: Fiber, how much you need (scheduled 2027-01-31)
+
+- **New article:** `fiber-how-much-you-need`, scheduled for Sunday 2027-01-31. The DRI target (14 g per 1,000 kcal),
+  the 2019 Lancet review (Reynolds), oat beta-glucan and LDL (Ho 2016), fiber and constipation (Yang 2012), the
+  December 2026 review finding no consistent GLP-1 rise from fermentable fiber (Tong 2026), and a food table built
+  from the site's own USDA data. Draft approved 12/17.
+- **Citation review:** `docs/citation-reviews/fiber-how-much-you-need.md`.
 
 ### v2.89.0 — Article: Rest between sets (scheduled 2027-01-24)
 
