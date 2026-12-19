@@ -7,7 +7,7 @@ and training writing that cites its sources.
 > Calculations run entirely in your browser and cost nothing per user, so they will never
 > be paywalled, gated behind a signup, or used as a lead magnet for coaching.
 
-**20 calculators · 34 sourced articles · 1,799 unit tests · no framework JavaScript on content pages**
+**20 calculators · 35 sourced articles · 1,799 unit tests · no framework JavaScript on content pages**
 
 [Tools](#the-tools) · [Methodology](#methodology) · [Architecture](#architecture-one-engine-many-uis) · [Contributing](#contributing)
 
@@ -356,6 +356,15 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 ## Changelog
 
 Every release is tagged. Newest first.
+
+### v2.91.0 — Article: Keeping muscle in a calorie deficit (scheduled 2027-02-07)
+
+- **New article:** `keeping-muscle-in-a-calorie-deficit`, scheduled for Sunday 2027-02-07. How much of lost weight is
+  lean tissue, lifting in a deficit (Sardeli 2018; the 2026 T-REx trial, described as one study with no medication
+  advice), protein above the RDA (Hudson 2020; Longland 2016), the newest dose estimate (Refalo 2025, break-even about
+  2.5 g/kg lean mass, inside the Protein Target's 2.3–3.1 range), and training volume while dieting (Roth 2022).
+  Industry ties disclosed for four of six papers. Links the Protein Target. Draft approved 12/18.
+- **Citation review:** `docs/citation-reviews/keeping-muscle-in-a-calorie-deficit.md`.
 
 ### v2.90.0 — Article: Fiber, how much you need (scheduled 2027-01-31)
 
