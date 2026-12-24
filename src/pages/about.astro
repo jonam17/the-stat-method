@@ -1,6 +1,12 @@
 ---
 import { AUTHOR, repoUrl, SOCIAL_LINKS_SHOWN, socialLinks } from '../site.config.js';
 import BaseLayout from '../layouts/BaseLayout.astro';
+// From the logo kit (brand guide v4). Black and white versions are in public/brand/ too.
+const LOGOS = [
+  ['horizontal-color', 'Horizontal, color'], ['horizontal-reversed', 'Horizontal, reversed'],
+  ['stacked-color', 'Stacked, color'], ['stacked-reversed', 'Stacked, reversed'],
+  ['mark-color', 'Mark, color'], ['mark-reversed', 'Mark, reversed'],
+];
 ---
 <BaseLayout title="About & methodology — The Stat Method"
   description="Why The Stat Method exists: free calculators that name every equation and cite every source, how the site is funded, and how each tool is built.">
@@ -12,8 +18,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         <!-- Mission stated as commitments rather than outcomes. A health site cannot
              honestly promise to improve anyone's health; it can promise how it will
-             behave. Every line below is checkable against the site itself, which is
-             the point — a mission nobody can hold you to is decoration. -->
+             behave. How sources, limits and corrections are handled is said once, in
+             "How I check a claim" below (2026-12-23). -->
         <aside class="mission">
           <span class="eyebrow">Our mission</span>
           <p class="mission-lede">
@@ -21,19 +27,40 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             visible, checkable, and free — so you can judge a number instead of
             trusting it blindly.
           </p>
-          <p class="mission-body">
-            We will always name the equation behind a result, cite the paper it came
-            from, say what it cannot tell you, and keep the tools free and free of
-            signups. When the evidence is weak or disputed, we will say so rather than
-            round it into confidence. When we get something wrong, we will correct it
-            in public.
-          </p>
+          <p class="mission-body">Every tool is free, with no signup.</p>
         </aside>
         <div class="prose">
+          {/* First person in this section only; the rest of the site says "we". Approved by the
+              maintainer 2026-12-23. It names nobody: articles keep the Organization byline. */}
+          <h2>Who builds The Stat Method</h2>
+          <p>I build and run this site on my own. I've had migraines since I was about ten, and
+            living with them is what got me interested in health, fitness and nutrition. It also
+            left me wanting to know where a piece of advice comes from before I follow it. That is
+            what this site is for.</p>
+          <p>My day job is as a research associate at a university, not in nutrition or coaching.{' '}
+            <strong>I'm not a doctor, a dietitian or a certified trainer</strong>, and no
+            credentialed professional has reviewed the articles yet. Every article says so.</p>
+          <p>You shouldn't have to take my word for a number, so each one comes with its equation
+            or its source. AI tools help me draft articles and write code. I edit every article and
+            check its claims against the sources before it goes live.{' '}
+            <a href="/editorial-policy/">How articles are written and corrected →</a></p>
+          <p>Nothing here is a treatment for migraine or any other condition.</p>
+
+          <h3>How I check a claim</h3>
+          <ol>
+            <li><strong>Find the source.</strong> Go to the study itself, not a headline or a
+              summary of it.</li>
+            <li><strong>Check it.</strong> Note who was studied, for how long, what was measured,
+              and who paid for it. If only the abstract was available, the review record says so.</li>
+            <li><strong>Show the work.</strong> Name the study beside the number, state its limits,
+              and correct mistakes in public.</li>
+          </ol>
+
+          <h2>Why it shows its work</h2>
           <p>Most macro calculators hand you three numbers and no reasoning. Ask where the
             protein figure came from and you get a shrug, or a checkout page.</p>
-          <p>The Stat Method is the opposite trade: every tool shows its equation, every article
-            cites its sources, and nothing is behind a signup. The calculators are open
+          <p>The Stat Method is the opposite trade: every tool shows its equation and every
+            article cites its sources. The calculators are open
             source — you can read exactly what they do before you trust what they say.</p>
 
           <h2>The math is free forever</h2>
@@ -59,6 +86,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <h3>Open source</h3>
           <a href={repoUrl()} rel="noopener">Every calculator on GitHub ↗</a>
         </div>
+        <div class="box">
+          <h3>Logo files</h3>
+          {LOGOS.map(([file, name]) => <a href={`/brand/tsm-${file}.svg`} download>{name} (SVG)</a>)}
+          <p class="logo-rules">Color is for light backgrounds, reversed for dark. Keep it at least
+            12 px tall with one bar width of clear space. Don't stretch it or recolor the bar.</p>
+        </div>
         {SOCIAL_LINKS_SHOWN && socialLinks().length > 0 && (
           <div class="box">
             <h3>Follow</h3>
@@ -69,3 +102,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </div>
 </BaseLayout>
+
+<style>
+  .logo-rules{font-size:12.5px;line-height:1.5;color:var(--ink-soft);margin:12px 0 0}
+  .prose ol{margin:0 0 20px;padding-left:20px}
+</style>

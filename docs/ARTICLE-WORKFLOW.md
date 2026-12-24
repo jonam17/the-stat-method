@@ -59,6 +59,13 @@ Fill every `TODO`. The template, which `npm run qa:articles` enforces:
 a concrete number with its source over an adjective. Say what a study's population was when it
 matters — who was studied is the most common reason a finding does not apply.
 
+**Worked examples.** Use two or three sample profiles (for example a beginner, a lean lifter and someone
+at a higher body weight) where the answer differs between people. One is enough where it doesn't.
+Compute every number with the calculator's own engine.
+
+**Closing links.** End with the article's own calculator, one related calculator, and one Library page
+(a food, nutrient or exercise). Leave out the Library page if none truly fits.
+
 **Charts.** Add one where it draws the article's central argument. Define it in
 `src/charts/definitions.js`, then place `<figure data-chart="your-id"></figure>` on its own line
 where it belongs. Two kinds only:

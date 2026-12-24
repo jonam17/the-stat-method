@@ -357,6 +357,20 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 
 Every release is tagged. Newest first.
 
+### v2.92.0 — About: who builds the site; logo files; carousel log (built 2026-12-23)
+
+- **About page:** new "Who builds The Stat Method" section, right after the mission, in the first person and without a
+  name, with a three-step "How I check a claim". The mission is shortened so sources, limits and corrections are
+  described once. Approved by the maintainer 12/21 and 12/23.
+- **Logo files:** the kit's SVGs (horizontal, stacked and mark; color, reversed, black and white) are in
+  `public/brand/`; About links the color and reversed versions with the usage rules.
+- **Editorial policy:** now says plainly that every article is drafted with AI assistance, then edited and fact-checked
+  by a person, and that none has been professionally reviewed yet.
+- **Carousel log:** `docs/CAROUSEL-LOG.md` and `npm run carousels`, which runs at the end of `qa:release` and reminds
+  (never fails) when a fast-food chain has no carousel or its data is newer than its carousel.
+- **`docs/ARTICLE-WORKFLOW.md`:** worked examples use two or three profiles; closing links are the article's own
+  calculator, one related calculator and one Library page.
+
 ### v2.91.0 — Article: Keeping muscle in a calorie deficit (scheduled 2027-02-07)
 
 - **New article:** `keeping-muscle-in-a-calorie-deficit`, scheduled for Sunday 2027-02-07. How much of lost weight is
