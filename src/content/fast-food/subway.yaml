@@ -14,7 +14,7 @@ sections:
   - { key: pockets, label: "Protein Pockets" }
   - { key: salads, label: "Salads" }
   - { key: bowls, label: "Protein bowls" }
-note: "Subs are 6-inch, as Subway lists them; a footlong is double. Fresh Fit subs are on multigrain bread with all the vegetables. Wraps and protein bowls use a footlong portion of meat; salads exclude dressing and protein bowls exclude dressing and cheese unless named. Items at participating locations only, kids' subs, breakfast, pizza, sliders, sides, desserts and drinks are left out."
+note: "Subs are 6-inch, as Subway lists them; a footlong is double. Fresh Fit subs are on multigrain bread with all the vegetables. Wraps and protein bowls use a footlong portion of meat. Subway's guide says salads leave out dressing, and protein bowls leave out dressing and cheese, unless named. For many of them, its own ingredient figures only add up with those included, so a plain one is probably lower in calories. Items at participating locations only, kids' subs, breakfast, pizza, sliders, sides, desserts and drinks are left out."
 items:
   - { name: "Steak Philly (6-inch sub)", section: subs, servingG: 192, kcal: 510, protein: 28, carbs: 43, fat: 25 }
   - { name: "Chipotle Philly (6-inch sub)", section: subs, servingG: 198, kcal: 490, protein: 30, carbs: 44, fat: 22 }

@@ -357,6 +357,14 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 
 Every release is tagged. Newest first.
 
+### v2.92.1 — Subway page: note on bowls and salads (built 2026-12-24)
+
+- **Subway note reworded.** Subway's guide says salads leave out dressing, and protein bowls leave out dressing and
+  cheese. Its own ingredient table doesn't support that for many of them: double grilled chicken plus vegetables is about
+  210 kcal, the Grilled Chicken bowl is listed at 620, and the gap matches double cheese plus double mayonnaise. The page
+  now gives Subway's statement and says a plain one is probably lower. This is our inference from the ingredient table.
+- **No figures changed.** All 90 items were compared again with the October 2026 PDF: 0 differences.
+
 ### v2.92.0 — About: who builds the site; logo files; carousel log (built 2026-12-23)
 
 - **About page:** new "Who builds The Stat Method" section, right after the mission, in the first person and without a
