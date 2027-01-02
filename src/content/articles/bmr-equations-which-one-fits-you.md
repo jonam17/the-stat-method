@@ -13,7 +13,7 @@ citationsVerifiedDate: 2026-12-16
 author: The Stat Method
 relatedTool: tdee-calculator
 keyTakeaways:
-  - "The five equations our TDEE calculator runs give a 30-year-old man of 80 kg, 180 cm and 15% body fat anywhere from 1,695 to 1,996 calories a day at rest. Each was fitted to a different group of people."
+  - "The five equations our TDEE calculator runs give a 30-year-old man of 80 kg, 180 cm and 15% body fat anywhere from 1,695 to 1,996 calories a day at rest. They use different inputs and were fitted to different data."
   - "In the review the Academy of Nutrition and Dietetics commissioned, Mifflin-St Jeor predicted resting energy within 10% for more people than any other common equation: 82% of adults without obesity and 70% with obesity in the strongest study it relied on."
   - "In 90 recreational athletes, Cunningham's lean-mass equation was the most accurate, within 10% for 85% of the men and 78% of the women. Harris-Benedict, Mifflin and Owen each got fewer than half within 10%."
   - "Our calculator recommends Mifflin-St Jeor when you leave body fat blank and Cunningham when you enter it. A lean-mass equation is only as good as the body-fat figure behind it."
@@ -72,9 +72,9 @@ and carries 15% body fat:
 That is a spread of about 300 calories. For a 30-year-old woman at 62 kg, 165 cm and 25% body
 fat, the five run from 1,240 (Owen) to 1,523 (Cunningham).
 
-None of these is a mistake. Each equation is a line fitted through a different group of people,
-measured in a different decade, using different inputs. Knowing who each was built from tells you
-which one to trust for you.
+None of these is a mistake. Each equation is a line fitted through measurements from real people, but
+they differ in whose measurements they used, what they ask you to enter, or both. Knowing what
+each was built from tells you which one to trust for you.
 
 <h2 id="what-they-estimate">What the equations estimate</h2>
 

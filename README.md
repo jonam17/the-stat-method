@@ -357,6 +357,13 @@ See [`docs/ARTICLE-WORKFLOW.md`](docs/ARTICLE-WORKFLOW.md) before drafting or ed
 
 Every release is tagged. Newest first.
 
+### v2.92.2 — BMR article: wording on where the equations came from (before it publishes 2027-01-03)
+
+- **Two sentences corrected.** The first takeaway and the introduction said each equation was fitted to a different group
+  of people. Cunningham reanalysed 223 of Harris and Benedict's own subjects, as the article itself explains further down,
+  so both now say the equations use different data or different inputs. No figures changed.
+- **Carousel log.** Planned dates moved: two January Wednesdays go to a test of single-chart posts.
+
 ### v2.92.1 — Subway page: note on bowls and salads (built 2026-12-24)
 
 - **Subway note reworded.** Subway's guide says salads leave out dressing, and protein bowls leave out dressing and
